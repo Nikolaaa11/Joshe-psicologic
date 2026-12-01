@@ -36,6 +36,18 @@ export const ORIGEN_NOMBRE: Record<Origen, string> = {
   otro: 'Otro',
 };
 
+export const TEMAS = ['ansiedad', 'animo', 'trauma', 'identidad', 'relaciones', 'adolescencia', 'no_se'] as const;
+export type Tema = (typeof TEMAS)[number];
+export const TEMA_NOMBRE: Record<Tema, string> = {
+  ansiedad: 'Ansiedad',
+  animo: 'Ánimo bajo',
+  trauma: 'Algo que pasó',
+  identidad: 'Identidad',
+  relaciones: 'Relaciones',
+  adolescencia: 'Adolescencia',
+  no_se: 'No lo tengo claro',
+};
+
 export type Inscripcion = {
   id: string;
   creada: string;
@@ -45,6 +57,8 @@ export type Inscripcion = {
   paraQuien: ParaQuien;
   horarios: Horario[];
   contacto: Contacto;
+  /** Temas marcados en el formulario. Las solicitudes antiguas pueden no tenerlo. */
+  temas?: Tema[];
   motivo: string;
   origen: Origen | '';
   /** Código del enlace de recomendación (?ref=) con el que llegó. */

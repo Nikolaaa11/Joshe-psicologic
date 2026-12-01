@@ -12,14 +12,15 @@ function hora(fecha: Date, zona?: string): string {
   }).format(fecha);
 }
 
-function useAhora(): { ahora: Date | null; zonaLocal: string } {
+function useAhora(): { ahora: Date | null; lugar: string } {
   const [ahora, setAhora] = useState<Date | null>(null);
-  const [zonaLocal, setZonaLocal] = useState('');
+  const [lugar, setLugar] = useState('');
 
   useEffect(() => {
     setAhora(new Date());
     try {
-      setZonaLocal(Intl.DateTimeFormat().resolvedOptions().timeZone ?? '');
+      const zona = Intl.DateTimeFormat().resolvedOptions().timeZone ?? '';
+      setLugar(zona ? zona.split('/').pop()!.replace(/_/g, ' ') : '');
     } catch {
       /* navegador sin soporte: se muestra solo Barcelona */
     }
@@ -27,35 +28,15 @@ function useAhora(): { ahora: Date | null; zonaLocal: string } {
     return () => clearInterval(t);
   }, []);
 
-  return { ahora, zonaLocal };
+  return { ahora, lugar };
 }
 
-/** Una línea bajo la portada: la hora de allá y la de quien visita. */
-export function RelojLinea() {
-  const { ahora, zonaLocal } = useAhora();
-
-  if (!ahora) {
-    return <p className="reloj-linea">Las horas se coordinan según tu zona horaria.</p>;
-  }
-  const alla = hora(ahora, site.zonaHoraria);
-  const aqui = hora(ahora);
-  const mismaHora = alla === aqui || !zonaLocal;
+/** Las dos horas: la de la consulta y la de quien visita. Las sesiones cruzan husos horarios. */
+export function Relojes({ className = 'relojes' }: { className?: string }) {
+  const { ahora, lugar } = useAhora();
 
   return (
-    <p className="reloj-linea">
-      En {site.ciudad} son las <time>{alla}</time>.{' '}
-      {mismaHora ? 'Igual que donde estás tú.' : <>Donde estás tú, las <time>{aqui}</time>.</>}
-    </p>
-  );
-}
-
-/** Los dos relojes, grandes, en la sección de terapia online. */
-export function RelojDoble() {
-  const { ahora, zonaLocal } = useAhora();
-  const lugar = zonaLocal ? zonaLocal.split('/').pop()!.replace(/_/g, ' ') : '';
-
-  return (
-    <dl className="relojes" aria-live="off">
+    <dl className={className}>
       <div>
         <dt>{site.ciudad}</dt>
         <dd>{ahora ? hora(ahora, site.zonaHoraria) : '--:--'}</dd>

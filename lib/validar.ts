@@ -3,10 +3,12 @@ import {
   HORARIOS,
   ORIGENES,
   PARA_QUIEN,
+  TEMAS,
   type Contacto,
   type Horario,
   type Origen,
   type ParaQuien,
+  type Tema,
 } from './tipos';
 
 export type DatosFormulario = {
@@ -16,6 +18,7 @@ export type DatosFormulario = {
   paraQuien: ParaQuien;
   horarios: Horario[];
   contacto: Contacto;
+  temas: Tema[];
   motivo: string;
   origen: Origen | '';
   ref: string;
@@ -58,6 +61,7 @@ export function validar(body: unknown): { datos?: DatosFormulario; errores?: Err
     errores.telefono = 'Para escribirte por WhatsApp necesito tu número.';
   }
 
+  const temas = Array.isArray(b.temas) ? TEMAS.filter((t) => (b.temas as unknown[]).includes(t)) : [];
   const motivo = texto(b.motivo, 800);
   const origen = ORIGENES.includes(b.origen as Origen) ? (b.origen as Origen) : '';
   const ref = texto(b.ref, 60).replace(/[^\w.-]/g, '');
@@ -69,6 +73,6 @@ export function validar(body: unknown): { datos?: DatosFormulario; errores?: Err
 
   if (Object.keys(errores).length) return { errores };
   return {
-    datos: { nombre, email, telefono, paraQuien, horarios, contacto, motivo, origen, ref, zonaHoraria },
+    datos: { nombre, email, telefono, paraQuien, horarios, contacto, temas, motivo, origen, ref, zonaHoraria },
   };
 }

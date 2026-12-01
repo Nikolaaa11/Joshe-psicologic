@@ -7,6 +7,7 @@ import {
   HORARIO_NOMBRE,
   ORIGEN_NOMBRE,
   PARA_QUIEN_NOMBRE,
+  TEMA_NOMBRE,
   type Estado,
   type Inscripcion,
 } from '@/lib/tipos';
@@ -240,6 +241,12 @@ export function PanelSolicitudes({
                     {montado && horaAlla(f.zonaHoraria) && ` (allá son las ${horaAlla(f.zonaHoraria)})`}
                   </dd>
                 </div>
+                {f.temas && f.temas.length > 0 && (
+                  <div>
+                    <dt>Qué le trae</dt>
+                    <dd>{f.temas.map((t) => TEMA_NOMBRE[t]).join(', ')}</dd>
+                  </div>
+                )}
                 <div>
                   <dt>Cómo llegó</dt>
                   <dd>

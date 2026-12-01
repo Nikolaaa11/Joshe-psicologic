@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { listar } from '@/lib/almacen';
 import { haySesion } from '@/lib/sesion';
-import { ESTADO_NOMBRE, HORARIO_NOMBRE, ORIGEN_NOMBRE, PARA_QUIEN_NOMBRE } from '@/lib/tipos';
+import { ESTADO_NOMBRE, HORARIO_NOMBRE, ORIGEN_NOMBRE, PARA_QUIEN_NOMBRE, TEMA_NOMBRE } from '@/lib/tipos';
 
 export const runtime = 'nodejs';
 
@@ -18,7 +18,7 @@ export async function GET() {
   const filas = await listar();
   const cabecera = [
     'Fecha', 'Estado', 'Nombre', 'Correo', 'Teléfono', 'Para quién', 'Horarios',
-    'Contactar por', 'Zona horaria', 'Origen', 'Enlace de recomendación', 'Motivo', 'Notas',
+    'Contactar por', 'Zona horaria', 'Origen', 'Enlace de recomendación', 'Temas', 'Motivo', 'Notas',
   ];
   const lineas = filas.map((i) =>
     [
@@ -33,6 +33,7 @@ export async function GET() {
       i.zonaHoraria,
       i.origen ? ORIGEN_NOMBRE[i.origen] : '',
       i.ref,
+      (i.temas ?? []).map((t) => TEMA_NOMBRE[t]).join(', '),
       i.motivo,
       i.notas,
     ]

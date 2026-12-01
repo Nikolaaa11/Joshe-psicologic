@@ -9,8 +9,9 @@ están en [`docs/SUPER_PROMPT.md`](docs/SUPER_PROMPT.md).
 
 ## Qué incluye
 
-- **Sitio público** (`/`): portada, motivos de consulta, forma de trabajo, trayectoria,
-  terapia online con reloj de dos zonas horarias, preguntas frecuentes y formulario.
+- **Sitio público** (`/`): portada, explorador de motivos de consulta, forma de trabajo
+  en bloques, carrusel de trayectoria, preguntas frecuentes y solicitud guiada en
+  cuatro pasos.
 - **Recursos** (`/recursos`): artículos breves para buscadores.
 - **Panel privado** (`/panel`): solicitudes con estado, notas, contacto directo,
   origen de cada solicitud, enlaces de recomendación y descarga en CSV.
@@ -53,11 +54,11 @@ npm run dev
 | Artículos de Recursos | `lib/recursos.ts` |
 | Colores, tipografía y composición | `app/globals.css` |
 | Fotografías | `assets/` |
-| Campos del formulario | `components/Formulario.tsx` y `lib/validar.ts` |
+| Pasos y campos de la solicitud | `components/Formulario.tsx`, `lib/tipos.ts` y `lib/validar.ts` |
 
 ## Créditos
 
-- Tipografías: Piazzolla (Huerta Tipográfica) y Onest, ambas con licencia SIL Open
+- Tipografías: Inter y Piazzolla (Huerta Tipográfica), ambas con licencia SIL Open
   Font License. Las licencias están en `app/fonts/`.
 - Fotografías de ambiente generadas con IA. No muestran la consulta ni a personas
   reales.

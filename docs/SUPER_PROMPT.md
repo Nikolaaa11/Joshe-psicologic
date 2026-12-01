@@ -56,30 +56,45 @@ Métrica única: solicitudes de primera sesión recibidas.
    "Psicólogo clínico" es en España un título de especialista: no se usa hasta que
    él confirme cómo corresponde presentarse según dónde atienda.
 
-## 5. Dirección de diseño — "La hora azul"
+## 5. Dirección de diseño — lienzo blanco, una luz encendida
 
-La terapia online ocurre a través de una ventana y, casi siempre, al final del día.
-Una ventana encendida al anochecer dice "aquí hay alguien". Esa es la imagen del
-sitio: tonos índigo de la hora azul y una sola luz cálida.
+Segunda versión, pedida por el cliente: estilo Apple, fondo blanco, bloques de
+esquinas redondeadas e interacción. La idea de fondo se mantiene: una ventana
+encendida al anochecer dice "aquí hay alguien".
 
-- **Color.** Noche `#141A3C`, añil `#27357F`, crepúsculo `#7483D4`, bruma `#E8EBF6`,
-  papel `#F6F7FC`, lámpara `#FFB65A`. El ámbar se reserva para lo que invita a
-  actuar: es la luz encendida.
-- **Tipografía.** Piazzolla (serif con carácter, de la fundición argentina Huerta
-  Tipográfica) para titulares y para las frases de quienes consultan; Onest para
-  texto e interfaz.
-- **Composición.** Alineado a la izquierda, columnas anchas, esquinas casi rectas
-  como las ventanas de la fachada. Sin tarjetas idénticas, sin etiquetas en
-  mayúsculas, sin cifras gigantes de adorno.
-- **Un solo gesto de movimiento.** Al cargar, el titular aparece palabra a palabra,
-  como dicho en voz alta, mientras la fachada sale de la penumbra. El resto se
-  mueve solo cuando la persona hace algo.
-- **Lo propio de este sitio.** Los motivos de consulta no son una lista de
-  diagnósticos sino frases en primera persona ("No puedo dejar de darle vueltas a
-  todo"); y un reloj doble muestra la hora en Barcelona y la hora de quien visita,
-  porque las sesiones cruzan husos horarios.
+- **Color.** Blanco `#FFFFFF` y gris `#F5F5F7` como lienzo; tinta `#1D1D1F`; índigo
+  `#2F3FC2` para todo lo que se puede tocar; ámbar `#FFB65A` solo como luz (la marca,
+  la hora de Barcelona, el resplandor bajo la tarjeta de solicitud). Las fotos
+  conservan la hora azul y funcionan como ventanas dentro de la página blanca.
+- **Tipografía.** Inter con tamaño óptico para titulares, texto e interfaz: grande,
+  apretada y en un solo peso fuerte. Piazzolla cursiva queda reservada a las frases
+  de quienes consultan: es la única voz que no es la de la interfaz.
+- **Forma.** Radios por jerarquía: 36 px en bloques grandes, 28 px en tarjetas,
+  18 px en opciones, 12 px en campos y botones en píldora. Sin sombras grises: los
+  bloques se separan por tono, y la única "sombra" es el resplandor cálido del
+  formulario.
+- **Composición.** Portada centrada con foto de gran formato; después, todo
+  alineado a la izquierda sobre una misma retícula. Los bloques tienen tamaños y
+  contenidos distintos: no hay tres tarjetas iguales en fila.
+- **Interacción.**
+  1. Explorador de motivos: se elige una frase y el detalle cambia; el botón lleva
+     al formulario con ese motivo ya marcado.
+  2. Solicitud guiada en cuatro pasos, con barra de avance, vuelta atrás sin perder
+     datos y confirmación animada.
+  3. Carrusel de trayectoria deslizable.
+  4. Preguntas que se abren con suavidad.
+  5. Menú de vidrio esmerilado que marca la sección actual.
+  6. En el móvil, barra fija con "Pedir una primera sesión" y WhatsApp.
+  7. Revelado al desplazar y foto de portada que se asienta, solo en navegadores
+     que lo soportan y nunca con "reducir movimiento" activado.
+- **Patrones tomados de consultas y plataformas de terapia que funcionan**
+  (aplicados, no copiados): cuestionario breve en lugar de formulario largo, como
+  hacen Unobravo y BetterHelp; explicar el proceso en pocos pasos numerados; acción
+  principal siempre a mano en el móvil; preguntas sobre precio, confidencialidad y
+  urgencias respondidas antes de pedir datos.
 - **Voz.** Primera persona, frases cortas, sin jerga y sin vender. Los botones dicen
-  lo que pasa: "Pedir una primera sesión" → "Enviar solicitud" → "Solicitud enviada".
+  lo que pasa: "Pedir una primera sesión" → "Continuar" → "Enviar solicitud" →
+  "Solicitud enviada".
 
 ## 6. Qué se construye
 
@@ -120,7 +135,8 @@ sitio: tonos índigo de la hora azul y una sola luz cálida.
 
 Tres fotografías sin personas, misma luz: hora azul y una lámpara ámbar.
 
-1. Fachada del Eixample al anochecer con una sola ventana encendida (portada).
+1. Fachada del Eixample al anochecer con una sola ventana encendida (portada), en
+   versión vertical para el móvil y apaisada en 4K para pantallas grandes.
 2. Escritorio con portátil, cuaderno, té y audífonos junto a una ventana (online).
 3. Sillón azul con lámpara y vista a los tejados de Barcelona (sobre él).
 

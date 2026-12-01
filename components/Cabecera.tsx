@@ -3,41 +3,48 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { site } from '@/lib/site';
+import { Marca } from './Iconos';
 
-const enlaces = [
-  { href: '/#motivos', texto: 'Motivos de consulta' },
-  { href: '/#como-trabajo', texto: 'Cómo trabajo' },
-  { href: '/#sobre-mi', texto: 'Sobre mí' },
-  { href: '/#preguntas', texto: 'Preguntas' },
-  { href: '/recursos', texto: 'Recursos' },
+const secciones = [
+  { id: 'motivos', texto: 'Motivos' },
+  { id: 'como-trabajo', texto: 'Cómo trabajo' },
+  { id: 'sobre-mi', texto: 'Sobre mí' },
+  { id: 'preguntas', texto: 'Preguntas' },
 ];
 
-/** `solida`: para páginas interiores, donde no hay portada oscura detrás. */
-export function Cabecera({ solida = false }: { solida?: boolean }) {
-  const [bajada, setBajada] = useState(false);
+export function Cabecera() {
+  const [actual, setActual] = useState('');
 
+  // Marca en el menú la sección que se está leyendo.
   useEffect(() => {
-    const alMover = () => setBajada(window.scrollY > 24);
-    alMover();
-    window.addEventListener('scroll', alMover, { passive: true });
-    return () => window.removeEventListener('scroll', alMover);
+    const nodos = secciones.map((s) => document.getElementById(s.id)).filter((n): n is HTMLElement => Boolean(n));
+    if (!nodos.length) return;
+    const io = new IntersectionObserver(
+      (entradas) => {
+        for (const e of entradas) if (e.isIntersecting) setActual(e.target.id);
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    nodos.forEach((n) => io.observe(n));
+    return () => io.disconnect();
   }, []);
 
   return (
-    <header className="cabecera" data-solida={solida || bajada ? '' : undefined}>
+    <header className="cabecera">
       <div className="cabecera__fila contenedor">
         <Link className="marca" href="/" aria-label={`${site.nombre}, ${site.descriptor.toLowerCase()}: inicio`}>
-          <span className="marca__nombre">{site.nombre}</span>
-          <span className="marca__oficio">{site.descriptor}</span>
+          <Marca />
+          <span>{site.nombre}</span>
         </Link>
         <nav className="cabecera__nav" aria-label="Secciones">
-          {enlaces.map((e) => (
-            <Link key={e.href} href={e.href}>
-              {e.texto}
+          {secciones.map((s) => (
+            <Link key={s.id} href={`/#${s.id}`} aria-current={actual === s.id ? 'true' : undefined}>
+              {s.texto}
             </Link>
           ))}
+          <Link href="/recursos">Recursos</Link>
         </nav>
-        <Link className="btn btn--luz btn--compacto" href="/#solicitud">
+        <Link className="btn btn--primario btn--chico" href="/#solicitud">
           <span className="solo-ancho">Pedir una primera sesión</span>
           <span className="solo-angosto">Pedir sesión</span>
         </Link>

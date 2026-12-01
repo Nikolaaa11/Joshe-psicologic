@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function AvisoLegal() {
   return (
     <>
-      <Cabecera solida />
+      <Cabecera />
       <main id="contenido" className="interior">
         <div className="contenedor">
           <div className="interior__cuerpo">

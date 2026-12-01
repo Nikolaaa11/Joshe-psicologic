@@ -48,7 +48,7 @@ export default async function PaginaRecurso({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(datos).replace(/</g, '\\u003c') }}
       />
-      <Cabecera solida />
+      <Cabecera />
       <main id="contenido" className="interior">
         <article className="contenedor">
           <div className="interior__cuerpo">
@@ -72,7 +72,7 @@ export default async function PaginaRecurso({ params }: Props) {
             </div>
             <div className="cierre">
               <p>Si quieres conversar sobre lo que te pasa, puedes pedir una primera sesión.</p>
-              <Link className="btn btn--luz" href="/#solicitud">
+              <Link className="btn btn--primario" href="/#solicitud">
                 Pedir una primera sesión
               </Link>
             </div>

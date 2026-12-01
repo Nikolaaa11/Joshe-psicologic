@@ -21,14 +21,14 @@ export function Compartir({ url }: { url: string }) {
   return (
     <div className="compartir__acciones">
       <a
-        className="btn btn--linea"
+        className="btn btn--claro"
         href={`https://wa.me/?text=${encodeURIComponent(`${TEXTO} ${url}`)}`}
         target="_blank"
         rel="noopener noreferrer"
       >
         Enviar por WhatsApp
       </a>
-      <button className="btn btn--linea" type="button" onClick={copiar}>
+      <button className="btn btn--claro" type="button" onClick={copiar}>
         {copiado ? 'Enlace copiado' : 'Copiar enlace'}
       </button>
     </div>

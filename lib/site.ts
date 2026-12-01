@@ -35,39 +35,58 @@ export const motivos = [
   {
     frase: 'No puedo dejar de darle vueltas a todo.',
     nombre: 'Ansiedad',
+    corto: 'Ansiedad',
+    tema: 'ansiedad',
     texto:
       'Preocupación que no se apaga, el cuerpo en alerta, noches en que cuesta dormir. En terapia buscamos aliviarla y también entender qué la enciende y qué lugar ocupa en tu vida.',
   },
   {
     frase: 'Hace tiempo que nada me entusiasma.',
     nombre: 'Ánimo bajo y depresión',
+    corto: 'Ánimo bajo',
+    tema: 'animo',
     texto:
       'Un cansancio que no se pasa durmiendo, desinterés, culpa, la sensación de ir en automático. Le damos espacio a eso, sin apurarlo y sin restarle importancia.',
   },
   {
     frase: 'Lo que pasó sigue apareciendo.',
     nombre: 'Trauma',
+    corto: 'Trauma',
+    tema: 'trauma',
     texto:
       'Hay experiencias que no terminan cuando terminan. Trabajamos a tu ritmo: no tienes que contar nada antes de sentir que puedes hacerlo.',
   },
   {
     frase: 'No termino de saber quién soy.',
     nombre: 'Identidad e identidad de género',
+    corto: 'Identidad',
+    tema: 'identidad',
     texto:
       'Preguntas sobre quién eres, cómo te nombras y cómo quieres vivir. Un espacio respetuoso, sin moldes ni respuestas hechas de antemano.',
   },
   {
     frase: 'Siempre me pasa lo mismo con la gente.',
     nombre: 'Relaciones',
+    corto: 'Relaciones',
+    tema: 'relaciones',
     texto:
       'Vínculos que se repiten, dificultad para poner límites, rupturas, soledad. Poder mirar el patrón suele ser el primer paso para que deje de mandar.',
   },
   {
     frase: 'Mi hijo adolescente está distinto y no sé cómo ayudarlo.',
     nombre: 'Adolescencia',
+    corto: 'Adolescencia',
+    tema: 'adolescencia',
     texto:
       'Atiendo a adolescentes en un espacio propio, y converso con su familia cuando hace falta. Si eres madre, padre o estás a cargo, puedes escribirme tú.',
   },
+] as const;
+
+/** Tres hechos del CV, para la franja bajo la portada. */
+export const hechos = [
+  { dato: 'Más de 5 años', detalle: 'acompañando procesos terapéuticos' },
+  { dato: 'Desde 2022', detalle: 'atendiendo por videollamada' },
+  { dato: 'Universitat de Barcelona', detalle: 'Máster en psicoanálisis, en curso' },
 ] as const;
 
 export const pasos = [

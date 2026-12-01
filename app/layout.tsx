@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { display, texto } from './fonts';
+import { sans, voz } from './fonts';
 import { site } from '@/lib/site';
 import './globals.css';
 
@@ -33,14 +33,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#2A3877',
+  themeColor: '#ffffff',
   width: 'device-width',
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={`${display.variable} ${texto.variable}`}>
+    <html lang="es" className={`${sans.variable} ${voz.variable}`}>
       <body>
         <a className="saltar" href="#contenido">
           Ir al contenido
