@@ -30,7 +30,7 @@ export default function Privacidad() {
               <ul>
                 <li>Nombre y correo electrónico.</li>
                 <li>Teléfono o WhatsApp, si decides darlo.</li>
-                <li>Para quién es la consulta, tus horarios preferidos y cómo prefieres que te responda.</li>
+                <li>Para quién es la consulta, el día y la hora que propones y cómo prefieres que te responda.</li>
                 <li>El motivo de consulta, si decides contarlo.</li>
                 <li>Cómo llegaste al sitio, si decides decirlo, y tu zona horaria para coordinar la hora.</li>
                 <li>

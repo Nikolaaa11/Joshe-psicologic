@@ -11,10 +11,12 @@ están en [`docs/SUPER_PROMPT.md`](docs/SUPER_PROMPT.md).
 
 - **Sitio público** (`/`): portada, explorador de motivos de consulta, forma de trabajo
   en bloques, carrusel de trayectoria, preguntas frecuentes y solicitud guiada en
-  cuatro pasos.
+  cuatro pasos, con un calendario para proponer día y hora.
 - **Recursos** (`/recursos`): artículos breves para buscadores.
 - **Panel privado** (`/panel`): solicitudes con estado, notas, contacto directo,
-  origen de cada solicitud, enlaces de recomendación y descarga en CSV.
+  origen de cada solicitud, enlaces de recomendación y descarga en CSV. Cada
+  solicitud tiene un botón **Agendar en Google Calendar** que abre el evento ya
+  escrito, con la hora propuesta y la persona como invitada.
 - **Textos legales**: `/privacidad` y `/aviso-legal`.
 
 ## Cómo se guardan los datos
@@ -34,6 +36,7 @@ git).
 | `BLOB_READ_WRITE_TOKEN` | Lo crea Vercel al conectar el almacén Blob. |
 | `NEXT_PUBLIC_SITE_URL` | Opcional. Dirección definitiva del sitio cuando haya dominio propio. |
 | `NEXT_PUBLIC_WHATSAPP` | Opcional. Número con código de país; activa el enlace de WhatsApp. |
+| `NEXT_PUBLIC_AGENDA_URL` | Opcional. Página de reservas de Google Calendar; muestra las horas libres en tiempo real. |
 | `RESEND_API_KEY`, `NOTIFY_EMAIL`, `NOTIFY_FROM` | Opcional. Aviso por correo de cada solicitud nueva. |
 
 Hay una plantilla en `.env.example`.
@@ -55,10 +58,23 @@ npm run dev
 | Colores, tipografía y composición | `app/globals.css` |
 | Fotografías | `assets/` |
 | Pasos y campos de la solicitud | `components/Formulario.tsx`, `lib/tipos.ts` y `lib/validar.ts` |
+| Horario que ofrece el calendario y duración de la sesión | `agenda` en `lib/site.ts` |
+| Foto del icono | `assets/jose.jpg`, `app/icon.png` y `app/apple-icon.png` |
+
+## Calendario y Google Calendar
+
+El calendario de la solicitud ofrece horas dentro del horario de atención en
+Barcelona (`agenda` en `lib/site.ts`) y las muestra en la hora local de quien visita.
+Lo que la persona elige es una **propuesta**: José Ignacio la confirma desde el panel
+con el botón de Google Calendar.
+
+Para mostrar disponibilidad real, crea una "Agenda de citas" en Google Calendar,
+copia su enlace y guárdalo en `NEXT_PUBLIC_AGENDA_URL`. El sitio mostrará entonces
+"Ver el calendario de reservas" bajo la solicitud.
 
 ## Créditos
 
 - Tipografías: Inter y Piazzolla (Huerta Tipográfica), ambas con licencia SIL Open
   Font License. Las licencias están en `app/fonts/`.
 - Fotografías de ambiente generadas con IA. No muestran la consulta ni a personas
-  reales.
+  reales. El retrato del icono es una foto real de José Ignacio, recortada de su CV.

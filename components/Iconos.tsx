@@ -1,3 +1,6 @@
+import Image from 'next/image';
+import retrato from '@/assets/jose.jpg';
+
 /** Iconos propios, trazo fino y extremos redondeados. Todos heredan el color del texto. */
 
 type Props = { className?: string };
@@ -22,13 +25,9 @@ function Base({ children, className }: Props & { children: React.ReactNode }) {
   );
 }
 
-export function Marca({ className }: Props) {
-  return (
-    <svg className={className} width="26" height="26" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-      <rect width="64" height="64" rx="16" fill="#2f3fc2" />
-      <path d="M22 49V29a10 10 0 0 1 20 0v20Z" fill="#ffb65a" />
-    </svg>
-  );
+/** La marca del sitio es su retrato, en círculo. Decorativo: el nombre va siempre al lado. */
+export function Marca({ lado = 32 }: { lado?: number }) {
+  return <Image className="retrato" src={retrato} alt="" width={lado} height={lado} sizes={`${lado}px`} />;
 }
 
 export function IconoVideo(p: Props) {

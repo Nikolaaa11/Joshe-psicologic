@@ -59,6 +59,8 @@ export type Inscripcion = {
   contacto: Contacto;
   /** Temas marcados en el formulario. Las solicitudes antiguas pueden no tenerlo. */
   temas?: Tema[];
+  /** Día y hora propuestos en el calendario, en ISO (UTC). Vacío si no propuso. */
+  propuesta?: string;
   motivo: string;
   origen: Origen | '';
   /** Código del enlace de recomendación (?ref=) con el que llegó. */

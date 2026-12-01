@@ -19,6 +19,7 @@ export type DatosFormulario = {
   horarios: Horario[];
   contacto: Contacto;
   temas: Tema[];
+  propuesta: string;
   motivo: string;
   origen: Origen | '';
   ref: string;
@@ -62,6 +63,16 @@ export function validar(body: unknown): { datos?: DatosFormulario; errores?: Err
   }
 
   const temas = Array.isArray(b.temas) ? TEMAS.filter((t) => (b.temas as unknown[]).includes(t)) : [];
+  // La hora propuesta es opcional: si no es una fecha futura razonable, se descarta sin error.
+  let propuesta = '';
+  if (typeof b.propuesta === 'string' && b.propuesta) {
+    const t = Date.parse(b.propuesta);
+    const ahora = Date.now();
+    if (Number.isFinite(t) && t > ahora && t < ahora + 120 * 24 * 60 * 60 * 1000) {
+      propuesta = new Date(t).toISOString();
+    }
+  }
+
   const motivo = texto(b.motivo, 800);
   const origen = ORIGENES.includes(b.origen as Origen) ? (b.origen as Origen) : '';
   const ref = texto(b.ref, 60).replace(/[^\w.-]/g, '');
@@ -73,6 +84,6 @@ export function validar(body: unknown): { datos?: DatosFormulario; errores?: Err
 
   if (Object.keys(errores).length) return { errores };
   return {
-    datos: { nombre, email, telefono, paraQuien, horarios, contacto, temas, motivo, origen, ref, zonaHoraria },
+    datos: { nombre, email, telefono, paraQuien, horarios, contacto, temas, propuesta, motivo, origen, ref, zonaHoraria },
   };
 }

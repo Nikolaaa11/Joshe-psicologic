@@ -46,6 +46,7 @@ Métrica única: solicitudes de primera sesión recibidas.
 2. **Sin promesas clínicas.** No se garantiza mejoría ni se diagnostica desde la web.
 3. **Sin retratos generados.** Las imágenes con IA son de ambiente (lugares, objetos,
    luz). Nunca una persona que pueda confundirse con José Ignacio ni con pacientes.
+   Su retrato en el icono es su foto real, sin retoque con IA.
 4. **Datos sensibles.** El formulario pide lo mínimo, exige consentimiento explícito,
    se guarda cifrado y solo se ve tras iniciar sesión. Nunca se publica su documento
    de identidad. El WhatsApp se muestra solo si existe la variable
@@ -80,7 +81,8 @@ encendida al anochecer dice "aquí hay alguien".
   1. Explorador de motivos: se elige una frase y el detalle cambia; el botón lleva
      al formulario con ese motivo ya marcado.
   2. Solicitud guiada en cuatro pasos, con barra de avance, vuelta atrás sin perder
-     datos y confirmación animada.
+     datos y confirmación animada. El tercer paso es un calendario para proponer día
+     y hora, en la hora local de quien visita y dentro del horario de Barcelona.
   3. Carrusel de trayectoria deslizable.
   4. Preguntas que se abren con suavidad.
   5. Menú de vidrio esmerilado que marca la sección actual.
@@ -117,6 +119,8 @@ encendida al anochecer dice "aquí hay alguien".
   proceso, cerrada.
 - Notas internas, contacto en un toque (correo o WhatsApp), exportación a CSV y
   borrado definitivo a petición de la persona.
+- Botón "Agendar en Google Calendar" en cada solicitud: abre el evento con la hora
+  propuesta y la persona invitada, sin datos clínicos en el título ni en el detalle.
 - Origen de cada solicitud (recomendación, buscador, redes) y enlaces de
   recomendación con nombre (`?ref=…`) para saber qué colegas, colegios o cuentas
   derivan pacientes.

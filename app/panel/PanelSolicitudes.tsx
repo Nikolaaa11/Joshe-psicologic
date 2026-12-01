@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import { enlaceGoogleCalendar } from '@/lib/calendario';
+import { site } from '@/lib/site';
 import {
   ESTADOS,
   ESTADO_NOMBRE,
@@ -33,6 +35,32 @@ function horaAlla(zona: string): string {
   } catch {
     return '';
   }
+}
+
+/** La hora propuesta, vista desde la zona horaria de quien la propuso. */
+function horaDeLaPersona(iso: string, zona: string): string {
+  if (!zona) return '';
+  try {
+    return new Intl.DateTimeFormat('es', {
+      weekday: 'short',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+      timeZone: zona,
+    }).format(new Date(iso));
+  } catch {
+    return '';
+  }
+}
+
+function enlaceAgendar(f: Inscripcion): string {
+  return enlaceGoogleCalendar({
+    titulo: `Sesión con ${site.nombre}`,
+    detalle: 'Sesión por videollamada.',
+    inicio: f.propuesta || undefined,
+    minutos: site.agenda.minutos,
+    invitado: f.email,
+  });
 }
 
 function slug(texto: string): string {
@@ -219,9 +247,22 @@ export function PanelSolicitudes({
                     WhatsApp {f.telefono}
                   </a>
                 )}
+                <a className="pbtn" href={enlaceAgendar(f)} target="_blank" rel="noopener noreferrer">
+                  Agendar en Google Calendar
+                </a>
               </div>
 
               <dl className="solicitud-fila__datos">
+                {f.propuesta && (
+                  <div className="solicitud-fila__propuesta">
+                    <dt>Propone</dt>
+                    <dd>
+                      {montado ? `${fecha(f.propuesta)}, en tu hora` : 'Día y hora'}
+                      {montado && horaDeLaPersona(f.propuesta, f.zonaHoraria) &&
+                        ` (${horaDeLaPersona(f.propuesta, f.zonaHoraria)} para la persona)`}
+                    </dd>
+                  </div>
+                )}
                 <div>
                   <dt>Consulta</dt>
                   <dd>{PARA_QUIEN_NOMBRE[f.paraQuien]}</dd>
@@ -230,10 +271,12 @@ export function PanelSolicitudes({
                   <dt>Prefiere que le respondan por</dt>
                   <dd>{f.contacto === 'whatsapp' ? 'WhatsApp' : 'Correo'}</dd>
                 </div>
-                <div>
-                  <dt>Horarios</dt>
-                  <dd>{f.horarios.length ? f.horarios.map((h) => HORARIO_NOMBRE[h]).join(', ') : 'Sin preferencia'}</dd>
-                </div>
+                {f.horarios.length > 0 && (
+                  <div>
+                    <dt>Horarios</dt>
+                    <dd>{f.horarios.map((h) => HORARIO_NOMBRE[h]).join(', ')}</dd>
+                  </div>
+                )}
                 <div>
                   <dt>Zona horaria</dt>
                   <dd>

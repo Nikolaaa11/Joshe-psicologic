@@ -10,6 +10,18 @@ function urlBase(): string {
   return 'http://localhost:3000';
 }
 
+/** Página de reservas de Google Calendar, si existe. Solo se aceptan direcciones de Google. */
+function urlReservas(): string {
+  const valor = (process.env.NEXT_PUBLIC_AGENDA_URL ?? '').trim();
+  try {
+    const u = new URL(valor);
+    const deGoogle = u.hostname === 'calendar.google.com' || u.hostname === 'calendar.app.google';
+    return u.protocol === 'https:' && deGoogle ? valor : '';
+  } catch {
+    return '';
+  }
+}
+
 export const site = {
   nombre: 'José Ignacio Abarca',
   nombreCompleto: 'José Ignacio Abarca Fuentealba',
@@ -20,6 +32,13 @@ export const site = {
   whatsapp: (process.env.NEXT_PUBLIC_WHATSAPP ?? '').replace(/\D/g, ''),
   ciudad: 'Barcelona',
   zonaHoraria: 'Europe/Madrid',
+  zonaChile: 'America/Santiago',
+  /**
+   * Calendario de la solicitud: horas de Barcelona entre las que puede empezar
+   * una sesión, duración que se propone al agendar y días que se muestran.
+   */
+  agenda: { desde: 8, hasta: 23, minutos: 60, dias: 60 },
+  reservas: urlReservas(),
   url: urlBase(),
   titulo: 'José Ignacio Abarca, psicólogo. Psicoterapia online en español',
   descripcion:

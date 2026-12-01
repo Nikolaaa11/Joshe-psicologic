@@ -2,9 +2,11 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
+import { diaLargo, horaEn } from '@/lib/calendario';
 import { site } from '@/lib/site';
 import { EVENTO_TEMA } from '@/lib/tema';
-import { HORARIOS, HORARIO_NOMBRE, TEMAS, TEMA_NOMBRE, type Horario, type Tema } from '@/lib/tipos';
+import { TEMAS, TEMA_NOMBRE, type Tema } from '@/lib/tipos';
+import { Calendario } from './Calendario';
 import { IconoCheck } from './Iconos';
 
 type Fase = 'llenando' | 'enviando' | 'enviada';
@@ -14,7 +16,8 @@ type Datos = {
   paraQuien: 'adulto' | 'adolescente';
   temas: Tema[];
   motivo: string;
-  horarios: Horario[];
+  /** Instante propuesto en el calendario (ISO), o vacío. */
+  propuesta: string;
   contacto: 'email' | 'whatsapp';
   nombre: string;
   email: string;
@@ -27,7 +30,7 @@ const INICIAL: Datos = {
   paraQuien: 'adulto',
   temas: [],
   motivo: '',
-  horarios: [],
+  propuesta: '',
   contacto: 'email',
   nombre: '',
   email: '',
@@ -51,6 +54,7 @@ export function Formulario() {
   const [errores, setErrores] = useState<Errores>({});
   const [fallo, setFallo] = useState('');
   const [zona, setZona] = useState('');
+  const propuesta = d.propuesta ? new Date(d.propuesta) : null;
 
   const inicio = useRef(0);
   const recomendacion = useRef('');
@@ -179,6 +183,12 @@ export function Formulario() {
           Gracias, {d.nombre.trim().split(' ')[0]}. Leo cada mensaje personalmente y te escribiré{' '}
           {porCorreo ? `a ${d.email.trim()}` : `por WhatsApp al ${d.telefono.trim()}`} para coordinar tu primera sesión.
         </p>
+        {propuesta && (
+          <p>
+            Propusiste el {diaLargo(propuesta)} a las {horaEn(propuesta)}. Te confirmo esa hora o te ofrezco otra
+            cercana.
+          </p>
+        )}
         <p className="nota">
           {porCorreo
             ? 'Si no ves mi respuesta en unos días, revisa la carpeta de correo no deseado o escríbeme a'
@@ -285,26 +295,16 @@ export function Formulario() {
 
           {paso === 2 && (
             <>
-              <fieldset className="campo">
-                <legend>
-                  Horarios que te sirven <span className="suave">En tu hora local</span>
-                </legend>
-                <div className="fichas">
-                  {HORARIOS.map((h) => (
-                    <label className="ficha" key={h}>
-                      <input
-                        type="checkbox"
-                        name="horarios"
-                        value={h}
-                        checked={d.horarios.includes(h)}
-                        onChange={() => set('horarios', alternar(d.horarios, h))}
-                      />
-                      <span>{HORARIO_NOMBRE[h]}</span>
-                    </label>
-                  ))}
-                </div>
-                {zona && <p className="campo__ayuda">Tu zona horaria: {zona.replace(/_/g, ' ')}.</p>}
-              </fieldset>
+              <p className="paso__ayuda">
+                Propón un día y una hora. Te confirmo esa hora o te ofrezco otra cercana. Si prefieres, continúa sin
+                elegir y lo coordinamos por mensaje.
+              </p>
+              <Calendario valor={d.propuesta} onCambio={(iso) => set('propuesta', iso)} />
+            </>
+          )}
+
+          {paso === 3 && (
+            <>
               <fieldset className="campo">
                 <legend>¿Por dónde prefieres que te responda?</legend>
                 <div className="fichas">
@@ -330,11 +330,6 @@ export function Formulario() {
                   </label>
                 </div>
               </fieldset>
-            </>
-          )}
-
-          {paso === 3 && (
-            <>
               <div className="campo">
                 <label htmlFor="f-nombre">Tu nombre</label>
                 <input

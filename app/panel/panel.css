@@ -222,6 +222,13 @@
   margin-top: 1.15rem;
 }
 
+.solicitud-fila__propuesta {
+  grid-column: 1 / -1;
+  padding: 0.8rem 1rem;
+  border-radius: var(--r-s);
+  background: var(--acento-claro);
+}
+
 .solicitud-fila__datos dt {
   font-size: 0.8125rem;
   color: var(--tinta-suave);

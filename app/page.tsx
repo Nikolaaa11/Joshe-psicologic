@@ -12,6 +12,7 @@ import { IconoCandado, IconoLibro, IconoPalabra, IconoPersonas, IconoVideo } fro
 import { Motivos } from '@/components/Motivos';
 import { Pie } from '@/components/Pie';
 import { Relojes } from '@/components/Reloj';
+import { Reservas } from '@/components/Reservas';
 import { Trayectoria } from '@/components/Trayectoria';
 import { enlaceWhatsApp, hechos, pasos, preguntas, site } from '@/lib/site';
 
@@ -297,7 +298,7 @@ export default function Inicio() {
           <div className="contenedor">
             <div className="encabezado encabezado--centro">
               <h2 id="t-solicitud">Pide tu primera sesión.</h2>
-              <p className="entrada">Cuatro preguntas breves. No necesitas tenerlo claro para empezar.</p>
+              <p className="entrada">Cuatro pasos breves. No necesitas tenerlo claro para empezar.</p>
             </div>
 
             <Formulario />
@@ -307,6 +308,8 @@ export default function Inicio() {
               <li>Tus datos se guardan cifrados.</li>
               <li>Sin compromiso de continuar.</li>
             </ul>
+
+            {site.reservas && <Reservas url={site.reservas} />}
 
             {enlaceWhatsApp && (
               <p className="directo">

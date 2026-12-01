@@ -18,7 +18,8 @@ export async function GET() {
   const filas = await listar();
   const cabecera = [
     'Fecha', 'Estado', 'Nombre', 'Correo', 'Teléfono', 'Para quién', 'Horarios',
-    'Contactar por', 'Zona horaria', 'Origen', 'Enlace de recomendación', 'Temas', 'Motivo', 'Notas',
+    'Contactar por', 'Zona horaria', 'Origen', 'Enlace de recomendación', 'Temas',
+    'Hora propuesta (UTC)', 'Motivo', 'Notas',
   ];
   const lineas = filas.map((i) =>
     [
@@ -34,6 +35,7 @@ export async function GET() {
       i.origen ? ORIGEN_NOMBRE[i.origen] : '',
       i.ref,
       (i.temas ?? []).map((t) => TEMA_NOMBRE[t]).join(', '),
+      i.propuesta ?? '',
       i.motivo,
       i.notas,
     ]
