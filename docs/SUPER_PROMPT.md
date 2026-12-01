@@ -59,36 +59,41 @@ Métrica única: solicitudes de primera sesión recibidas.
 
 ## 5. Dirección de diseño — lienzo blanco, una luz encendida
 
-Segunda versión, pedida por el cliente: estilo Apple, fondo blanco, bloques de
-esquinas redondeadas e interacción. La idea de fondo se mantiene: una ventana
+Estilo pedido por el cliente: fondo blanco, bloques de esquinas redondeadas,
+interacción, y que no parezca una plantilla. La idea de fondo no cambia: una ventana
 encendida al anochecer dice "aquí hay alguien".
 
+- **Un solo gesto.** Al cargar, la ventana de la portada está a oscuras y la luz se
+  enciende. Es lo único que el sitio mueve por su cuenta. No hay titulares que
+  aparecen palabra a palabra ni secciones que suben al desplazar: eso es lo que
+  hace que un sitio parezca generado.
 - **Color.** Blanco `#FFFFFF` y gris `#F5F5F7` como lienzo; tinta `#1D1D1F`; índigo
-  `#2F3FC2` para todo lo que se puede tocar; ámbar `#FFB65A` solo como luz (la marca,
-  la hora de Barcelona, el resplandor bajo la tarjeta de solicitud). Las fotos
-  conservan la hora azul y funcionan como ventanas dentro de la página blanca.
-- **Tipografía.** Inter con tamaño óptico para titulares, texto e interfaz: grande,
-  apretada y en un solo peso fuerte. Piazzolla cursiva queda reservada a las frases
-  de quienes consultan: es la única voz que no es la de la interfaz.
-- **Forma.** Radios por jerarquía: 36 px en bloques grandes, 28 px en tarjetas,
-  18 px en opciones, 12 px en campos y botones en píldora. Sin sombras grises: los
-  bloques se separan por tono, y la única "sombra" es el resplandor cálido del
-  formulario.
-- **Composición.** Portada centrada con foto de gran formato; después, todo
-  alineado a la izquierda sobre una misma retícula. Los bloques tienen tamaños y
-  contenidos distintos: no hay tres tarjetas iguales en fila.
+  `#2F3FC2` para todo lo que se puede tocar; noche `#141A3C` en bloques oscuros,
+  plana y sin degradados; ámbar `#FFB65A` solo como luz (la hora de Barcelona y el
+  resplandor bajo la tarjeta de solicitud).
+- **Tipografía.** Inter con tamaño óptico: grande, apretada y en un solo peso fuerte.
+  Las frases dichas —las de quienes consultan y la cita de José Ignacio— van en
+  Piazzolla cursiva. Las oraciones largas se parten en dos tonos: la afirmación en
+  negro y su desarrollo en gris.
+- **Forma.** Radios por jerarquía: 36 px en la portada, 28 px en bloques, 18 px en
+  opciones, 12 px en campos y botones en píldora. Sin sombras grises.
+- **Composición.** Portada: una fotografía a todo el ancho con el titular dentro.
+  Después, todo alineado a la izquierda sobre una misma retícula.
+- **Lo que se quitó a propósito.** Tarjetas con icono arriba, fila de cifras
+  grandes, etiquetas en mayúsculas, píldoras de "confianza" y degradados
+  decorativos. En su lugar: una declaración de presentación en texto grande, cuatro
+  bloques de naturaleza distinta (una afirmación, una foto, la hora en vivo y una
+  ficha de datos) y los pasos como columnas con filete y numeral.
 - **Interacción.**
   1. Explorador de motivos: se elige una frase y el detalle cambia; el botón lleva
-     al formulario con ese motivo ya marcado.
-  2. Solicitud guiada en cuatro pasos, con barra de avance, vuelta atrás sin perder
-     datos y confirmación animada. El tercer paso es un calendario para proponer día
-     y hora, en la hora local de quien visita y dentro del horario de Barcelona.
+     a la solicitud con ese motivo ya marcado.
+  2. Solicitud guiada en cuatro pasos, con barra de avance y vuelta atrás sin perder
+     datos. El tercer paso es un calendario para proponer día y hora, en la hora
+     local de quien visita y dentro del horario de Barcelona.
   3. Carrusel de trayectoria deslizable.
   4. Preguntas que se abren con suavidad.
   5. Menú de vidrio esmerilado que marca la sección actual.
   6. En el móvil, barra fija con "Pedir una primera sesión" y WhatsApp.
-  7. Revelado al desplazar y foto de portada que se asienta, solo en navegadores
-     que lo soportan y nunca con "reducir movimiento" activado.
 - **Patrones tomados de consultas y plataformas de terapia que funcionan**
   (aplicados, no copiados): cuestionario breve en lugar de formulario largo, como
   hacen Unobravo y BetterHelp; explicar el proceso en pocos pasos numerados; acción

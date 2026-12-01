@@ -101,11 +101,18 @@ export const motivos = [
   },
 ] as const;
 
-/** Tres hechos del CV, para la franja bajo la portada. */
-export const hechos = [
-  { dato: 'Más de 5 años', detalle: 'acompañando procesos terapéuticos' },
-  { dato: 'Desde 2022', detalle: 'atendiendo por videollamada' },
-  { dato: 'Universitat de Barcelona', detalle: 'Máster en psicoanálisis, en curso' },
+/** La consulta de un vistazo. Solo hechos; lo que no está definido se dice tal cual. */
+export const datosConsulta = [
+  { rotulo: 'Modalidad', texto: 'Psicoterapia individual por videollamada, en español.' },
+  { rotulo: 'Para quién', texto: 'Adolescentes y adultos. Con adolescentes, converso con su familia cuando hace falta.' },
+  { rotulo: 'Enfoque', texto: 'Integral, con perspectiva psicoanalítica.' },
+  { rotulo: 'Confidencialidad', texto: 'Lo que hablamos en sesión está protegido por el secreto profesional.' },
+  {
+    rotulo: 'Formación',
+    texto:
+      'Psicólogo por la Universidad Autónoma de Chile. Máster en psicoanálisis en la Universitat de Barcelona, en curso. Supervisión clínica regular.',
+  },
+  { rotulo: 'Valor', texto: 'Te lo informo al coordinar la primera hora, antes de que te comprometas a nada.' },
 ] as const;
 
 export const pasos = [

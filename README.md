@@ -57,6 +57,7 @@ npm run dev
 | Artículos de Recursos | `lib/recursos.ts` |
 | Colores, tipografía y composición | `app/globals.css` |
 | Fotografías | `assets/` |
+| Ventana "apagada" de la portada | `assets/ventana-apagada.webp` y `assets/ventana-ancha-apagada.webp`. Si se cambia la foto de portada, hay que rehacer estos parches y sus posiciones (`--luz-*` en `app/globals.css`) |
 | Pasos y campos de la solicitud | `components/Formulario.tsx`, `lib/tipos.ts` y `lib/validar.ts` |
 | Horario que ofrece el calendario y duración de la sesión | `agenda` en `lib/site.ts` |
 | Foto del icono | `assets/jose.jpg`, `app/icon.png` y `app/apple-icon.png` |

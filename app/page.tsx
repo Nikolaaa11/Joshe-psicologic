@@ -2,22 +2,24 @@ import Image, { getImageProps } from 'next/image';
 import Link from 'next/link';
 import escritorio from '@/assets/escritorio.jpg';
 import sillon from '@/assets/sillon.jpg';
+import apagadaAncha from '@/assets/ventana-ancha-apagada.webp';
 import ventanaAncha from '@/assets/ventana-ancha.jpg';
+import apagada from '@/assets/ventana-apagada.webp';
 import ventana from '@/assets/ventana.jpg';
 import { BarraMovil } from '@/components/BarraMovil';
 import { Cabecera } from '@/components/Cabecera';
 import { Compartir } from '@/components/Compartir';
 import { Formulario } from '@/components/Formulario';
-import { IconoCandado, IconoLibro, IconoPalabra, IconoPersonas, IconoVideo } from '@/components/Iconos';
+import { Marca } from '@/components/Iconos';
 import { Motivos } from '@/components/Motivos';
 import { Pie } from '@/components/Pie';
 import { Relojes } from '@/components/Reloj';
 import { Reservas } from '@/components/Reservas';
 import { Trayectoria } from '@/components/Trayectoria';
-import { enlaceWhatsApp, hechos, pasos, preguntas, site } from '@/lib/site';
+import { datosConsulta, enlaceWhatsApp, pasos, preguntas, site } from '@/lib/site';
 
-const TITULAR = 'Un espacio para poner en palabras lo que pesa.';
 const ALT_PORTADA = 'Fachada de un edificio de Barcelona al anochecer, con una sola ventana encendida.';
+const ANCHA = '(min-width: 700px)';
 
 function datosEstructurados() {
   return {
@@ -57,22 +59,32 @@ function datosEstructurados() {
   };
 }
 
-/** Portada con dirección de arte: foto ancha en pantallas grandes, vertical en el móvil. */
+/**
+ * La fotografía de portada, apaisada en pantallas anchas y vertical en el teléfono.
+ * Encima va un parche con la misma ventana a oscuras: al desvanecerse, la luz se enciende.
+ */
 function FotoPortada() {
   const comun = { alt: ALT_PORTADA, priority: true, quality: 80 } as const;
+  const tamanos = '(max-width: 1500px) 100vw, 1440px';
   const {
     props: { srcSet: ancha },
-  } = getImageProps({ ...comun, src: ventanaAncha, sizes: '(max-width: 1240px) 100vw, 1200px' });
+  } = getImageProps({ ...comun, src: ventanaAncha, sizes: tamanos });
   const {
     props: { srcSet: alta, ...img },
   } = getImageProps({ ...comun, src: ventana, sizes: '100vw' });
 
   return (
-    <picture>
-      <source media="(min-width: 700px)" srcSet={ancha} sizes="(max-width: 1240px) 100vw, 1200px" />
-      <source srcSet={alta} sizes="100vw" />
-      <img {...img} alt={ALT_PORTADA} />
-    </picture>
+    <>
+      <picture className="portada__foto">
+        <source media={ANCHA} srcSet={ancha} sizes={tamanos} />
+        <source srcSet={alta} sizes="100vw" />
+        <img {...img} alt={ALT_PORTADA} />
+      </picture>
+      <picture className="portada__apagada" aria-hidden="true">
+        <source media={ANCHA} srcSet={apagadaAncha.src} />
+        <img src={apagada.src} alt="" />
+      </picture>
+    </>
   );
 }
 
@@ -86,59 +98,49 @@ export default function Inicio() {
       <Cabecera />
 
       <main id="contenido">
-        {/* Portada */}
+        {/* Portada: una ventana que se enciende */}
         <section className="portada" aria-labelledby="titular">
+          <div className="portada__texto">
+            <h1 id="titular" className="titular">
+              Un espacio para poner en palabras lo que pesa.
+            </h1>
+            <p className="entrada">Psicoterapia online en español, para adolescentes y adultos.</p>
+            <div className="portada__acciones">
+              <Link className="btn btn--primario btn--grande" href="#solicitud">
+                Pedir una primera sesión
+              </Link>
+              <Link className="btn btn--texto btn--grande" href="#como-trabajo">
+                Ver cómo trabajo
+              </Link>
+            </div>
+          </div>
+          <div className="portada__marco">
+            <FotoPortada />
+            <div className="vidrio">
+              <Relojes className="relojes relojes--vidrio" />
+            </div>
+          </div>
+        </section>
+
+        {/* Presentación */}
+        <section className="presentacion" aria-label="Presentación">
           <div className="contenedor">
-            <div className="portada__texto">
-              <h1 id="titular" className="titular dicho" aria-label={TITULAR}>
-                {TITULAR.split(' ').map((palabra, i) => (
-                  <span key={i} aria-hidden="true" style={{ '--i': i } as React.CSSProperties}>
-                    {palabra}{' '}
-                  </span>
-                ))}
-              </h1>
-              <div className="portada__despues">
-                <p className="entrada">
-                  Psicoterapia online en español con {site.nombre}, psicólogo. Para adolescentes y adultos, por
-                  videollamada, desde {site.ciudad}.
-                </p>
-                <div className="portada__acciones">
-                  <Link className="btn btn--primario btn--grande" href="#solicitud">
-                    Pedir una primera sesión
-                  </Link>
-                  <Link className="btn btn--texto btn--grande" href="#como-trabajo">
-                    Ver cómo trabajo
-                  </Link>
-                </div>
-              </div>
-            </div>
-
-            <div className="portada__marco">
-              <FotoPortada />
-              <div className="vidrio">
-                <Relojes className="relojes relojes--vidrio" />
-              </div>
-            </div>
-
-            <ul className="hechos">
-              {hechos.map((h) => (
-                <li key={h.dato}>
-                  <strong>{h.dato}</strong>
-                  <span>{h.detalle}</span>
-                </li>
-              ))}
-            </ul>
+            <p className="declaracion">
+              Soy {site.nombre}, psicólogo.{' '}
+              <span className="tenue">
+                Acompaño a adolescentes y adultos en psicoterapia individual, por videollamada y en español. Llevo más
+                de cinco años trabajando en colegios, salud pública, programas comunitarios y consulta particular.
+              </span>
+            </p>
           </div>
         </section>
 
         {/* Motivos de consulta, en palabras de quien consulta */}
         <section className="seccion seccion--gris" id="motivos" aria-labelledby="t-motivos">
           <div className="contenedor">
-            <div className="encabezado aparece">
+            <div className="encabezado">
               <h2 id="t-motivos">Casi nadie llega diciendo «tengo ansiedad».</h2>
-              <p className="entrada">
-                Se llega con frases como estas. Elige la que más se parezca a lo que te pasa.
-              </p>
+              <p className="entrada">Se llega con frases como estas. Elige la que más se parezca a lo que te pasa.</p>
             </div>
             <Motivos />
           </div>
@@ -147,15 +149,12 @@ export default function Inicio() {
         {/* Cómo trabajo */}
         <section className="seccion" id="como-trabajo" aria-labelledby="t-trabajo">
           <div className="contenedor">
-            <div className="encabezado aparece">
+            <div className="encabezado">
               <h2 id="t-trabajo">Parto de lo que dices, no de una receta.</h2>
             </div>
 
             <div className="bento">
-              <article className="tesela tesela--enfoque aparece">
-                <span className="tesela__icono">
-                  <IconoPalabra />
-                </span>
+              <article className="tesela tesela--enfoque">
                 <h3>
                   Escucho lo que dices.{' '}
                   <span className="tenue">Y también lo que se repite, lo que se evita y lo que cuesta nombrar.</span>
@@ -167,81 +166,56 @@ export default function Inicio() {
                 </p>
               </article>
 
-              <div className="tesela tesela--foto aparece">
+              <div className="tesela tesela--foto">
                 <Image
                   src={sillon}
                   alt="Un sillón azul junto a una lámpara encendida y una ventana con vista a los tejados de Barcelona al anochecer."
                   fill
                   placeholder="blur"
-                  sizes="(max-width: 860px) 100vw, 400px"
+                  sizes="(max-width: 860px) 100vw, 480px"
                 />
               </div>
 
-              <article className="tesela tesela--noche aparece">
-                <span className="tesela__icono">
-                  <IconoVideo />
-                </span>
-                <h3>Por videollamada, donde estés.</h3>
-                <p>Yo atiendo desde {site.ciudad}. El día y la hora se coordinan según tu zona horaria.</p>
+              <article className="tesela tesela--noche">
+                <div>
+                  <h3>Por videollamada, donde estés.</h3>
+                  <p>Atiendo desde {site.ciudad}. El día y la hora los coordinamos según tu zona horaria.</p>
+                </div>
                 <Relojes />
               </article>
 
-              <article className="tesela tesela--chica aparece">
-                <span className="tesela__icono">
-                  <IconoCandado />
-                </span>
-                <h3>Confidencial.</h3>
-                <p>Lo que hablamos en sesión está protegido por el secreto profesional.</p>
-              </article>
-
-              <article className="tesela tesela--media aparece">
-                <span className="tesela__icono">
-                  <IconoPersonas />
-                </span>
-                <h3>Adolescentes y adultos.</h3>
-                <p>
-                  Adapto la forma de trabajar a cada persona. Con adolescentes, converso con su familia cuando hace
-                  falta.
-                </p>
-              </article>
-
-              <article className="tesela tesela--media aparece">
-                <span className="tesela__icono">
-                  <IconoLibro />
-                </span>
-                <h3>Formación continua y supervisión clínica.</h3>
-                <p>
-                  Curso el Máster en Actuación Clínica en Psicoanálisis y Psicopatología de la Universitat de
-                  Barcelona.
-                </p>
+              <article className="tesela tesela--datos">
+                <h3>La consulta, en breve.</h3>
+                <dl className="datos">
+                  {datosConsulta.map((d) => (
+                    <div key={d.rotulo}>
+                      <dt>{d.rotulo}</dt>
+                      <dd>{d.texto}</dd>
+                    </div>
+                  ))}
+                </dl>
               </article>
             </div>
-          </div>
-        </section>
 
-        {/* Los pasos */}
-        <section className="seccion seccion--gris" aria-labelledby="t-pasos">
-          <div className="contenedor">
-            <div className="encabezado aparece">
-              <h2 id="t-pasos">Empezar es más simple de lo que parece.</h2>
-              <p className="entrada">Cuatro pasos desde tu primer mensaje.</p>
+            <div className="proceso">
+              <h3>Desde tu primer mensaje</h3>
+              <ol className="pasos">
+                {pasos.map((p) => (
+                  <li key={p.titulo}>
+                    <h4>{p.titulo}</h4>
+                    <p>{p.texto}</p>
+                  </li>
+                ))}
+              </ol>
             </div>
-            <ol className="pasos aparece">
-              {pasos.map((p) => (
-                <li key={p.titulo}>
-                  <h3>{p.titulo}</h3>
-                  <p>{p.texto}</p>
-                </li>
-              ))}
-            </ol>
           </div>
         </section>
 
         {/* Sobre mí */}
-        <section className="seccion seccion--sobre" id="sobre-mi" aria-labelledby="t-sobre">
+        <section className="seccion seccion--gris seccion--sobre" id="sobre-mi" aria-labelledby="t-sobre">
           <div className="contenedor">
             <div className="sobre">
-              <div className="sobre__foto aparece">
+              <div className="sobre__foto">
                 <Image
                   src={escritorio}
                   alt="Un escritorio al anochecer con una lámpara encendida, un cuaderno, una taza de té, audífonos y un portátil abierto."
@@ -250,23 +224,30 @@ export default function Inicio() {
                   sizes="(max-width: 860px) 100vw, 520px"
                 />
               </div>
-              <div className="sobre__texto aparece">
+              <div className="sobre__texto">
                 <h2 id="t-sobre">Quién te va a escuchar.</h2>
-                <p className="entrada">
-                  Soy {site.nombre}, psicólogo titulado en la Universidad Autónoma de Chile en 2018.
+                <blockquote className="cita voz">
+                  «Nadie llega solo con su problema: llega con su historia, su entorno y sus maneras de arreglárselas.
+                  Eso es lo que escucho.»
+                </blockquote>
+                <p className="firma">
+                  <Marca lado={48} />
+                  <span>
+                    <strong>{site.nombreCompleto}</strong>
+                    Psicólogo
+                  </span>
                 </p>
-                <p>
-                  Llevo más de cinco años acompañando a personas en contextos muy distintos: colegios, salud pública,
-                  programas comunitarios y mi consulta particular, que atiendo online desde 2022.
-                </p>
-                <p>
-                  Hoy vivo en Barcelona. Curso un máster en psicoanálisis en la Universitat de Barcelona y trabajo con
-                  adolescentes en un hospital de día.
-                </p>
-                <p>
-                  Haber trabajado con familias, escuelas y equipos de salud me enseñó que nadie llega solo con su
-                  problema: llega con su historia, su entorno y sus maneras de arreglárselas. Eso es lo que escucho.
-                </p>
+                <div className="sobre__bio">
+                  <p>
+                    Me titulé en la Universidad Autónoma de Chile en 2018. Trabajé en convivencia escolar, estuve a
+                    cargo del programa de salud mental de un centro de salud familiar y de talleres de parentalidad
+                    con más de 500 familias. Atiendo mi consulta online desde 2022.
+                  </p>
+                  <p>
+                    Hoy vivo en Barcelona, donde curso un máster en psicoanálisis en la Universitat de Barcelona y
+                    trabajo con adolescentes en un hospital de día.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -274,9 +255,9 @@ export default function Inicio() {
         </section>
 
         {/* Preguntas frecuentes */}
-        <section className="seccion seccion--linea" id="preguntas" aria-labelledby="t-preguntas">
+        <section className="seccion" id="preguntas" aria-labelledby="t-preguntas">
           <div className="contenedor dos-columnas">
-            <div className="aparece">
+            <div>
               <h2 id="t-preguntas">Lo que suelen preguntarme antes de empezar.</h2>
             </div>
             <div className="preguntas">
@@ -303,11 +284,10 @@ export default function Inicio() {
 
             <Formulario />
 
-            <ul className="garantias">
-              <li>Te respondo yo, personalmente.</li>
-              <li>Tus datos se guardan cifrados.</li>
-              <li>Sin compromiso de continuar.</li>
-            </ul>
+            <p className="garantias">
+              Te respondo yo, personalmente. Tus datos se guardan cifrados. Pedir una sesión no te compromete a
+              continuar.
+            </p>
 
             {site.reservas && <Reservas url={site.reservas} />}
 
