@@ -26,6 +26,11 @@ export const site = {
     'Psicoterapia individual por videollamada para adolescentes y adultos, en español, desde Barcelona. Ansiedad, depresión, trauma, identidad y relaciones.',
 } as const;
 
+/** Enlace de WhatsApp con un saludo ya escrito. Cadena vacía si no hay número configurado. */
+export const enlaceWhatsApp = site.whatsapp
+  ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hola José Ignacio, quisiera pedir una primera sesión.')}`
+  : '';
+
 export const motivos = [
   {
     frase: 'No puedo dejar de darle vueltas a todo.',

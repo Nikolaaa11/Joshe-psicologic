@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { site } from '@/lib/site';
+import { enlaceWhatsApp, site } from '@/lib/site';
 
 export function Pie() {
   return (
@@ -18,9 +18,9 @@ export function Pie() {
             <li>
               <a href={`mailto:${site.email}`}>{site.email}</a>
             </li>
-            {site.whatsapp && (
+            {enlaceWhatsApp && (
               <li>
-                <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer">
+                <a href={enlaceWhatsApp} target="_blank" rel="noopener noreferrer">
                   WhatsApp
                 </a>
               </li>

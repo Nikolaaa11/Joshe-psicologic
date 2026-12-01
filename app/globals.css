@@ -774,6 +774,16 @@ details[open] > summary .frase__signo::after {
   color: #dfe3fb;
 }
 
+.directo {
+  margin-top: 1.5rem;
+  color: #dfe3fb;
+}
+
+.directo a {
+  color: var(--lampara);
+  font-weight: 600;
+}
+
 .urgencia {
   margin-top: 2rem;
   font-size: var(--t-chico);

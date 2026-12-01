@@ -8,7 +8,7 @@ import { Compartir } from '@/components/Compartir';
 import { Formulario } from '@/components/Formulario';
 import { Pie } from '@/components/Pie';
 import { RelojDoble, RelojLinea } from '@/components/Reloj';
-import { motivos, pasos, preguntas, site, trayectoria } from '@/lib/site';
+import { enlaceWhatsApp, motivos, pasos, preguntas, site, trayectoria } from '@/lib/site';
 
 const TITULAR = 'Un espacio para poner en palabras lo que pesa.';
 
@@ -258,6 +258,15 @@ export default function Inicio() {
                 <li>Tus datos se guardan cifrados y solo se usan para contactarte.</li>
                 <li>Pedir una primera sesión no te compromete a continuar.</li>
               </ul>
+              {enlaceWhatsApp && (
+                <p className="directo">
+                  ¿Prefieres escribir directo?{' '}
+                  <a href={enlaceWhatsApp} target="_blank" rel="noopener noreferrer">
+                    Escríbeme por WhatsApp
+                  </a>
+                  .
+                </p>
+              )}
               <p className="urgencia">
                 <strong>Este formulario no es para urgencias.</strong> Si estás en riesgo ahora, llama al 024 o al 112
                 en España, al *4141 o al 131 en Chile, o acude al servicio de urgencias más cercano.

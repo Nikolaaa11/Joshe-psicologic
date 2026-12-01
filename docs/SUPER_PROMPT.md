@@ -48,7 +48,8 @@ Métrica única: solicitudes de primera sesión recibidas.
    luz). Nunca una persona que pueda confundirse con José Ignacio ni con pacientes.
 4. **Datos sensibles.** El formulario pide lo mínimo, exige consentimiento explícito,
    se guarda cifrado y solo se ve tras iniciar sesión. Nunca se publica su documento
-   de identidad. El teléfono no se publica hasta que él lo autorice.
+   de identidad. El WhatsApp se muestra solo si existe la variable
+   `NEXT_PUBLIC_WHATSAPP`; para retirarlo basta con vaciarla y volver a desplegar.
 5. **Emergencias.** El sitio dice con claridad que no atiende urgencias y muestra
    líneas de ayuda (España 024 / 112, Chile *4141 / 131).
 6. **Título profesional.** Se le presenta como "psicólogo" con su formación exacta.
