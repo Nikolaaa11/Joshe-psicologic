@@ -45,21 +45,45 @@ export const sitio = {
 
 export const hayCal = Boolean(sitio.cal.bautista || sitio.cal.nacho);
 
-/** "Ideología", tal como está escrita en el brief. */
+/** Lo que pensamos: las ideas del brief, escritas para quien llega, sin jerga. */
 export const ideas = [
-  { tesis: 'El sujeto está dividido.', texto: 'No somos dueños de nuestra casa. Lo que decimos dice más de lo que queremos decir.' },
+  {
+    tesis: 'Decimos más de lo que queremos decir.',
+    texto: 'Lo que se escapa al hablar también cuenta. Por eso escuchamos los detalles.',
+  },
+  { tesis: 'El síntoma es un mensaje, no un error.', texto: 'No buscamos hacerlo callar rápido, sino entender qué dice.' },
   {
     tesis: 'El deseo no es un objetivo a cumplir.',
-    texto: 'Es algo que insiste, que se contradice y que no se agota. No prometemos felicidad ni optimización.',
+    texto: 'Insiste, se contradice y no se agota. No prometemos felicidad ni optimización.',
   },
-  { tesis: 'El síntoma es un mensaje, no un error.', texto: 'No buscamos eliminarlo rápido, sino escuchar qué dice.' },
-  { tesis: 'La cura es singular.', texto: 'No hay recetas, tips ni pasos. Cada análisis inventa su propio camino.' },
-  { tesis: 'Las contradicciones son lo humano.', texto: 'No las corregimos: las leemos.' },
-  {
-    tesis: 'El saber se construye entre dos.',
-    texto: 'El analista no tiene las respuestas. El espacio nos transforma también a nosotros mientras lo construimos.',
-  },
+  { tesis: 'No hay recetas.', texto: 'Ni consejos ni pasos a seguir. Cada análisis encuentra su propio camino.' },
+  { tesis: 'Las contradicciones son lo humano.', texto: 'No las corregimos: las escuchamos.' },
+  { tesis: 'Las respuestas no las tenemos nosotros.', texto: 'Se construyen entre dos, sesión a sesión.' },
 ] as const;
+
+/** Cómo se empieza. Es una secuencia: por eso va numerada en la página. */
+export function pasos(conCal: boolean) {
+  return [
+    { titulo: 'Eliges un horario', texto: 'Aquí mismo, sin escribir mensajes. Ves las horas en tu hora local.' },
+    conCal
+      ? {
+          titulo: 'Te llega la confirmación',
+          texto: 'Por correo, con el enlace de la videollamada. Antes de la entrevista te escribe quien te atiende.',
+        }
+      : {
+          titulo: 'Te escribimos nosotros',
+          texto: 'Uno de los dos te escribe para confirmar la cita y enviarte el enlace de la videollamada.',
+        },
+    {
+      titulo: 'Primera entrevista',
+      texto: 'Nos cuentas qué te trae y resolvemos tus dudas. No es un test ni un diagnóstico.',
+    },
+    {
+      titulo: 'Decides si seguir',
+      texto: 'Si seguimos, acordamos frecuencia, horario y honorarios. Si no, no te compromete a nada.',
+    },
+  ];
+}
 
 /**
  * Quiénes somos, uno por uno. Sale del currículum de cada uno: solo formación y trabajo,
@@ -67,12 +91,16 @@ export const ideas = [
  */
 export const equipo = [
   {
-    nombre: 'Bautista Squire',
+    nombre: 'Bautista',
+    completo: 'Bautista Squire',
+    origen: 'Psicólogo, de Argentina',
     texto:
-      'Licenciado en Psicología por la Universidad Nacional de Córdoba, en Argentina. Hizo su tesis dentro de un proyecto de investigación sobre neurocognición y coordinó talleres con adolescentes en un voluntariado comunitario. En Barcelona acompaña a niños y adolescentes con necesidades específicas. Tiene, además, título de profesor de música.',
+      'Licenciado en Psicología por la Universidad Nacional de Córdoba. Hizo su tesis dentro de un proyecto de investigación sobre neurocognición y coordinó talleres con adolescentes en un voluntariado comunitario. En Barcelona acompaña a niños y adolescentes con necesidades específicas. Tiene, además, título de profesor de música.',
   },
   {
-    nombre: 'José Ignacio Abarca, Nacho',
+    nombre: 'Nacho',
+    completo: 'José Ignacio Abarca',
+    origen: 'Psicólogo, de Chile',
     texto:
       'Psicólogo por la Universidad Autónoma de Chile. Trabajó en convivencia escolar y estuvo a cargo del programa de salud mental de un centro de salud familiar. Atiende consulta online desde 2022 y, en Barcelona, trabaja con adolescentes en un hospital de día.',
   },
@@ -80,19 +108,19 @@ export const equipo = [
 
 export const preguntas = [
   {
-    q: '¿Qué es una primera entrevista?',
-    a: 'Una conversación para que cuentes qué te trae y para ver si podemos trabajar juntos. No es un test ni un diagnóstico, y no te compromete a seguir.',
-  },
-  {
     q: '¿Cómo funciona lo online?',
-    a: 'Por videollamada. Necesitas un lugar donde puedas hablar sin que te interrumpan y, si puedes, auriculares.',
+    a: 'Por videollamada, desde donde estés. Necesitas un lugar donde puedas hablar sin que te interrumpan y, si puedes, auriculares.',
   },
   {
-    q: '¿Y el encuadre?',
-    a: 'La frecuencia, el horario y los honorarios los hablamos en esa primera entrevista, antes de que decidas nada.',
+    q: '¿Cuánto cuesta?',
+    a: 'Los honorarios y la frecuencia los hablamos en la primera entrevista, antes de que decidas nada.',
   },
   {
     q: '¿Quién me atiende?',
     a: 'Uno de los dos. Puedes elegir con quién o dejar que lo decidamos según el horario.',
+  },
+  {
+    q: '¿Es confidencial?',
+    a: 'Sí. Lo que hablamos queda entre tú y quien te atiende, protegido por el secreto profesional.',
   },
 ] as const;

@@ -49,7 +49,7 @@ export async function confirmarALaPersona(r: Reserva): Promise<void> {
   await enviar(
     [r.contacto],
     'Hemos recibido tu reserva',
-    `Hola, ${r.nombre.split(' ')[0]}.\n\nHemos recibido tu solicitud de primera entrevista. ${cuando}Te escribiremos nosotros, en persona, para confirmarla y enviarte el enlace de la videollamada.\n\nSi necesitas cambiar algo, responde a este correo.\n\nBautista y Nacho\nLos in/significantes\n`,
+    `Hola, ${r.nombre.split(' ')[0]}.\n\nHemos recibido tu solicitud de primera entrevista. ${cuando}Te escribiremos nosotros, en persona, para confirmarla y enviarte el enlace de la videollamada.\n\nSi necesitas cambiar algo, responde a este correo.\n\nBautista y Nacho\nLos insignificantes\n`,
   );
 }
 
@@ -66,7 +66,7 @@ export async function recordarALaPersona(r: Reserva): Promise<boolean> {
   return enviar(
     [r.contacto],
     'Recordatorio de tu primera entrevista',
-    `Hola, ${r.nombre.split(' ')[0]}.\n\nTe recordamos la primera entrevista: ${cuando}, por videollamada.\n\nSi necesitas cambiarla o no vas a poder, responde a este correo y lo vemos.\n\nBautista y Nacho\nLos in/significantes\n`,
+    `Hola, ${r.nombre.split(' ')[0]}.\n\nTe recordamos la primera entrevista: ${cuando}, por videollamada.\n\nSi necesitas cambiarla o no vas a poder, responde a este correo y lo vemos.\n\nBautista y Nacho\nLos insignificantes\n`,
   );
 }
 

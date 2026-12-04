@@ -194,8 +194,8 @@ export function Placas() {
               aria-describedby="p-ayuda"
             />
             <p className="menor" id="p-ayuda">
-              El punto final se convierte en el punto óxido. Lo que va *entre asteriscos* queda en cursiva. Si escribes
-              in/significante, se forma el juego del nombre.
+              Si escribes «insignificante», el «in» sale en óxido, como en el logotipo. Si no, el punto final se
+              convierte en el punto óxido. Lo que va *entre asteriscos* queda en cursiva.
             </p>
           </div>
 

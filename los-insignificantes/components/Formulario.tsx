@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { diaLargo, horaEn } from '@/lib/calendario';
-import { sitio } from '@/lib/sitio';
 import { ANALISTAS, ANALISTA_NOMBRE, type Analista } from '@/lib/tipos';
 import { MOTIVO_MAX } from '@/lib/validar';
 import { Calendario } from './Calendario';
@@ -139,14 +138,20 @@ export function Formulario() {
   return (
     <form ref={form} className="hoja" onSubmit={enviar} noValidate>
       <div className="bloque">
-        <h3>Elige un horario</h3>
+        <h3 className="paso">
+          <span className="paso__n" aria-hidden="true">1</span>
+          Elige un horario
+        </h3>
         <p className="menor">Si ninguno te viene bien, déjanos tus datos de todos modos y lo coordinamos por mensaje.</p>
         <Calendario valor={horario} ocupados={ocupados} onCambio={setHorario} />
         {err('horario')}
       </div>
 
       <fieldset className="bloque">
-        <legend>¿Con quién?</legend>
+        <legend className="paso">
+          <span className="paso__n" aria-hidden="true">2</span>
+          ¿Con quién?
+        </legend>
         <div className="fichas">
           <label className="ficha">
             <input type="radio" name="con" value="" checked={con === ''} onChange={() => setCon('')} />
@@ -162,6 +167,10 @@ export function Formulario() {
       </fieldset>
 
       <div className="bloque bloque--datos">
+        <h3 className="paso">
+          <span className="paso__n" aria-hidden="true">3</span>
+          Tus datos
+        </h3>
         <div className="campo">
           <label htmlFor="r-nombre">Tu nombre</label>
           <input id="r-nombre" name="nombre" type="text" autoComplete="name" maxLength={80} required {...aria('nombre')} />
@@ -224,7 +233,6 @@ export function Formulario() {
       <button className="boton boton--ancho" type="submit" disabled={fase === 'enviando'}>
         {fase === 'enviando' ? 'Enviando reserva' : 'Enviar reserva'}
       </button>
-      <p className="menor centro">La entrevista es por videollamada. Atendemos desde {sitio.ciudad}.</p>
     </form>
   );
 }

@@ -18,7 +18,7 @@ export type SerieId = (typeof SERIES)[number]['id'];
  * Las frases salen de la "ideología" del brief. Es un punto de partida para corregir, no un texto cerrado.
  */
 export const MANIFIESTO: Placa[] = [
-  { titulo: 'Nada de lo que dices es in/significante.', cuerpo: '', pie: '', fondo: 'papel' },
+  { titulo: 'Nada de lo que dices es insignificante.', cuerpo: '', pie: '', fondo: 'papel' },
   {
     titulo: 'Empezamos por lo que nadie toma en serio.',
     cuerpo: 'Un lapsus. El nombre que no te sale. El chiste que se te escapó. El resto de un sueño.\n\nFreud construyó el psicoanálisis con eso.',

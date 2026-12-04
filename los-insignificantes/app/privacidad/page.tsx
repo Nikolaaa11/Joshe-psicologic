@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { Marca } from '@/components/Marca';
+import { Cabecera } from '@/components/Cabecera';
+import { Pie } from '@/components/Pie';
 import { hayCal, sitio } from '@/lib/sitio';
 
 export const metadata: Metadata = {
@@ -14,16 +14,7 @@ export default function Privacidad() {
   const hayCorreo = Boolean(process.env.RESEND_API_KEY && process.env.NOTIFY_FROM);
   return (
     <>
-      <header className="cabecera">
-        <div className="pagina cabecera__fila">
-          <Link href="/" className="cabecera__marca">
-            <Marca />
-          </Link>
-          <Link className="cabecera__reservar" href="/#reservar">
-            Reservar
-          </Link>
-        </div>
-      </header>
+      <Cabecera />
 
       <main id="contenido" className="pagina legal">
         <h1>Aviso de privacidad</h1>
@@ -127,24 +118,7 @@ export default function Privacidad() {
         </p>
       </main>
 
-      <footer className="pie">
-        <div className="pagina pie__fila">
-          <div className="firma">
-            <Marca />
-            <span>{sitio.bajada}</span>
-          </div>
-          <ul className="pie__enlaces">
-            <li>
-              <a href={instagram} target="_blank" rel="noopener noreferrer">
-                Instagram: @{sitio.instagram}
-              </a>
-            </li>
-            <li>
-              <Link href="/">Volver al inicio</Link>
-            </li>
-          </ul>
-        </div>
-      </footer>
+      <Pie />
     </>
   );
 }

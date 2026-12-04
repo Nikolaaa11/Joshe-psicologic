@@ -1,25 +1,21 @@
 import Link from 'next/link';
-import { Marca } from '@/components/Marca';
+import { Cabecera } from '@/components/Cabecera';
+import { Pie } from '@/components/Pie';
 
 export default function NoEncontrada() {
   return (
     <>
-      <header className="cabecera">
-        <div className="pagina cabecera__fila">
-          <Link href="/" className="cabecera__marca">
-            <Marca />
-          </Link>
-        </div>
-      </header>
-      <main id="contenido" className="pagina legal">
+      <Cabecera />
+      <main id="contenido" className="pagina legal legal--error">
         <h1>Esta página no existe</h1>
-        <p className="ensayo">Puede que el enlace esté incompleto. Un olvido, quizá.</p>
-        <p style={{ marginTop: '2rem' }}>
+        <p className="lede">Puede que el enlace esté incompleto. Un olvido, quizá.</p>
+        <p>
           <Link className="boton" href="/">
             Volver al inicio
           </Link>
         </p>
       </main>
+      <Pie />
     </>
   );
 }

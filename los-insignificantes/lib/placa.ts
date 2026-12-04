@@ -17,12 +17,12 @@ const TINTA = '#1C1B19';
 
 /** Sobre tinta, el óxido y el gris del brief se aclaran un paso para que se lean. */
 const TONOS = {
-  papel: { fondo: PAPEL, texto: TINTA, suave: 'rgba(28,27,25,0.84)', oxido: '#A3472A', gris: '#645F56', barra: '#8A847A' },
-  tinta: { fondo: TINTA, texto: PAPEL, suave: 'rgba(242,237,228,0.86)', oxido: '#C8623F', gris: '#A8A297', barra: '#8A847A' },
+  papel: { fondo: PAPEL, texto: TINTA, suave: 'rgba(28,27,25,0.84)', oxido: '#A3472A', gris: '#645F56' },
+  tinta: { fondo: TINTA, texto: PAPEL, suave: 'rgba(242,237,228,0.86)', oxido: '#C8623F', gris: '#A8A297' },
 } as const;
 
 type Tono = (typeof TONOS)[Fondo];
-type Segmento = { texto: string; cursiva: boolean; color?: 'oxido' | 'barra' };
+type Segmento = { texto: string; cursiva: boolean; color?: 'oxido' };
 type Palabra = { segmentos: Segmento[]; punto?: boolean };
 type Estilo = { familia: string; peso: number; px: number; espaciado: number };
 
@@ -58,20 +58,26 @@ function usar(ctx: CanvasRenderingContext2D, e: Estilo, cursiva = false) {
   if ('letterSpacing' in ctx) (ctx as unknown as { letterSpacing: string }).letterSpacing = `${e.espaciado}px`;
 }
 
-/** "in/significante" se compone como en el logotipo: «in» en cursiva óxido y la barra en gris. */
+/**
+ * «insignificante» se compone como en el logotipo: una sola palabra, con el «in» en óxido.
+ * También acepta la forma antigua con barra, «in/significante», y la escribe sin ella.
+ */
 function juego(segmentos: Segmento[]): Segmento[] {
   if (segmentos.length !== 1 || segmentos[0].cursiva) return segmentos;
-  const m = /^([^a-záéíóúñ]*)(in)\/(significantes?)(.*)$/i.exec(segmentos[0].texto);
+  const m = /^([^a-záéíóúñ]*)(in)\/?(significantes?)([^a-záéíóúñ]*)$/i.exec(segmentos[0].texto);
   if (!m) return segmentos;
   const partes: Segmento[] = [];
   if (m[1]) partes.push({ texto: m[1], cursiva: false });
-  partes.push({ texto: m[2], cursiva: true, color: 'oxido' }, { texto: '/', cursiva: false, color: 'barra' });
+  partes.push({ texto: m[2], cursiva: false, color: 'oxido' });
   partes.push({ texto: m[3] + m[4], cursiva: false });
   return partes;
 }
 
-/** Separa una línea en palabras. Lo que va *entre asteriscos* queda en cursiva. */
-function palabrasDe(linea: string, estado: { cursiva: boolean }): Palabra[] {
+/**
+ * Separa una línea en palabras. Lo que va *entre asteriscos* queda en cursiva.
+ * Con `marcar`, la palabra «insignificante» lleva el «in» en óxido.
+ */
+function palabrasDe(linea: string, estado: { cursiva: boolean }, marcar = false): Palabra[] {
   const palabras: Palabra[] = [];
   for (const bruto of linea.split(/\s+/).filter(Boolean)) {
     const segmentos: Segmento[] = [];
@@ -87,7 +93,7 @@ function palabrasDe(linea: string, estado: { cursiva: boolean }): Palabra[] {
       } else actual += c;
     }
     cerrar();
-    if (segmentos.length) palabras.push({ segmentos: juego(segmentos) });
+    if (segmentos.length) palabras.push({ segmentos: marcar ? juego(segmentos) : segmentos });
   }
   return palabras;
 }
@@ -101,13 +107,18 @@ function anchoPalabra(ctx: CanvasRenderingContext2D, p: Palabra, e: Estilo): num
   return p.punto ? w + e.px * 0.2 : w;
 }
 
-/** Parte el texto en renglones que entran en el ancho. Una línea vacía separa párrafos. */
-function renglones(ctx: CanvasRenderingContext2D, texto: string, e: Estilo, puntoFinal: boolean): Palabra[][] {
+/**
+ * Parte el texto en renglones que entran en el ancho. Una línea vacía separa párrafos.
+ * En la frase principal (`titulo`), «insignificante» lleva el «in» en óxido y el punto final
+ * se vuelve el punto óxido; si ya hay un «in» marcado, el punto queda en tinta: un solo acento.
+ */
+function renglones(ctx: CanvasRenderingContext2D, texto: string, e: Estilo, titulo: boolean): Palabra[][] {
   const lineas = texto.replace(/\r/g, '').split('\n');
   const estado = { cursiva: false };
-  const parrafos = lineas.map((l) => palabrasDe(l, estado));
+  const parrafos = lineas.map((l) => palabrasDe(l, estado, titulo));
+  const hayMarca = parrafos.some((p) => p.some((w) => w.segmentos.some((g) => g.color === 'oxido')));
 
-  if (puntoFinal) {
+  if (titulo && !hayMarca) {
     const ultima = [...parrafos].reverse().find((p) => p.length)?.at(-1);
     const seg = ultima?.segmentos.at(-1);
     if (ultima && seg && /[^.]\.$/.test(seg.texto)) {
@@ -248,7 +259,7 @@ export function dibujar(canvas: HTMLCanvasElement, placa: Placa, cabeza: Encabez
 
   // Abajo: la firma y la cuenta.
   const firma: Estilo = { familia: f.serif, peso: 400, px: 36, espaciado: -0.4 };
-  const marca = palabrasDe('los in/significantes', { cursiva: false });
+  const marca = palabrasDe('los insignificantes', { cursiva: false }, true);
   pintar(ctx, [marca], firma, 36, ALTO - MARGEN - 36 * 0.8, tono, tono.texto);
   if (cabeza.cuenta) {
     const cuenta: Estilo = { familia: f.sans, peso: 400, px: 25, espaciado: 0 };

@@ -1,4 +1,4 @@
-# Los in/significantes
+# Los insignificantes
 
 Sitio de la cuenta de Instagram [@in.significantes](https://www.instagram.com/in.significantes/): una sola página con «cómo trabajamos», la reserva de la primera entrevista y un registro privado para Bautista y Nacho.
 
@@ -13,7 +13,7 @@ Vive en la carpeta `los-insignificantes/` de este repositorio y se publica como 
 | Registro | `/panel` | Reservas, embudo Instagram → reservas → asistencias, exportar |
 | Imágenes | `/panel/imagenes` | Convierte texto en imágenes de Instagram (1080 × 1350) con la identidad de la marca |
 
-Los textos están en español de España, de tú.
+Los textos están en español de España, de tú. El nombre se escribe siempre «los insignificantes», en una sola palabra, con el «in» en rojo óxido (componente `Marca` en la web; en las imágenes, la palabra «insignificante» de la frase se marca sola). Nunca con barra.
 
 El enlace de la bio de Instagram debe ser `https://DOMINIO/?utm_source=instagram`. Con eso el registro distingue quién llega desde Instagram.
 

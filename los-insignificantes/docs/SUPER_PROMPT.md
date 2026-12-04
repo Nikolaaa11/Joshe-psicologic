@@ -1,4 +1,4 @@
-# Super prompt: Los in/significantes
+# Super prompt: Los insignificantes
 
 Este es el encargo completo con el que se construyó el sitio. Sirve para retomarlo o para pedirle cambios a un agente sin volver a explicar todo.
 
@@ -10,7 +10,7 @@ Identidad, según el brief de marca:
 
 - Papel crudo `#F2EDE4`, tinta `#1C1B19` y un único acento rojo óxido `#A3472A`, usado como detalle mínimo (un punto).
 - Serif para títulos y frases, sans para el cuerpo. Mucho espacio vacío. Sin degradados, sin iconos, sin emojis.
-- Voz: español de España, de tú. Frases cortas, sin promesas de bienestar ni tips. El juego del nombre es «in/significante».
+- Voz: español de España, de tú. Frases cortas, sin promesas de bienestar ni tips. El juego del nombre es el «in» de «insignificante» en óxido (ver la segunda vuelta, abajo).
 - Cinco series: Lo insignificante de la semana, Glosario insignificante, Escenas, Subrayados, Cómo trabajamos. La primera publicación es un manifiesto de cinco o seis imágenes.
 
 ## Qué hay que construir
@@ -48,3 +48,46 @@ Identidad, según el brief de marca:
 - Opciones de dominio y correo propios.
 - Un método semanal para convertir ideas en publicaciones, con plantillas para las cinco series.
 - Resumen para quien mantiene el sitio.
+
+---
+
+# Segunda vuelta: rediseño para pacientes (4 de diciembre de 2026)
+
+Encargo: «Que diga *los insignificantes* con el *in* de otro color, no con la barra. Que se vea ultra profesional y atractivo, en toda la página. Que quede solo lo que verá el paciente».
+
+## La marca
+
+- El nombre se escribe siempre **los insignificantes**, en una sola palabra. Las dos letras «in» van en rojo óxido `#A3472A` (sobre tinta, `#C8623F`), en el mismo estilo que el resto: sin cursiva, sin barra, sin separación.
+- La regla vale en la cabecera, el pie, la portada, el aviso de privacidad, la página de error, el registro, las imágenes de Instagram, la imagen para compartir enlaces y el icono de la pestaña.
+- En la frase de la portada, «insignificante» sigue la misma regla. El «in» es el único acento de color de la frase: el punto final queda en tinta.
+- Un único gesto animado en toda la página: al llegar, el «in» de la portada pasa de tinta a óxido, como si lo que parecía insignificante se marcara. Con «reducir movimiento», aparece ya en óxido.
+- En los correos, que son texto plano, se escribe «Los insignificantes».
+
+## Solo lo que ve el paciente
+
+Fuera de la página todo lo que habla a Bautista y a Nacho en lugar de a quien busca terapia: la nota sobre Lacan y el nombre, la frase de estrategia «el nombre la invita sin darle la razón», el párrafo sobre los trabajos mientras estudiaban y la nota de Instagram. El registro y la herramienta de imágenes siguen en `/panel`, sin ningún enlace desde la página.
+
+## Estructura
+
+1. Cabecera fija: la marca, enlaces a «Cómo trabajamos» y «Quiénes somos», y el botón «Reservar».
+2. Portada a pantalla completa: «Nada de lo que dices es insignificante.» en grande, la bajada, quiénes son en una línea y el botón de reserva.
+3. «Lo que parece no importar»: cinco muestras tipográficas de lo que el psicoanálisis toma en serio (un lapsus tachado, un olvido con el hueco en blanco, un chiste, un sueño, una repetición) y una frase que explica por qué empezar por ahí.
+4. «Lo que pensamos», sobre tinta: seis ideas, escritas para quien llega, sin jerga.
+5. «Cómo trabajamos»: los cuatro pasos numerados (es una secuencia) y las preguntas frecuentes: online, honorarios, quién atiende, confidencialidad.
+6. «Quiénes somos»: una línea en común y una ficha de cada uno, con nombre, país y trayectoria. Sin datos de contacto personales.
+7. Reserva: a la izquierda, lo que hay que saber antes de reservar; a la derecha, la hoja con los tres pasos del formulario. Debajo, el aviso de urgencias.
+8. Pie sobre tinta: la marca en grande, la bajada, Instagram y el aviso de privacidad.
+
+## Criterios de diseño
+
+- Paleta y tipografías del brief, sin añadir colores: papel `#F2EDE4`, hoja `#FAF7F1`, tinta `#1C1B19`, óxido `#A3472A`, gris de lectura `#645F56`. Fraunces para títulos y frases; IBM Plex Sans para el resto.
+- La tipografía hace el trabajo: sin iconos, sin emojis, sin degradados, sin sombras, sin etiquetas en mayúsculas, sin flechas en los botones.
+- Números solo donde hay secuencia: los pasos para empezar y los pasos del formulario.
+- Líneas de lectura de menos de 70 caracteres; cuerpo a 17 px como mínimo.
+- Móvil primero: nada desborda a 360 px, botones de al menos 44 px de alto, foco visible con teclado, contraste AA.
+
+## Comprobaciones
+
+- La palabra «in/» no aparece en ninguna página ni imagen; «insignificante» se lee como una sola palabra en lectores de pantalla.
+- La reserva completa, el registro y el embudo siguen pasando las pruebas de extremo a extremo.
+- Capturas en escritorio (1440 px) y móvil (390 px) revisadas antes de publicar.
