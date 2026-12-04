@@ -37,8 +37,8 @@ export default function Privacidad() {
 
         <h2>Quiénes somos</h2>
         <p>
-          Los responsables de tus datos somos Bautista y Nacho, psicólogos, con base en {sitio.ciudad}, España. Para
-          cualquier cosa relacionada con tus datos puedes escribirnos{' '}
+          Los responsables de tus datos somos Bautista Squire y José Ignacio Abarca Fuentealba, psicólogos, con base
+          en {sitio.ciudad}, España. Para cualquier cosa relacionada con tus datos puedes escribirnos{' '}
           {sitio.email ? (
             <>
               a <a href={`mailto:${sitio.email}`}>{sitio.email}</a> o

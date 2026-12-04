@@ -57,7 +57,24 @@ export const ideas = [
   { tesis: 'Las contradicciones son lo humano.', texto: 'No las corregimos: las leemos.' },
   {
     tesis: 'El saber se construye entre dos.',
-    texto: 'El analista no tiene las respuestas. El espacio nos transforma también a nosotros mientras lo armamos.',
+    texto: 'El analista no tiene las respuestas. El espacio nos transforma también a nosotros mientras lo construimos.',
+  },
+] as const;
+
+/**
+ * Quiénes somos, uno por uno. Sale del currículum de cada uno: solo formación y trabajo,
+ * nunca datos de contacto personales ni documentos de identidad.
+ */
+export const equipo = [
+  {
+    nombre: 'Bautista Squire',
+    texto:
+      'Licenciado en Psicología por la Universidad Nacional de Córdoba, en Argentina. Hizo su tesis dentro de un proyecto de investigación sobre neurocognición y coordinó talleres con adolescentes en un voluntariado comunitario. En Barcelona acompaña a niños y adolescentes con necesidades específicas. Tiene, además, título de profesor de música.',
+  },
+  {
+    nombre: 'José Ignacio Abarca, Nacho',
+    texto:
+      'Psicólogo por la Universidad Autónoma de Chile. Trabajó en convivencia escolar y estuvo a cargo del programa de salud mental de un centro de salud familiar. Atiende consulta online desde 2022 y, en Barcelona, trabaja con adolescentes en un hospital de día.',
   },
 ] as const;
 

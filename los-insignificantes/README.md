@@ -68,7 +68,7 @@ Ningún correo repite lo que la persona escribió en «qué te trae».
 - El registro permite borrar los datos de una persona. La exportación a hoja de cálculo no incluye el motivo ni las notas.
 - El aviso de privacidad promete borrar a los seis meses a quien no inició tratamiento. Ese borrado es manual: revisar el registro una vez por mes.
 
-Antes de difundir el sitio, completar en `app/privacidad/page.tsx` la identidad de los responsables (nombre completo, número de colegiado si corresponde) y un correo de contacto, y revisar el texto con alguien que conozca la normativa. Si usan Cal.com o Resend, esos servicios quedan como encargados del tratamiento.
+El aviso de privacidad ya nombra a los dos responsables con nombre y apellidos. Antes de difundir el sitio falta añadir un correo de contacto (`NEXT_PUBLIC_CONTACTO_EMAIL`) y el número de colegiado si corresponde, y revisar el texto con alguien que conozca la normativa. Si usan Cal.com o Resend, esos servicios quedan como encargados del tratamiento.
 
 ## Trabajar en local
 
@@ -83,7 +83,7 @@ Sin `BLOB_READ_WRITE_TOKEN`, las reservas se guardan en `.data/` (solo en local)
 
 ## Dónde está cada cosa
 
-- `lib/sitio.ts`: textos, horarios de la agenda, enlaces.
+- `lib/sitio.ts`: textos, horarios de la agenda, enlaces y la ficha de cada uno en «Quiénes somos» (solo formación y trabajo; nunca datos de contacto personales).
 - `lib/manifiesto.ts`: series de contenido y el borrador del manifiesto.
 - `lib/placa.ts`: cómo se dibuja una imagen.
 - `lib/almacen.ts`: guardado cifrado y conteo de visitas.

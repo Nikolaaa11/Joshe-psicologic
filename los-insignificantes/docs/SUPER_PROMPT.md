@@ -44,7 +44,7 @@ Identidad, según el brief de marca:
 
 ## Entregables fuera del código
 
-- Recomendación de herramienta de agenda por costo y facilidad (Cal.com, Calendly, Google Calendar).
+- Recomendación de herramienta de agenda por coste y facilidad (Cal.com, Calendly, Google Calendar).
 - Opciones de dominio y correo propios.
 - Un método semanal para convertir ideas en publicaciones, con plantillas para las cinco series.
 - Resumen para quien mantiene el sitio.

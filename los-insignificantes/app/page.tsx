@@ -3,7 +3,7 @@ import { AgendaCal } from '@/components/AgendaCal';
 import { Formulario } from '@/components/Formulario';
 import { Marca } from '@/components/Marca';
 import { Visita } from '@/components/Visita';
-import { hayCal, ideas, preguntas, sitio } from '@/lib/sitio';
+import { equipo, hayCal, ideas, preguntas, sitio } from '@/lib/sitio';
 
 function datosEstructurados() {
   return {
@@ -83,7 +83,7 @@ export default function Inicio() {
           <aside className="nota" aria-label="Nota sobre el nombre">
             <p>
               <span className="nota__marca" aria-hidden="true" />
-              «In-significante» lleva adentro la palabra central de Lacan. Para quien la conoce es un guiño; para quien
+              «In-significante» lleva dentro la palabra central de Lacan. Para quien la conoce es un guiño; para quien
               no, suena bien de todos modos.
             </p>
           </aside>
@@ -142,6 +142,14 @@ export default function Inicio() {
               en un colegio, en una tienda. No lo escondemos, porque es parte de lo que somos: dos migrantes que piensan
               lo humano desde dentro de la vida cotidiana.
             </p>
+            <dl className="preguntas">
+              {equipo.map((e) => (
+                <div key={e.nombre}>
+                  <dt>{e.nombre}</dt>
+                  <dd>{e.texto}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
           <aside className="nota" aria-label="Instagram">
             <p>
