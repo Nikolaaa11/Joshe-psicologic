@@ -11,7 +11,9 @@ Vive en la carpeta `los-insignificantes/` de este repositorio y se publica como 
 | Página pública | `/` | Presentación, cómo trabajamos y reserva |
 | Aviso de privacidad | `/privacidad` | Qué se guarda, dónde, quién lo ve y por cuánto tiempo |
 | Registro | `/panel` | Reservas, embudo Instagram → reservas → asistencias, exportar |
-| Placas | `/panel/placas` | Convierte texto en imágenes de Instagram (1080 × 1350) con la identidad de la marca |
+| Imágenes | `/panel/imagenes` | Convierte texto en imágenes de Instagram (1080 × 1350) con la identidad de la marca |
+
+Los textos están en español de España, de tú.
 
 El enlace de la bio de Instagram debe ser `https://DOMINIO/?utm_source=instagram`. Con eso el registro distingue quién llega desde Instagram.
 
@@ -26,7 +28,7 @@ Hay dos modos. Se elige con variables de entorno, sin tocar código.
 Pasos para activar Cal.com:
 
 1. Cada uno crea su cuenta en cal.com, conecta su calendario y crea un tipo de evento «Primera entrevista».
-2. En el evento, dejar solo nombre y correo como obligatorios. El campo de notas, opcional y con una etiqueta como «Si querés, contanos en una línea qué te trae».
+2. En el evento, dejar solo nombre y correo como obligatorios. El campo de notas, opcional y con una etiqueta como «Si quieres, cuéntanos en una línea qué te trae».
 3. Copiar el enlace con la forma `usuario/primera-entrevista` a `NEXT_PUBLIC_CAL_BAUTISTA` y `NEXT_PUBLIC_CAL_NACHO` en Vercel.
 4. En Cal.com, Settings > Developer > Webhooks: URL `https://DOMINIO/api/cal/webhook`, eventos de reserva creada, reprogramada y cancelada, y un secreto. El mismo secreto va en `CAL_WEBHOOK_SECRET`.
 5. Volver a desplegar.
@@ -83,10 +85,10 @@ Sin `BLOB_READ_WRITE_TOKEN`, las reservas se guardan en `.data/` (solo en local)
 
 - `lib/sitio.ts`: textos, horarios de la agenda, enlaces.
 - `lib/manifiesto.ts`: series de contenido y el borrador del manifiesto.
-- `lib/placa.ts`: cómo se dibuja una placa.
+- `lib/placa.ts`: cómo se dibuja una imagen.
 - `lib/almacen.ts`: guardado cifrado y conteo de visitas.
 - `app/api/`: reservas, disponibilidad, visitas, webhook de Cal.com, recordatorios y registro.
-- `contenido/manifiesto/`: las seis placas del primer posteo, exportadas desde `/panel/placas`.
+- `contenido/manifiesto/`: las seis imágenes de la primera publicación, exportadas desde `/panel/imagenes`.
 - `docs/SUPER_PROMPT.md`: el encargo completo con el que se construyó.
 
 Cada push a la rama de producción vuelve a publicar los dos sitios del repositorio.

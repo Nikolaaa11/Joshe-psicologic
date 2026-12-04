@@ -5,7 +5,7 @@ import { hayCal, sitio } from '@/lib/sitio';
 
 export const metadata: Metadata = {
   title: 'Aviso de privacidad',
-  description: 'Qué datos guardamos cuando reservás una entrevista, dónde, quién los ve y por cuánto tiempo.',
+  description: 'Qué datos guardamos cuando reservas una entrevista, dónde, quién los ve y por cuánto tiempo.',
   alternates: { canonical: '/privacidad' },
 };
 
@@ -38,7 +38,7 @@ export default function Privacidad() {
         <h2>Quiénes somos</h2>
         <p>
           Los responsables de tus datos somos Bautista y Nacho, psicólogos, con base en {sitio.ciudad}, España. Para
-          cualquier cosa relacionada con tus datos podés escribirnos{' '}
+          cualquier cosa relacionada con tus datos puedes escribirnos{' '}
           {sitio.email ? (
             <>
               a <a href={`mailto:${sitio.email}`}>{sitio.email}</a> o
@@ -54,10 +54,10 @@ export default function Privacidad() {
         <h2>Qué guardamos</h2>
         <ul>
           <li>Tu nombre y tu correo.</li>
-          <li>Tu número de WhatsApp, si decidís darlo.</li>
-          <li>El horario que elegís, con quién preferís la entrevista y tu zona horaria.</li>
-          <li>Una línea sobre qué te trae, si decidís escribirla.</li>
-          <li>Si llegaste desde Instagram, desde otro sitio o directamente.</li>
+          <li>Tu número de WhatsApp, si decides darlo.</li>
+          <li>El horario que eliges, con quién prefieres la entrevista y tu zona horaria.</li>
+          <li>Una línea sobre qué te trae, si decides escribirla.</li>
+          <li>Si has llegado desde Instagram, desde otro sitio o directamente.</li>
         </ul>
 
         <h2>Qué no pedimos</h2>
@@ -69,12 +69,12 @@ export default function Privacidad() {
         <h2>Para qué</h2>
         <p>
           Para escribirte, confirmar el horario y hacer la primera entrevista. Nada más: no enviamos publicidad, no
-          compartimos tus datos con nadie y no armamos perfiles.
+          compartimos tus datos con nadie y no elaboramos perfiles.
         </p>
 
         <h2>Con qué permiso</h2>
         <p>
-          Con tu consentimiento, que das al marcar la casilla antes de enviar. Podés retirarlo cuando quieras
+          Con tu consentimiento, que das al marcar la casilla antes de enviar. Puedes retirarlo cuando quieras
           escribiéndonos, y borramos tus datos.
         </p>
 
@@ -101,28 +101,28 @@ export default function Privacidad() {
 
         <h2>Cuánto tiempo</h2>
         <p>
-          Si no llegamos a trabajar juntos, borramos tus datos a los seis meses de tu reserva, o antes si nos lo pedís.
+          Si no llegamos a trabajar juntos, borramos tus datos a los seis meses de tu reserva, o antes si nos lo pides.
           Si empezamos un tratamiento, pasan a formar parte de tu historia clínica y se conservan el tiempo que exige
           la ley.
         </p>
 
         <h2>Tus derechos</h2>
         <p>
-          Podés pedirnos ver tus datos, corregirlos, borrarlos, limitar su uso u oponerte, y llevártelos en un formato
-          que puedas usar. Te respondemos en un mes como máximo. Si creés que no lo resolvimos bien, podés reclamar ante
+          Puedes pedirnos ver tus datos, corregirlos, borrarlos, limitar su uso u oponerte, y llevártelos en un formato
+          que puedas usar. Te respondemos en un mes como máximo. Si crees que no lo hemos resuelto bien, puedes reclamar ante
           la Agencia Española de Protección de Datos (aepd.es).
         </p>
 
         <h2>Visitas al sitio</h2>
         <p>
-          Contamos cuántas visitas llegan y si vienen de Instagram, para saber si la cuenta está sirviendo. Es solo un
+          Contamos cuántas visitas llegan y si vienen de Instagram, para saber si la cuenta está funcionando. Es solo un
           número: no guardamos tu dirección IP ni nada que te identifique, y no usamos cookies de seguimiento ni de
           publicidad.
         </p>
 
         <h2>Urgencias</h2>
         <p>
-          Este sitio no es un servicio de urgencias. Si estás en riesgo ahora, llamá al 112 o al 024 en España, o al
+          Este sitio no es un servicio de urgencias. Si estás en riesgo ahora, llama al 112 o al 024 en España, o al
           número de emergencias de tu país.
         </p>
       </main>

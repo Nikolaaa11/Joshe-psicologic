@@ -17,10 +17,10 @@ function celda(v: string): string {
  */
 export async function GET() {
   if (!(await haySesion())) {
-    return NextResponse.json({ ok: false, mensaje: 'La sesión terminó. Volvé a entrar.' }, { status: 401 });
+    return NextResponse.json({ ok: false, mensaje: 'La sesión ha terminado. Vuelve a entrar.' }, { status: 401 });
   }
   const filas = await listar();
-  const cabecera = ['Fecha del pedido', 'Estado', 'Origen', 'Vía', 'Con quién', 'Horario (UTC)', 'Zona horaria', 'Nombre', 'Correo', 'Teléfono'];
+  const cabecera = ['Fecha de la solicitud', 'Estado', 'Origen', 'Vía', 'Con quién', 'Horario (UTC)', 'Zona horaria', 'Nombre', 'Correo', 'Teléfono'];
   const lineas = filas.map((r) =>
     [
       r.creada,

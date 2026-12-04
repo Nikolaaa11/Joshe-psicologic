@@ -41,15 +41,15 @@ export async function confirmarALaPersona(r: Reserva): Promise<void> {
   if (r.horario) {
     const t = new Date(r.horario);
     try {
-      cuando = `Elegiste el ${diaLargo(t, zona)} a las ${horaEn(t, zona)} (tu hora local).\n\n`;
+      cuando = `Has elegido el ${diaLargo(t, zona)} a las ${horaEn(t, zona)} (tu hora local).\n\n`;
     } catch {
       cuando = '';
     }
   }
   await enviar(
     [r.contacto],
-    'Recibimos tu reserva',
-    `Hola, ${r.nombre.split(' ')[0]}.\n\nRecibimos tu pedido de primera entrevista. ${cuando}Te vamos a escribir nosotros, en persona, para confirmarlo y pasarte el enlace de la videollamada.\n\nSi necesitás cambiar algo, respondé este correo.\n\nBautista y Nacho\nLos in/significantes\n`,
+    'Hemos recibido tu reserva',
+    `Hola, ${r.nombre.split(' ')[0]}.\n\nHemos recibido tu solicitud de primera entrevista. ${cuando}Te escribiremos nosotros, en persona, para confirmarla y enviarte el enlace de la videollamada.\n\nSi necesitas cambiar algo, responde a este correo.\n\nBautista y Nacho\nLos in/significantes\n`,
   );
 }
 
@@ -66,12 +66,12 @@ export async function recordarALaPersona(r: Reserva): Promise<boolean> {
   return enviar(
     [r.contacto],
     'Recordatorio de tu primera entrevista',
-    `Hola, ${r.nombre.split(' ')[0]}.\n\nTe recordamos la primera entrevista: ${cuando}, por videollamada.\n\nSi necesitás cambiarla o no vas a poder, respondé este correo y lo vemos.\n\nBautista y Nacho\nLos in/significantes\n`,
+    `Hola, ${r.nombre.split(' ')[0]}.\n\nTe recordamos la primera entrevista: ${cuando}, por videollamada.\n\nSi necesitas cambiarla o no vas a poder, responde a este correo y lo vemos.\n\nBautista y Nacho\nLos in/significantes\n`,
   );
 }
 
 /** A Bautista y Nacho: solo el aviso. Los datos se leen en el panel. */
 export async function avisarAlEquipo(): Promise<void> {
   const para = (process.env.NOTIFY_EMAIL ?? '').split(',').map((s) => s.trim()).filter(Boolean);
-  await enviar(para, 'Nueva reserva de primera entrevista', `Entró una reserva nueva.\n\nPanel: ${sitio.url}/panel\n`);
+  await enviar(para, 'Nueva reserva de primera entrevista', `Ha entrado una reserva nueva.\n\nPanel: ${sitio.url}/panel\n`);
 }

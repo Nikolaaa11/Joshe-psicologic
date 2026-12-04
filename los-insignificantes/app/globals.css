@@ -586,7 +586,8 @@ a:hover {
     color 0.15s ease;
 }
 
-.calendario__dia:hover:not(:disabled) {
+/* El día elegido no cambia al pasar el cursor (ni al tocarlo en el móvil, donde el hover se queda pegado). */
+.calendario__dia:hover:not(:disabled):not([aria-pressed='true']) {
   background: color-mix(in srgb, var(--oxido) 14%, transparent);
 }
 

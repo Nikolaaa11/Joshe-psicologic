@@ -21,7 +21,7 @@ export default async function Panel() {
     [reservas, visitas] = await Promise.all([listar(), contarVisitas(DIAS)]);
   } catch (e) {
     console.error('No se pudo leer el registro', e instanceof Error ? e.message : e);
-    problema = e instanceof Error ? e.message : 'No se pudo leer el registro.';
+    problema = e instanceof Error ? e.message : 'No se ha podido leer el registro.';
   }
 
   return <PanelRegistro iniciales={reservas} visitas={visitas} dias={DIAS} problema={problema} />;

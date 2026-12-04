@@ -120,7 +120,7 @@ export function Calendario({
       {elegido && (
         <p className="calendario__resumen" role="status">
           <span>
-            Elegiste el <strong>{diaLargo(elegido)} a las {horaEn(elegido)}</strong>.
+            Has elegido el <strong>{diaLargo(elegido)} a las {horaEn(elegido)}</strong>.
           </span>
           <button type="button" className="enlace" onClick={() => onCambio('')}>
             Cambiar

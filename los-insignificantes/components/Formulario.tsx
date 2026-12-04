@@ -73,8 +73,8 @@ export function Formulario() {
     };
 
     const e: Errores = {};
-    if (datos.nombre.length < 2) e.nombre = 'Escribí tu nombre.';
-    if (!EMAIL.test(datos.contacto)) e.contacto = 'Revisá el correo: parece incompleto.';
+    if (datos.nombre.length < 2) e.nombre = 'Escribe tu nombre.';
+    if (!EMAIL.test(datos.contacto)) e.contacto = 'Revisa el correo: parece incompleto.';
     if (!datos.consentimiento) e.consentimiento = 'Necesitamos tu autorización para poder escribirte.';
     setErrores(e);
     setFallo('');
@@ -101,9 +101,9 @@ export function Formulario() {
         setHorario('');
         await cargarOcupados();
       }
-      setFallo(res.mensaje ?? 'No se pudo enviar. Probá de nuevo.');
+      setFallo(res.mensaje ?? 'No se ha podido enviar. Inténtalo de nuevo.');
     } catch {
-      setFallo('No hay conexión con el servidor. Revisá tu internet y probá de nuevo.');
+      setFallo('No hay conexión con el servidor. Revisa tu conexión e inténtalo de nuevo.');
     }
     setFase('llenando');
   }
@@ -117,12 +117,12 @@ export function Formulario() {
         </h3>
         {t ? (
           <p>
-            Gracias, {hecho.nombre}. Quedó reservado el {diaLargo(t)} a las {horaEn(t)}, en tu hora local.
+            Gracias, {hecho.nombre}. Ha quedado reservado el {diaLargo(t)} a las {horaEn(t)}, en tu hora local.
           </p>
         ) : (
-          <p>Gracias, {hecho.nombre}. Recibimos tu pedido.</p>
+          <p>Gracias, {hecho.nombre}. Hemos recibido tu solicitud.</p>
         )}
-        <p>Te vamos a escribir nosotros a {hecho.contacto} para confirmarlo y pasarte el enlace de la videollamada.</p>
+        <p>Te escribiremos nosotros a {hecho.contacto} para confirmarlo y enviarte el enlace de la videollamada.</p>
       </div>
     );
   }
@@ -139,8 +139,8 @@ export function Formulario() {
   return (
     <form ref={form} className="hoja" onSubmit={enviar} noValidate>
       <div className="bloque">
-        <h3>Elegí un horario</h3>
-        <p className="menor">Si ninguno te sirve, dejanos tus datos igual y lo coordinamos por mensaje.</p>
+        <h3>Elige un horario</h3>
+        <p className="menor">Si ninguno te viene bien, déjanos tus datos de todos modos y lo coordinamos por mensaje.</p>
         <Calendario valor={horario} ocupados={ocupados} onCambio={setHorario} />
         {err('horario')}
       </div>
@@ -200,7 +200,7 @@ export function Formulario() {
 
       {/* Campo trampa para robots: las personas no lo ven ni lo alcanzan con el teclado. */}
       <div className="trampa" aria-hidden="true">
-        <label htmlFor="r-sitio">No completes este campo</label>
+        <label htmlFor="r-sitio">No rellenes este campo</label>
         <input id="r-sitio" name="sitio_web" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 

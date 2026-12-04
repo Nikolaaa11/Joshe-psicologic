@@ -9,10 +9,10 @@ type Ctx = { params: Promise<{ id: string }> };
 
 async function permitido(): Promise<NextResponse | null> {
   if (!(await haySesion())) {
-    return NextResponse.json({ ok: false, mensaje: 'La sesión terminó. Volvé a entrar.' }, { status: 401 });
+    return NextResponse.json({ ok: false, mensaje: 'La sesión ha terminado. Vuelve a entrar.' }, { status: 401 });
   }
   if (!(await mismoOrigen())) {
-    return NextResponse.json({ ok: false, mensaje: 'Pedido no permitido.' }, { status: 403 });
+    return NextResponse.json({ ok: false, mensaje: 'Petición no permitida.' }, { status: 403 });
   }
   return null;
 }

@@ -43,7 +43,7 @@ function bajar(canvas: HTMLCanvasElement, nombre: string): Promise<void> {
 }
 
 /**
- * Convierte texto en placas de Instagram con la identidad de la marca.
+ * Convierte texto en imágenes de Instagram con la identidad de la marca.
  * El borrador se guarda solo en este navegador.
  */
 export function Placas() {
@@ -104,14 +104,14 @@ export function Placas() {
 
   function reemplazar(nuevo: Borrador, hecho: string) {
     const escrito = borrador.placas.some((p) => p.titulo.trim() || p.cuerpo.trim());
-    if (escrito && !window.confirm('Se va a reemplazar lo que está escrito. ¿Seguimos?')) return;
+    if (escrito && !window.confirm('Se va a sustituir lo que hay escrito. ¿Continuamos?')) return;
     setBorrador(nuevo);
     setIndice(0);
     avisar(hecho);
   }
 
   function archivo(n: number): string {
-    const serie = borrador.serie === 'libre' ? 'placa' : borrador.serie;
+    const serie = borrador.serie === 'libre' ? 'imagen' : borrador.serie;
     return `insignificantes-${serie}-${String(n + 1).padStart(2, '0')}.png`;
   }
 
@@ -136,7 +136,7 @@ export function Placas() {
       <header className="panel__cabecera">
         <div>
           <Marca />
-          <h1>Placas</h1>
+          <h1>Imágenes</h1>
         </div>
         <div className="panel__acciones">
           <Link className="enlace" href="/panel">
@@ -149,14 +149,14 @@ export function Placas() {
       </header>
 
       <p className="placas__intro">
-        Escribí la frase y descargá la imagen lista para Instagram ({ANCHO} × {ALTO}). Una idea por placa.
+        Escribe la frase y descarga la imagen lista para Instagram ({ANCHO} × {ALTO}). Una idea por imagen.
       </p>
 
       <div className="placas">
         <form className="hoja placas__texto" onSubmit={(e) => e.preventDefault()}>
           <div className="placas__barra">
             <strong>
-              Placa {i + 1} de {total}
+              Imagen {i + 1} de {total}
             </strong>
             <div className="placas__pasos">
               <button className="enlace" type="button" onClick={() => setIndice(i - 1)} disabled={i === 0}>
@@ -194,8 +194,8 @@ export function Placas() {
               aria-describedby="p-ayuda"
             />
             <p className="menor" id="p-ayuda">
-              El punto final se vuelve el punto óxido. Lo que va *entre asteriscos* queda en cursiva. Si escribís
-              in/significante, se arma el juego del nombre.
+              El punto final se convierte en el punto óxido. Lo que va *entre asteriscos* queda en cursiva. Si escribes
+              in/significante, se forma el juego del nombre.
             </p>
           </div>
 
@@ -240,10 +240,10 @@ export function Placas() {
 
           <div className="placas__barra">
             <button className="enlace" type="button" onClick={agregar}>
-              Agregar una placa después
+              Añadir una imagen después
             </button>
             <button className="enlace peligro" type="button" onClick={quitar}>
-              {total === 1 ? 'Vaciar' : 'Quitar esta placa'}
+              {total === 1 ? 'Vaciar' : 'Quitar esta imagen'}
             </button>
           </div>
         </form>
@@ -254,11 +254,11 @@ export function Placas() {
             width={ANCHO}
             height={ALTO}
             role="img"
-            aria-label={`Vista previa de la placa ${i + 1}: ${placa.titulo || 'vacía'}`}
+            aria-label={`Vista previa de la imagen ${i + 1}: ${placa.titulo || 'vacía'}`}
           />
           <div className="placas__descargas">
             <button className="boton" type="button" onClick={descargarEsta} disabled={!fuentes}>
-              Descargar esta placa
+              Descargar esta imagen
             </button>
             {total > 1 && (
               <button className="enlace" type="button" onClick={descargarTodas} disabled={!fuentes}>
@@ -277,7 +277,7 @@ export function Placas() {
             <button
               className="enlace"
               type="button"
-              onClick={() => reemplazar({ serie: borrador.serie, placas: [{ ...VACIA }] }, 'Listo, en blanco')}
+              onClick={() => reemplazar({ serie: borrador.serie, placas: [{ ...VACIA }] }, 'Hecho, en blanco')}
             >
               Empezar de cero
             </button>

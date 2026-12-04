@@ -44,7 +44,7 @@ export default function Inicio() {
         <section className="portada pagina" aria-labelledby="lema">
           <h1 id="lema" className="lema" aria-label={sitio.lema}>
             <span aria-hidden="true">
-              Nada de lo que decís es{' '}
+              Nada de lo que dices es{' '}
               <span className="juego">
                 <span className="juego__in">in</span>
                 <span className="juego__barra">/</span>significante
@@ -84,7 +84,7 @@ export default function Inicio() {
             <p>
               <span className="nota__marca" aria-hidden="true" />
               «In-significante» lleva adentro la palabra central de Lacan. Para quien la conoce es un guiño; para quien
-              no, igual suena bien.
+              no, suena bien de todos modos.
             </p>
           </aside>
         </section>
@@ -121,7 +121,7 @@ export default function Inicio() {
           <aside className="nota" aria-label="Para empezar">
             <p>
               <span className="nota__marca" aria-hidden="true" />
-              Para empezar: elegís un horario, te escribimos nosotros y nos encontramos por videollamada.
+              Para empezar: eliges un horario, te escribimos nosotros y nos vemos por videollamada.
             </p>
           </aside>
         </section>
@@ -140,7 +140,7 @@ export default function Inicio() {
             <p>
               Mientras estudiamos trabajamos de lo que sea: con niños autistas en la piscina, de camareros, de barman,
               en un colegio, en una tienda. No lo escondemos, porque es parte de lo que somos: dos migrantes que piensan
-              lo humano desde adentro de la vida cotidiana.
+              lo humano desde dentro de la vida cotidiana.
             </p>
           </div>
           <aside className="nota" aria-label="Instagram">
@@ -150,7 +150,7 @@ export default function Inicio() {
               <a href={`https://www.instagram.com/${sitio.instagram}/`} target="_blank" rel="noopener noreferrer">
                 @{sitio.instagram}
               </a>
-              . Una idea por vez.
+              . Una idea cada vez.
             </p>
           </aside>
         </section>
@@ -159,17 +159,17 @@ export default function Inicio() {
         <section className="seccion reservar" id="reservar" aria-labelledby="t-reservar">
           <div className="pagina">
             <div className="columna">
-              <h2 id="t-reservar">Reservá una primera entrevista</h2>
+              <h2 id="t-reservar">Reserva una primera entrevista</h2>
               <p className="ensayo">
-                Elegí un horario y dejanos cómo escribirte. Después te contactamos nosotros, en persona.
+                Elige un horario y déjanos cómo escribirte. Después te contactamos nosotros, en persona.
               </p>
             </div>
 
             {hayCal ? <AgendaCal enlaces={sitio.cal} /> : <Formulario />}
 
             <p className="urgencia">
-              <strong>Esto no es un servicio de urgencias.</strong> Si estás en riesgo ahora, llamá al 112 o al 024 en
-              España, o al número de emergencias de tu país, o acercate a la guardia más cercana.
+              <strong>Esto no es un servicio de urgencias.</strong> Si estás en riesgo ahora, llama al 112 o al 024 en
+              España, o al número de emergencias de tu país, o acude a las urgencias más cercanas.
             </p>
           </div>
         </section>

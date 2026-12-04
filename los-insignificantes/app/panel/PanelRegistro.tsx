@@ -87,7 +87,7 @@ export function PanelRegistro({
     }
     const res = (await r.json().catch(() => ({}))) as { reserva?: Reserva; mensaje?: string };
     if (!r.ok || !res.reserva) {
-      avisar(res.mensaje ?? 'No se pudo guardar. Probá de nuevo.');
+      avisar(res.mensaje ?? 'No se ha podido guardar. Inténtalo de nuevo.');
       return;
     }
     setFilas((prev) => prev.map((f) => (f.id === id ? res.reserva! : f)));
@@ -102,7 +102,7 @@ export function PanelRegistro({
       return;
     }
     if (!r.ok) {
-      avisar('No se pudo borrar. Probá de nuevo.');
+      avisar('No se ha podido borrar. Inténtalo de nuevo.');
       return;
     }
     setFilas((prev) => prev.filter((x) => x.id !== f.id));
@@ -122,8 +122,8 @@ export function PanelRegistro({
           <h1>Registro</h1>
         </div>
         <div className="panel__acciones">
-          <a className="enlace" href="/panel/placas">
-            Hacer placas
+          <a className="enlace" href="/panel/imagenes">
+            Hacer imágenes
           </a>
           <a className="enlace" href="/api/panel/export">
             Descargar hoja de cálculo
@@ -139,7 +139,7 @@ export function PanelRegistro({
 
       {problema && (
         <p className="panel__problema" role="alert">
-          No se pudo leer el registro. {problema}
+          No se ha podido leer el registro. {problema}
         </p>
       )}
 
@@ -180,7 +180,7 @@ export function PanelRegistro({
       <main className="panel__lista">
         {visibles.length === 0 && (
           <p className="panel__vacio">
-            {filas.length === 0 ? 'Cuando alguien reserve, va a aparecer acá.' : 'No hay reservas en este estado.'}
+            {filas.length === 0 ? 'Cuando alguien reserve, aparecerá aquí.' : 'No hay reservas en este estado.'}
           </p>
         )}
 
@@ -232,7 +232,7 @@ export function PanelRegistro({
                 <dd>{f.via === 'cal' ? 'Cal.com' : 'El formulario del sitio'}</dd>
               </div>
               <div>
-                <dt>Pedido recibido</dt>
+                <dt>Solicitud recibida</dt>
                 <dd>{montado ? cuando(f.creada) : ''}</dd>
               </div>
               {f.recordada && (

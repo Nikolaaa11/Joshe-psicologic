@@ -1,5 +1,5 @@
 /**
- * Dibuja una placa de Instagram (1080 × 1350) con la identidad del brief:
+ * Dibuja una imagen de Instagram (1080 × 1350) con la identidad del brief:
  * papel crudo, tinta, serif para la frase, sans para el texto y un punto óxido.
  * Todo ocurre en el navegador; el texto no se envía a ningún lado.
  */
@@ -58,7 +58,7 @@ function usar(ctx: CanvasRenderingContext2D, e: Estilo, cursiva = false) {
   if ('letterSpacing' in ctx) (ctx as unknown as { letterSpacing: string }).letterSpacing = `${e.espaciado}px`;
 }
 
-/** "in/significante" se arma como en el logotipo: «in» en cursiva óxido y la barra en gris. */
+/** "in/significante" se compone como en el logotipo: «in» en cursiva óxido y la barra en gris. */
 function juego(segmentos: Segmento[]): Segmento[] {
   if (segmentos.length !== 1 || segmentos[0].cursiva) return segmentos;
   const m = /^([^a-záéíóúñ]*)(in)\/(significantes?)(.*)$/i.exec(segmentos[0].texto);

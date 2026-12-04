@@ -1,6 +1,6 @@
 import type { Placa } from './placa';
 
-/** Las cinco series del brief, más el manifiesto y una placa suelta. */
+/** Las cinco series del brief, más el manifiesto y una imagen suelta. */
 export const SERIES = [
   { id: 'manifiesto', nombre: 'Manifiesto' },
   { id: 'semana', nombre: 'Lo insignificante de la semana' },
@@ -14,14 +14,14 @@ export const SERIES = [
 export type SerieId = (typeof SERIES)[number]['id'];
 
 /**
- * Borrador del primer posteo: el manifiesto en seis placas.
+ * Borrador de la primera publicación: el manifiesto en seis imágenes.
  * Las frases salen de la "ideología" del brief. Es un punto de partida para corregir, no un texto cerrado.
  */
 export const MANIFIESTO: Placa[] = [
-  { titulo: 'Nada de lo que decís es in/significante.', cuerpo: '', pie: '', fondo: 'papel' },
+  { titulo: 'Nada de lo que dices es in/significante.', cuerpo: '', pie: '', fondo: 'papel' },
   {
     titulo: 'Empezamos por lo que nadie toma en serio.',
-    cuerpo: 'Un lapsus. El nombre que no te sale. El chiste que se te escapó. El resto de un sueño.\n\nFreud armó el psicoanálisis con eso.',
+    cuerpo: 'Un lapsus. El nombre que no te sale. El chiste que se te escapó. El resto de un sueño.\n\nFreud construyó el psicoanálisis con eso.',
     pie: '',
     fondo: 'papel',
   },

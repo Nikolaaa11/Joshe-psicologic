@@ -22,9 +22,9 @@ export function Entrar() {
         window.location.href = '/panel';
         return;
       }
-      setError(res.mensaje ?? 'No se pudo entrar. Probá de nuevo.');
+      setError(res.mensaje ?? 'No se ha podido entrar. Inténtalo de nuevo.');
     } catch {
-      setError('No hay conexión con el servidor. Revisá tu internet y probá de nuevo.');
+      setError('No hay conexión con el servidor. Revisa tu conexión e inténtalo de nuevo.');
     }
     setEnviando(false);
   }

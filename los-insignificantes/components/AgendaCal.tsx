@@ -63,7 +63,7 @@ export function AgendaCal({ enlaces }: { enlaces: Record<Analista, string> }) {
 
       {reservada && (
         <p className="calendario__resumen" role="status">
-          Reserva hecha. Te llega la confirmación por correo y te escribimos nosotros antes de la entrevista.
+          Reserva hecha. Te llegará la confirmación por correo y te escribiremos nosotros antes de la entrevista.
         </p>
       )}
 

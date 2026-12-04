@@ -20,10 +20,10 @@ function enlaceCal(valor: string | undefined): string {
 export const sitio = {
   nombre: 'Los insignificantes',
   instagram: 'in.significantes',
-  lema: 'Nada de lo que decís es insignificante.',
+  lema: 'Nada de lo que dices es insignificante.',
   bajada: 'Psicoanálisis de lo que parece no importar.',
   descripcion:
-    'Bautista y Nacho, psicólogos de orientación psicoanalítica. Desde Barcelona, atención online en español. Reservá una primera entrevista.',
+    'Bautista y Nacho, psicólogos de orientación psicoanalítica. Desde Barcelona, atención online en español. Reserva una primera entrevista.',
   ciudad: 'Barcelona',
   zonaHoraria: 'Europe/Madrid',
   /** Correo de contacto. Vacío hasta que exista el del dominio propio. */
@@ -68,14 +68,14 @@ export const preguntas = [
   },
   {
     q: '¿Cómo funciona lo online?',
-    a: 'Por videollamada. Necesitás un lugar donde puedas hablar sin que te interrumpan y, si podés, auriculares.',
+    a: 'Por videollamada. Necesitas un lugar donde puedas hablar sin que te interrumpan y, si puedes, auriculares.',
   },
   {
     q: '¿Y el encuadre?',
-    a: 'La frecuencia, el horario y los honorarios los conversamos en esa primera entrevista, antes de que decidas nada.',
+    a: 'La frecuencia, el horario y los honorarios los hablamos en esa primera entrevista, antes de que decidas nada.',
   },
   {
     q: '¿Quién me atiende?',
-    a: 'Uno de los dos. Podés elegir con quién o dejar que lo definamos según el horario.',
+    a: 'Uno de los dos. Puedes elegir con quién o dejar que lo decidamos según el horario.',
   },
 ] as const;

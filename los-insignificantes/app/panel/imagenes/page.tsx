@@ -4,7 +4,7 @@ import { haySesion } from '@/lib/sesion';
 import { Placas } from './Placas';
 import '../panel.css';
 
-export const metadata: Metadata = { title: 'Placas', robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: 'Imágenes', robots: { index: false, follow: false } };
 export const dynamic = 'force-dynamic';
 
 export default async function PaginaPlacas() {

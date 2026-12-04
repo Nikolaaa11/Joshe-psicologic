@@ -28,14 +28,14 @@ export function validar(body: unknown): { datos?: DatosReserva; errores?: Errore
   const errores: Errores = {};
 
   const nombre = texto(b.nombre, 80);
-  if (nombre.length < 2) errores.nombre = 'Escribí tu nombre.';
+  if (nombre.length < 2) errores.nombre = 'Escribe tu nombre.';
 
   const contacto = texto(b.contacto, 120).toLowerCase();
-  if (!EMAIL.test(contacto)) errores.contacto = 'Revisá el correo: parece incompleto.';
+  if (!EMAIL.test(contacto)) errores.contacto = 'Revisa el correo: parece incompleto.';
 
   const telefono = texto(b.telefono, 30);
   if (telefono && !/^[+\d][\d\s().-]{5,}$/.test(telefono)) {
-    errores.telefono = 'Escribí el número con código de país, por ejemplo +34 600 000 000.';
+    errores.telefono = 'Escribe el número con el prefijo del país, por ejemplo +34 600 000 000.';
   }
 
   const motivo = texto(b.motivo, MOTIVO_MAX);
@@ -47,7 +47,7 @@ export function validar(body: unknown): { datos?: DatosReserva; errores?: Errore
   if (typeof b.horario === 'string' && b.horario) {
     const t = new Date(b.horario);
     if (esHorarioOfrecido(t)) horario = t.toISOString();
-    else errores.horario = 'Ese horario ya no está disponible. Elegí otro.';
+    else errores.horario = 'Ese horario ya no está disponible. Elige otro.';
   }
 
   if (b.consentimiento !== true) errores.consentimiento = 'Necesitamos tu autorización para poder escribirte.';

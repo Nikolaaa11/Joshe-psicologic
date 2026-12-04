@@ -4,14 +4,14 @@ Este es el encargo completo con el que se construyó el sitio. Sirve para retoma
 
 ## Contexto
 
-«Los insignificantes» (@in.significantes) es una cuenta de Instagram de divulgación psicoanalítica de dos psicólogos, Bautista (Argentina) y Nacho (Chile), con base en Barcelona. Atienden online, en español. La cuenta existe para que lleguen pacientes: quien lee un posteo tiene que poder reservar una primera entrevista sin escribir un mensaje directo.
+«Los insignificantes» (@in.significantes) es una cuenta de Instagram de divulgación psicoanalítica de dos psicólogos, Bautista (Argentina) y Nacho (Chile), con base en Barcelona. Atienden online, en español. La cuenta existe para que lleguen pacientes: quien lee una publicación tiene que poder reservar una primera entrevista sin escribir un mensaje directo.
 
 Identidad, según el brief de marca:
 
 - Papel crudo `#F2EDE4`, tinta `#1C1B19` y un único acento rojo óxido `#A3472A`, usado como detalle mínimo (un punto).
 - Serif para títulos y frases, sans para el cuerpo. Mucho espacio vacío. Sin degradados, sin iconos, sin emojis.
-- Voz: voseo rioplatense, frases cortas, sin promesas de bienestar ni tips. El juego del nombre es «in/significante».
-- Cinco series: Lo insignificante de la semana, Glosario insignificante, Escenas, Subrayados, Cómo trabajamos. El primer posteo es un manifiesto de cinco o seis placas.
+- Voz: español de España, de tú. Frases cortas, sin promesas de bienestar ni tips. El juego del nombre es «in/significante».
+- Cinco series: Lo insignificante de la semana, Glosario insignificante, Escenas, Subrayados, Cómo trabajamos. La primera publicación es un manifiesto de cinco o seis imágenes.
 
 ## Qué hay que construir
 
@@ -20,7 +20,7 @@ Identidad, según el brief de marca:
 3. **Formulario mínimo**: nombre y correo obligatorios; WhatsApp y una línea de «qué te trae» opcionales. Confirmación automática por correo y recordatorio el día anterior.
 4. **Privacidad (RGPD)**: consentimiento explícito antes de enviar y un aviso claro que diga qué se guarda, dónde, quién accede y por cuánto tiempo. Datos cifrados, en la Unión Europea.
 5. **Registro privado** con contraseña: lista de reservas, estado de cada una (nueva, contactada, agendada, asistió, no asistió, cerrada) y el embudo de 30 días: cuántos llegaron desde Instagram, cuántos reservaron, cuántos asistieron.
-6. **Generador de placas**: una herramienta dentro del registro para pasar de texto a imagen de Instagram con la identidad de la marca, con el manifiesto precargado como borrador.
+6. **Generador de imágenes**: una herramienta dentro del registro para pasar de texto a imagen de Instagram con la identidad de la marca, con el manifiesto precargado como borrador.
 
 ## Restricciones
 
