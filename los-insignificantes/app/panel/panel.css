@@ -1,0 +1,351 @@
+/* Registro privado: la misma hoja de papel, pensada para mirar rápido desde el teléfono. */
+
+.panel {
+  min-height: 100svh;
+  padding: clamp(1.25rem, 3vw, 2.5rem) var(--margen) 5rem;
+}
+
+.panel > * {
+  max-width: var(--ancho);
+  margin-inline: auto;
+}
+
+.panel__cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.panel h1 {
+  font-size: clamp(1.9rem, 1.4rem + 2vw, 2.75rem);
+  line-height: 1.05;
+  margin-top: 0.5rem;
+}
+
+.panel__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+.panel__problema {
+  margin-top: 1.5rem;
+  padding: 0.9rem 1rem;
+  border-left: 2px solid var(--error);
+  color: var(--error);
+}
+
+/* El embudo: tres números, de izquierda a derecha, en el orden en que ocurren. */
+.embudo {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 2rem;
+  border-block: 1px solid var(--tinta);
+}
+
+.embudo > div {
+  padding: 1.25rem 1.5rem 1.4rem 0;
+}
+
+.embudo > div + div {
+  padding-left: 1.5rem;
+  border-left: 1px solid var(--linea);
+}
+
+.embudo dt {
+  font-size: var(--t-menor);
+  color: var(--gris-texto);
+}
+
+.embudo dd {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(2.2rem, 1.6rem + 3vw, 3.6rem);
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.embudo small {
+  display: block;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: var(--t-menor);
+  color: var(--gris-texto);
+}
+
+.panel__filtros {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: 2rem;
+  padding-bottom: 0.25rem;
+  overflow-x: auto;
+}
+
+.panel__filtros button {
+  flex: none;
+  padding: 0.35rem 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--gris-texto);
+  cursor: pointer;
+}
+
+.panel__filtros button[aria-pressed='true'] {
+  border-bottom-color: var(--oxido);
+  color: var(--tinta);
+  font-weight: 500;
+}
+
+.panel__lista {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.panel__vacio {
+  padding: 3rem 1.5rem;
+  border: 1px dashed var(--linea);
+  color: var(--gris-texto);
+  text-align: center;
+}
+
+.fila {
+  gap: 1.1rem;
+  max-width: none;
+  padding: 1.25rem 1.4rem;
+}
+
+.fila[data-estado='nueva'] {
+  border-left: 3px solid var(--oxido);
+}
+
+.fila__cima {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.fila h2 {
+  font-size: 1.6rem;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.fila__cuando {
+  font-weight: 500;
+}
+
+.fila select,
+.fila textarea,
+.placas select,
+.placas textarea,
+.placas input[type='text'] {
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--linea);
+  border-radius: 2px;
+  background: var(--papel);
+  color: var(--tinta);
+  font: inherit;
+}
+
+.fila textarea,
+.placas textarea,
+.placas select,
+.placas input[type='text'] {
+  width: 100%;
+  resize: vertical;
+}
+
+.fila__estado {
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.8125rem;
+  color: var(--gris-texto);
+}
+
+.fila__contacto {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  overflow-wrap: anywhere;
+}
+
+.fila__datos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.75rem 1.5rem;
+}
+
+.fila__datos dt {
+  font-size: 0.8125rem;
+  color: var(--gris-texto);
+}
+
+.fila__motivo {
+  margin: 0;
+  padding-left: 1rem;
+  border-left: 1px solid var(--oxido);
+  overflow-wrap: anywhere;
+}
+
+.fila__notas {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.fila__notas label {
+  font-size: 0.8125rem;
+  color: var(--gris-texto);
+}
+
+.fila__pie {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+
+.peligro {
+  color: var(--error);
+  text-decoration-color: var(--error);
+}
+
+.panel__aviso {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  transform: translate(-50%, 1rem);
+  max-width: none;
+  padding: 0.7rem 1.1rem;
+  background: var(--tinta);
+  color: var(--papel);
+  font-size: var(--t-menor);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.panel__aviso[data-visible] {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.entrada-panel {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 2rem var(--margen);
+}
+
+.entrada-panel__caja {
+  width: min(100%, 24rem);
+  gap: 1rem;
+}
+
+.entrada-panel__caja h1 {
+  font-size: 2.2rem;
+  line-height: 1.05;
+}
+
+.entrada-panel__caja .campo {
+  gap: 0.75rem;
+}
+
+/* Placas: a la izquierda se escribe, a la derecha se ve la imagen tal como sale. */
+
+.placas__intro {
+  margin-top: 1.25rem;
+  color: var(--gris-texto);
+}
+
+.placas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+
+.placas__texto {
+  gap: 1.4rem;
+  max-width: none;
+}
+
+.placas__campo {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.placas__campo > label,
+.placas__campo > legend {
+  font-weight: 500;
+}
+
+.placas__campo > legend {
+  margin-bottom: 0.5rem;
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.placas__barra,
+.placas__pasos,
+.placas__descargas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.5rem;
+}
+
+.placas__barra {
+  justify-content: space-between;
+}
+
+.placas .enlace:disabled {
+  color: var(--gris);
+  text-decoration-color: transparent;
+  cursor: default;
+}
+
+.placas__vista {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  justify-items: start;
+}
+
+.placas__vista canvas {
+  display: block;
+  width: 100%;
+  max-width: 27rem;
+  height: auto;
+  border: 1px solid var(--linea);
+}
+
+@media (min-width: 900px) {
+  .placas {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+    align-items: start;
+  }
+
+  .placas__vista {
+    position: sticky;
+    top: 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .embudo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .embudo > div + div {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--linea);
+  }
+}
