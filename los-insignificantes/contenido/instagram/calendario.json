@@ -1,0 +1,154 @@
+{
+  "hora": "19:13",
+  "zona": "Europe/Madrid",
+  "etiquetas": "#psicoanálisis #psicologíaonline #terapiaonline #barcelona",
+  "nota_ia": "Foto hecha con inteligencia artificial.",
+  "piezas": [
+    {
+      "id": "manifiesto",
+      "fecha": "2026-12-05",
+      "tipo": "carrusel",
+      "carpeta": "publicaciones/01-manifiesto",
+      "ia": false,
+      "texto": "Empezamos.\n\nSomos Bautista y Nacho, psicólogos de orientación psicoanalítica. Atendemos online, en español, desde Barcelona.\n\nAquí vamos a escribir sobre lo que parece no importar: un lapsus, un olvido, un chiste, un sueño que se borra al despertar. No vas a encontrar consejos ni pasos.\n\nSi algo de lo que leas te suena, la primera entrevista se reserva desde el enlace de la bio.",
+      "alt": [
+        "Texto sobre papel: «Nada de lo que dices es insignificante.» El «in» está rodeado con un círculo rojo de bolígrafo.",
+        "Texto: «Empezamos por lo que nadie toma en serio. Un lapsus. El nombre que no te sale. El chiste que se te escapó. El resto de un sueño. Freud construyó el psicoanálisis con eso.»",
+        "Texto sobre azul: «No somos dueños de nuestra casa. Lo que decimos dice más de lo que queremos decir.»",
+        "Texto: «El síntoma es un mensaje, no un error. No buscamos eliminarlo rápido, sino escuchar qué dice.»",
+        "Texto: «No hay recetas ni atajos. No prometemos felicidad ni optimización. Cada análisis inventa su propio camino.»",
+        "Texto sobre azul: «Somos Bautista y Nacho. Dos psicólogos, uno argentino y uno chileno, en Barcelona. Atendemos online, en español. La primera entrevista se reserva desde el enlace de la bio.»"
+      ]
+    },
+    {
+      "id": "primera-entrevista",
+      "fecha": "2026-12-05",
+      "tipo": "carrusel",
+      "carpeta": "publicaciones/02-como-trabajamos-primera-entrevista",
+      "ia": false,
+      "texto": "Hay quien tarda meses en pedir una primera cita porque no sabe qué pasa en ella. Pasa esto: hablas, preguntas y, al final, decides si seguir.\n\nEs por videollamada y en español. Se reserva desde el enlace de la bio, sin escribir un mensaje: eliges día y hora y uno de los dos te escribe para confirmarla.",
+      "alt": [
+        "Texto: «¿Qué es una primera entrevista? Una conversación para ver si podemos trabajar juntos.»",
+        "Texto: «Cuentas qué te trae. Con tus palabras y a tu ritmo. No hace falta preparar nada ni saber por dónde empezar.»",
+        "Texto: «No es un examen. No hay test, ni preguntas en orden, ni un diagnóstico al final.»",
+        "Texto: «También preguntas tú. Cómo trabajamos, cada cuánto y los honorarios. Al terminar, decides si seguir. No te compromete a nada.»",
+        "Texto sobre azul: «Por videollamada y en español. Se reserva desde el enlace de la bio, sin escribir un mensaje.»"
+      ]
+    },
+    {
+      "id": "reel-lapsus",
+      "fecha": "2026-12-05",
+      "tipo": "reel",
+      "video": "reels/reel-lapsus.mp4",
+      "portada": "reels/reel-lapsus-portada.jpg",
+      "ia": true,
+      "texto": "Quería decir «Jorge». Le salió «papá».\n\nUn lapsus dura medio segundo y casi siempre acaba en risa. Para el psicoanálisis, es una manera de entrar en lo que alguien dice.\n\nPrimera entrevista: enlace en la bio."
+    },
+    {
+      "id": "repetir",
+      "fecha": "2026-12-14",
+      "tipo": "carrusel",
+      "carpeta": "publicaciones/03-lo-insignificante-repetir",
+      "ia": true,
+      "texto": "«Otra vez me ha pasado lo mismo.»\n\nUna frase que se dice muchas veces sin oírla. Lo que vuelve no siempre vuelve por casualidad.\n\nPrimera entrevista: enlace en la bio.",
+      "alt": [
+        "Una hoja blanca sobre una mesa de madera, con una taza de café y varios cercos marrones de otras tazas. Debajo, el texto: «Otra vez me ha pasado lo mismo.»",
+        "Texto: «Otra vez. La misma discusión, el mismo tipo de pareja, el mismo domingo por la tarde. Cambian las caras y la escena se parece.»",
+        "Texto sobre azul: «Lo que se repite no siempre es mala suerte. Freud lo llamó compulsión de repetición: volver al mismo sitio sin haberlo elegido. Hablarlo es una manera de empezar a verlo.»"
+      ]
+    },
+    {
+      "id": "reel-olvido",
+      "fecha": "2026-12-16",
+      "tipo": "reel",
+      "video": "reels/reel-olvido.mp4",
+      "portada": "reels/reel-olvido-portada.jpg",
+      "ia": true,
+      "texto": "Buscó las llaves toda la mañana. Estaban puestas en la puerta.\n\nUn olvido parece un fallo de memoria. A veces es otra cosa.\n\nPrimera entrevista: enlace en la bio."
+    },
+    {
+      "id": "glosario-lapsus",
+      "fecha": "2026-12-17",
+      "tipo": "carrusel",
+      "carpeta": "publicaciones/04-glosario-lapsus",
+      "ia": false,
+      "texto": "Glosario insignificante: palabras del psicoanálisis explicadas sin jerga. Hoy, lapsus.\n\nSi hay una palabra que os gustaría que explicáramos, dejadla en los comentarios.",
+      "alt": [
+        "Texto sobre azul: «Lapsus. Del latín lapsus: resbalón. Lo que se dice sin querer decirlo.»",
+        "Texto: «Quería decir Jorge y le salió papá. Lo corrige enseguida, se ríe y sigue. Pero la palabra ya estaba dicha.»",
+        "Texto: «No es un error cualquiera. Para el psicoanálisis, un lapsus es otra frase que encontró por dónde salir. Por eso vale la pena escucharlo.»",
+        "Texto: «Al hablar, al escribir, al leer. Freud les dedicó buena parte de Psicopatología de la vida cotidiana, de 1901.»"
+      ]
+    },
+    {
+      "id": "llaves",
+      "fecha": "2026-12-21",
+      "tipo": "carrusel",
+      "carpeta": "publicaciones/05-escenas-llaves",
+      "ia": true,
+      "texto": "Escenas: cosas pequeñas que pasan todos los días y que nadie cuenta.\n\nEsta empieza a las ocho de la mañana y termina por la noche, delante de la puerta.",
+      "alt": [
+        "Un manojo de llaves con un llavero rojo, puesto en la cerradura de una puerta de madera. Debajo, el texto: «Las llaves, otra vez, puestas en la puerta.»",
+        "Texto: «Sale con prisa a las ocho. Pasa el día buscando las llaves en el bolso, en el abrigo, en la oficina. Por la noche siguen ahí: en la cerradura, por fuera.»",
+        "Texto sobre azul: «Lo que se olvida también dice algo. Qué dice no se sabe de antemano. Se averigua hablando.»"
+      ]
+    },
+    {
+      "id": "freud",
+      "fecha": "2026-12-22",
+      "tipo": "carrusel",
+      "carpeta": "publicaciones/06-subrayados-freud",
+      "ia": true,
+      "texto": "Subrayados: frases de los libros con los que trabajamos.\n\nEn 1917 Freud escribió que el psicoanálisis era el tercer golpe al amor propio de la humanidad, después de Copérnico y de Darwin. El texto es corto y se lee en una tarde.",
+      "alt": [
+        "Un libro viejo abierto, con una línea subrayada a lápiz y el lápiz encima. Debajo, la cita: «El yo no es amo en su propia casa.» Sigmund Freud, Una dificultad del psicoanálisis, 1917.",
+        "Texto: «Freud lo escribió en 1917. Habla de tres golpes al amor propio de la humanidad: la Tierra no es el centro del universo, descendemos de otros animales y, el tercero, la conciencia no manda en todo lo que hacemos.»"
+      ]
+    },
+    {
+      "id": "reel-sueno",
+      "fecha": "2026-12-23",
+      "tipo": "reel",
+      "video": "reels/reel-sueno.mp4",
+      "portada": "reels/reel-sueno-portada.jpg",
+      "ia": true,
+      "texto": "«Solo me acuerdo de una puerta azul.»\n\nDe un sueño suele quedar un detalle. Ese detalle merece tanta atención como el resto.\n\nPrimera entrevista: enlace en la bio."
+    },
+    {
+      "id": "online",
+      "fecha": "2026-12-28",
+      "tipo": "carrusel",
+      "carpeta": "publicaciones/07-como-trabajamos-online",
+      "ia": true,
+      "texto": "Atendemos por videollamada y en español. Solo hace falta un lugar donde puedas hablar sin que te interrumpan.\n\nLa primera entrevista se reserva desde el enlace de la bio.",
+      "alt": [
+        "La fachada de un edificio de noche, con todas las ventanas a oscuras menos una, abierta y con luz cálida. Debajo, el texto: «¿Y si es por videollamada?»",
+        "Texto: «Desde donde estés. Un lugar donde puedas hablar sin que te interrumpan y, si puedes, auriculares. No hace falta nada más.»",
+        "Texto: «En español. Bautista es de Argentina y Nacho, de Chile. Los dos atienden desde Barcelona.»",
+        "Texto sobre azul: «La primera entrevista se reserva desde la bio. Eliges día y hora. Uno de los dos te escribe para confirmarla y enviarte el enlace de la videollamada.»"
+      ]
+    },
+    {
+      "id": "nota",
+      "fecha": "2026-12-29",
+      "tipo": "carrusel",
+      "carpeta": "publicaciones/08-lo-insignificante-nota",
+      "ia": true,
+      "texto": "«Hasta mañana, papá Jorge.»\n\nUna palabra tachada en una nota de la cocina. Nadie la iba a leer, pero estaba escrita.\n\nCerramos el año con la frase con la que empezamos: nada de lo que dices es insignificante.",
+      "alt": [
+        "Una nota de papel escrita a mano que dice «Hasta mañana, Jorge», con la palabra «papá» tachada, y una pluma al lado. Debajo, el texto: «Hasta mañana, papá Jorge.»",
+        "Texto: «Lo tachó enseguida. Una nota en la mesa de la cocina. Una palabra de más, corregida antes de que nadie la leyera.»",
+        "Texto sobre azul: «Nada de lo que dices es insignificante. Tampoco lo que tachas.» El «in» está rodeado con un círculo rojo de bolígrafo."
+      ]
+    },
+    {
+      "id": "reel-online",
+      "fecha": "2026-12-30",
+      "tipo": "reel",
+      "video": "reels/reel-online.mp4",
+      "portada": "reels/reel-online-portada.jpg",
+      "ia": true,
+      "texto": "¿Por videollamada? Desde donde estés, en español.\n\nLa primera entrevista no es un examen: hablas, preguntas y decides.\n\nEnlace en la bio."
+    }
+  ]
+}

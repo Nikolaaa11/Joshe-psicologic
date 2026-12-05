@@ -114,8 +114,9 @@ const CARRUSELES = [
       await page.getByText(`Imagen ${i + 1} de ${total}`).waitFor();
       await page.waitForTimeout(300);
       if (!(c.conFoto && i === 0)) {
-        const url = await page.locator('canvas').evaluate((cv) => cv.toDataURL('image/png'));
-        fs.writeFileSync(path.join(carpeta, `${i + 1}.png`), Buffer.from(url.split(',')[1], 'base64'));
+        // En JPG: es el único formato de imagen que acepta la API de publicación de Instagram.
+        const url = await page.locator('canvas').evaluate((cv) => cv.toDataURL('image/jpeg', 0.95));
+        fs.writeFileSync(path.join(carpeta, `${i + 1}.jpg`), Buffer.from(url.split(',')[1], 'base64'));
       }
       if (i < total - 1) await page.getByRole('button', { name: 'Siguiente', exact: true }).click();
     }

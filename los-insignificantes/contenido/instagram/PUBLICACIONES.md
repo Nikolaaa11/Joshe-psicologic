@@ -2,12 +2,12 @@
 
 Todo está hecho con la identidad de la web: página de cuaderno, tinta azul, la línea roja del margen y el bolígrafo rojo. Letras: Piazzolla y Archivo.
 
-Todo lo que hace falta para publicar del 7 al 30 de diciembre: ocho publicaciones, cuatro reels y la foto de perfil. Cada publicación está en su carpeta, con las imágenes numeradas en el orden en que se suben.
+Todo lo que hace falta para publicar del 5 al 30 de diciembre: ocho publicaciones, cuatro reels y la foto de perfil. Cada publicación está en su carpeta, con las imágenes numeradas en el orden en que se suben. Los textos, las fechas y los textos alternativos de cada pieza están también en `calendario.json`, que es lo que usa el programa que publica (ver «Publicar con el programa», al final).
 
 | Carpeta o archivo | Qué es |
 | --- | --- |
 | `perfil.png` | Foto de perfil: el «in» en tinta azul, rodeado con el círculo rojo de bolígrafo. Instagram la recorta en círculo y el dibujo queda dentro. |
-| `publicaciones/` | Las ocho publicaciones, 1080 × 1350. Una carpeta por publicación. |
+| `publicaciones/` | Las ocho publicaciones, 1080 × 1350, en JPG. Una carpeta por publicación. |
 | `reels/` | Los cuatro reels, 1080 × 1920, de 13,5 segundos, y la portada de cada uno. |
 | `fotos/` | Las fotos en grande, por si queréis usarlas en otra cosa. `bodegon.jpg`, `cuaderno.jpg` y `ventana.jpg` son las de la web nueva. |
 | `fuente/` | Las plantillas y los programas que hacen todo lo anterior. |
@@ -17,17 +17,17 @@ Todo lo que hace falta para publicar del 7 al 30 de diciembre: ocho publicacione
 - Cambiar la contraseña de Instagram y activar la verificación en dos pasos.
 - Poner en la bio el enlace `https://los-insignificantes.vercel.app/?utm_source=instagram`. Con el final `?utm_source=instagram`, el registro del panel sabe quién llega desde Instagram.
 - Comprobar la cita de Freud (publicación 6) con la edición que uséis. Aquí sale «El yo no es amo en su propia casa», de «Una dificultad del psicoanálisis» (1917); cada traducción la dice un poco distinto.
-- Las fotos de objetos están hechas con inteligencia artificial. Instagram permite marcar una publicación como hecha con IA; recomendamos activarlo. En ninguna foto hay personas, ni pacientes, ni una consulta.
+- Las fotos de objetos están hechas con inteligencia artificial. El texto de cada publicación con foto termina con «Foto hecha con inteligencia artificial.» y, si se publica a mano, Instagram permite además activar la etiqueta «Información de IA». En ninguna foto hay personas, ni pacientes, ni una consulta.
 
 ## Calendario
 
-Lunes y jueves, publicaciones; miércoles, reels. Las semanas 3 y 4 caen en Navidad: las publicaciones del jueves 24 y del jueves 31 pasan al martes 22 y al martes 29. Si preferís parar después de la semana 2 y seguir en enero, el orden sirve igual.
+La primera fila sale el sábado 5, para que el perfil no esté vacío cuando alguien llegue desde la web. Después, lunes y jueves, publicaciones; miércoles, reels; siempre a las 19:13, hora de Madrid. Las semanas 3 y 4 caen en Navidad: las publicaciones del jueves 24 y del jueves 31 pasan al martes 22 y al martes 29. Si preferís parar después de la semana 2 y seguir en enero, el orden sirve igual.
 
 | Día | Qué | Archivo |
 | --- | --- | --- |
-| Lunes 7 | Manifiesto, seis imágenes | `publicaciones/01-manifiesto` |
-| Miércoles 9 | Reel: un lapsus | `reels/reel-lapsus.mp4` |
-| Jueves 10 | Cómo trabajamos: la primera entrevista | `publicaciones/02-como-trabajamos-primera-entrevista` |
+| Sábado 5 | Manifiesto, seis imágenes | `publicaciones/01-manifiesto` |
+| Sábado 5 | Cómo trabajamos: la primera entrevista | `publicaciones/02-como-trabajamos-primera-entrevista` |
+| Sábado 5 | Reel: un lapsus | `reels/reel-lapsus.mp4` |
 | Lunes 14 | Lo insignificante de la semana: «Otra vez» | `publicaciones/03-lo-insignificante-repetir` |
 | Miércoles 16 | Reel: un olvido | `reels/reel-olvido.mp4` |
 | Jueves 17 | Glosario insignificante: lapsus | `publicaciones/04-glosario-lapsus` |
@@ -42,7 +42,7 @@ Para todas, las mismas etiquetas al final del texto, si queréis usarlas: `#psic
 
 ## Las publicaciones
 
-### 1. Manifiesto (lunes 7)
+### 1. Manifiesto (sábado 5)
 
 Seis imágenes, en orden.
 
@@ -54,7 +54,7 @@ Seis imágenes, en orden.
 >
 > Si algo de lo que leas te suena, la primera entrevista se reserva desde el enlace de la bio.
 
-### 2. Cómo trabajamos: la primera entrevista (jueves 10)
+### 2. Cómo trabajamos: la primera entrevista (sábado 5)
 
 Cinco imágenes.
 
@@ -132,7 +132,7 @@ Llevan una pista de audio en silencio. Se les puede poner música desde Instagra
 
 Al subir cada uno, en «Editar portada» se elige `reel-…-portada.jpg` de la misma carpeta: es la frase grande, y así la cuadrícula del perfil queda ordenada.
 
-### Un lapsus (miércoles 9)
+### Un lapsus (sábado 5)
 
 > Quería decir «Jorge». Le salió «papá».
 >
@@ -169,5 +169,24 @@ Al subir cada uno, en «Editar portada» se elige `reel-…-portada.jpg` de la m
 Hace falta Node, Playwright (`npm i playwright` y `npx playwright install chromium`) y ffmpeg.
 
 - **Reels, fotos con frase y foto de perfil:** los textos están en `fuente/plantillas.html`, en `REELS` y `POSTS`. Después, desde esta carpeta: `node fuente/render.js` (todo), `node fuente/render.js reel olvido` (un reel) o `node fuente/render.js post semana` (una foto).
-- **Imágenes de texto de los carruseles:** los textos están en `fuente/carruseles.js`. Las hace la herramienta del panel, así que necesita la dirección y la contraseña del panel: `PANEL_URL=https://los-insignificantes.vercel.app PANEL_CLAVE=… node fuente/carruseles.js`. La contraseña no se guarda en ningún archivo.
+- **Imágenes de texto de los carruseles:** los textos están en `fuente/carruseles.js` (los del manifiesto, en `lib/manifiesto.ts`). Las hace la herramienta del panel, así que necesita la dirección y la contraseña del panel: `PANEL_URL=https://los-insignificantes.vercel.app PANEL_CLAVE=… node fuente/carruseles.js`. La contraseña no se guarda en ningún archivo.
 - **Una imagen suelta:** lo más rápido es la herramienta del panel, en `/panel/imagenes`.
+
+Si se cambia un texto de una pieza, hay que cambiarlo también en `calendario.json`, que es de donde lo coge el programa que publica.
+
+## Publicar con el programa
+
+`fuente/publicar.py` publica las piezas de `calendario.json` con la API oficial de Instagram: carruseles con su texto alternativo, reels con su portada y, al final de cada texto, la nota de IA y las etiquetas. Antes de publicar mira lo que ya hay en la cuenta y no repite nada.
+
+    python3 fuente/publicar.py comprobar      # cuenta, límites y que todos los archivos se puedan descargar
+    python3 fuente/publicar.py hoy            # lo que toca hoy y aún no está publicado
+    python3 fuente/publicar.py nota           # una pieza concreta, por su id
+    python3 fuente/publicar.py hoy --prueba   # dice qué haría, sin publicar
+
+Necesita:
+
+- Que @in.significantes sea una cuenta profesional (Creador o Empresa).
+- Un identificador de acceso de la API de Instagram (empieza por `IGAA`). Se saca en developers.facebook.com: una app con el caso de uso «Gestionar mensajes y contenido en Instagram» → «Configuración de la API con el inicio de sesión de Instagram» → «Generar identificadores de acceso». Dura 60 días y se revoca desde la misma app. Se pasa en la variable `INSTAGRAM_TOKEN` y no se guarda en ningún archivo.
+- Que el commit esté subido a GitHub: Instagram descarga las imágenes y los vídeos del repositorio público.
+
+La foto de perfil, la bio y el enlace no se pueden cambiar por la API: se ponen a mano desde la app.

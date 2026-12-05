@@ -38,7 +38,7 @@ export const MANIFIESTO: Placa[] = [
     fondo: 'papel',
   },
   {
-    titulo: 'No hay recetas, tips ni pasos.',
+    titulo: 'No hay recetas ni atajos.',
     cuerpo: 'No prometemos felicidad ni optimización.\n\nCada análisis inventa su propio camino.',
     pie: '',
     fondo: 'papel',
