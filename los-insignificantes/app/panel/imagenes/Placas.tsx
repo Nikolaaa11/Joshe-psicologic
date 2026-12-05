@@ -194,8 +194,8 @@ export function Placas() {
               aria-describedby="p-ayuda"
             />
             <p className="menor" id="p-ayuda">
-              Si escribes «insignificante», el «in» sale en óxido, como en el logotipo. Si no, el punto final se
-              convierte en el punto óxido. Lo que va *entre asteriscos* queda en cursiva.
+              Si escribes «insignificante», el «in» sale en rojo y rodeado con un círculo, como en la web. Si no, el punto final se
+              convierte en un punto rojo. Lo que va *entre asteriscos* queda en cursiva.
             </p>
           </div>
 
@@ -232,7 +232,7 @@ export function Placas() {
               {(['papel', 'tinta'] as Fondo[]).map((f) => (
                 <label className="ficha" key={f}>
                   <input type="radio" name="fondo" value={f} checked={placa.fondo === f} onChange={() => cambiar({ fondo: f })} />
-                  <span>{f === 'papel' ? 'Papel' : 'Tinta'}</span>
+                  <span>{f === 'papel' ? 'Papel' : 'Noche'}</span>
                 </label>
               ))}
             </div>

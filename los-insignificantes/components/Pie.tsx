@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { sitio } from '@/lib/sitio';
 import { Marca } from './Marca';
 
-/** Pie sobre tinta: la marca en grande, como una firma. */
+/** Pie de noche: la marca en grande, como una firma. */
 export function Pie() {
   return (
     <footer className="pie">

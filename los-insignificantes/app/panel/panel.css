@@ -3,6 +3,8 @@
 .panel {
   min-height: 100svh;
   padding: clamp(1.25rem, 3vw, 2.5rem) var(--margen) 5rem;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 1.0625rem;
 }
 
 .panel > * {

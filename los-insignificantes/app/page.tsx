@@ -8,6 +8,33 @@ import { Pie } from '@/components/Pie';
 import { Visita } from '@/components/Visita';
 import { equipo, hayCal, ideas, pasos, preguntas, sitio } from '@/lib/sitio';
 
+/** Lo que parece no importar: cinco cosas que se dicen. El tipo va en el margen. */
+const muestras = [
+  {
+    tipo: 'Un lapsus',
+    frase: (
+      <>
+        «Hasta mañana, <s className="tachado">papá</s> Jorge.»
+      </>
+    ),
+  },
+  {
+    tipo: 'Un olvido',
+    frase: (
+      <>
+        «Se llamaba{' '}
+        <span className="hueco">
+          <span className="sr">(no le sale el nombre)</span>
+        </span>
+        . Lo tengo en la punta de la lengua.»
+      </>
+    ),
+  },
+  { tipo: 'Un chiste', frase: '«Lo dije en broma, ¿eh?»' },
+  { tipo: 'Un sueño', frase: '«Solo me acuerdo de una puerta azul.»' },
+  { tipo: 'Algo que se repite', frase: '«Otra vez me ha pasado lo mismo.»' },
+];
+
 function datosEstructurados() {
   return {
     '@context': 'https://schema.org',
@@ -33,15 +60,16 @@ export default function Inicio() {
       <Cabecera enPortada />
 
       <main id="contenido">
-        {/* Portada: la frase, y el «in» que se marca al llegar. */}
-        <section className="portada" aria-labelledby="lema">
-          <div className="pagina portada__marco">
+        {/* Portada: la frase, y el círculo de bolígrafo que se dibuja alrededor del «in». */}
+        <section className="portada margen" aria-labelledby="lema">
+          <div className="pagina folio">
             <h1 id="lema" className="lema">
               <span className="sr">{sitio.lema}</span>
               <span aria-hidden="true">
-                Nada de lo que dices es <Insignificante />.
+                Nada de lo que dices es <Insignificante marcado />.
               </span>
             </h1>
+            <p className="nota portada__nota">Un lapsus, un olvido, un chiste, un sueño.</p>
             <div className="portada__pie">
               <p className="bajada">{sitio.bajada}</p>
               <div className="portada__accion">
@@ -61,75 +89,52 @@ export default function Inicio() {
         {/* Una franja de fotografía: los objetos que parecen no importar. */}
         <figure className="franja">
           <Image
-            src="/imagenes/objetos.jpg"
-            alt="Sobre un mantel claro, separados: una llave, un billete arrugado, un botón, una taza de café, un lápiz y una nota con una palabra tachada."
+            src="/imagenes/bodegon.jpg"
+            alt="Sobre una superficie blanca, en fila y separados: una llave, un sello de correos, un clip, un botón azul, una taza con el cerco del café, una nota con una palabra tachada en rojo y un bolígrafo azul."
             width={2800}
             height={1200}
             sizes="100vw"
+            priority
           />
-          <figcaption className="pagina">Una llave, un botón, una nota tachada.</figcaption>
         </figure>
 
         {/* Lo que el psicoanálisis toma en serio, dicho con ejemplos y no con teoría. */}
-        <section className="seccion" aria-labelledby="t-muestras">
-          <div className="pagina dos-columnas">
-            <div className="dos-columnas__lado">
-              <h2 id="t-muestras">Lo que parece no importar</h2>
-              <p className="lede">
-                No hace falta un gran motivo para empezar. Lo que más pesa suele asomar en lo que parecía no importar.
-              </p>
-              <figure className="foto foto--lado">
-                <Image
-                  src="/imagenes/nota-lapsus.jpg"
-                  alt="Una nota escrita a mano: «Hasta mañana, Jorge», con la palabra «papá» tachada antes de «Jorge»."
-                  width={1440}
-                  height={1800}
-                  sizes="(max-width: 900px) 100vw, 26rem"
-                />
-              </figure>
-            </div>
-            <div>
-              <ul className="muestras">
-                <li>
-                  <p className="muestra__tipo">Un lapsus</p>
-                  <p className="muestra">
-                    «Hasta mañana, <s className="tachado">papá</s> Jorge.»
-                  </p>
+        <section className="seccion margen" aria-labelledby="t-muestras">
+          <div className="pagina folio folio--lado">
+            <p className="nota">Freud lo contó en «Psicopatología de la vida cotidiana», en 1901.</p>
+            <h2 id="t-muestras">Lo que parece no importar</h2>
+            <p className="lede">
+              No hace falta un gran motivo para empezar. Lo que más pesa suele asomar donde parecía que no había nada.
+            </p>
+            <ul className="muestras">
+              {muestras.map((m) => (
+                <li key={m.tipo}>
+                  <p className="nota muestra__tipo">{m.tipo}</p>
+                  <p className="muestra">{m.frase}</p>
                 </li>
-                <li>
-                  <p className="muestra__tipo">Un olvido</p>
-                  <p className="muestra">
-                    «Se llamaba{' '}
-                    <span className="hueco">
-                      <span className="sr">(no le sale el nombre)</span>
-                    </span>
-                    . Lo tengo en la punta de la lengua.»
-                  </p>
-                </li>
-                <li>
-                  <p className="muestra__tipo">Un chiste</p>
-                  <p className="muestra">«Lo dije en broma, ¿eh?»</p>
-                </li>
-                <li>
-                  <p className="muestra__tipo">Un sueño</p>
-                  <p className="muestra">«Solo me acuerdo de una puerta azul.»</p>
-                </li>
-                <li>
-                  <p className="muestra__tipo">Algo que se repite</p>
-                  <p className="muestra">«Otra vez me ha pasado lo mismo.»</p>
-                </li>
-              </ul>
-              <p className="muestras__cierre">
-                Freud construyó el psicoanálisis tomándose en serio todo esto. En una sesión, es por ahí por donde se
-                empieza a hablar.
-              </p>
-            </div>
+              ))}
+            </ul>
+            <p className="muestras__cierre">
+              Para el psicoanálisis, nada de esto es un despiste sin más. En una sesión, es por ahí por donde se empieza a
+              hablar.
+            </p>
+            <figure className="foto lado muestras-foto">
+              <Image
+                src="/imagenes/nota-lapsus.jpg"
+                alt="Una nota escrita a mano: «Hasta mañana, Jorge», con la palabra «papá» tachada antes de «Jorge»."
+                width={1440}
+                height={1800}
+                sizes="(max-width: 1040px) 26rem, 23rem"
+              />
+              <figcaption>«Hasta mañana, papá Jorge.» Una nota de la cocina.</figcaption>
+            </figure>
           </div>
         </section>
 
-        {/* Lo que pensamos, sobre tinta. */}
-        <section className="tinta" aria-labelledby="t-ideas">
-          <div className="pagina seccion">
+        {/* Lo que pensamos, de noche. */}
+        <section className="seccion noche margen" aria-labelledby="t-ideas">
+          <div className="pagina folio">
+            <p className="nota">Lo que guía nuestro trabajo.</p>
             <h2 id="t-ideas">Lo que pensamos</h2>
             <ul className="ideas">
               {ideas.map((i) => (
@@ -142,23 +147,35 @@ export default function Inicio() {
           </div>
         </section>
 
-        {/* Cómo trabajamos: los pasos y las dudas de antes de empezar. */}
-        <section className="seccion" id="como-trabajamos" aria-labelledby="t-como">
-          <div className="pagina">
-            <div className="encabezado">
-              <h2 id="t-como">Cómo trabajamos</h2>
-              <p className="lede">Atendemos online, por videollamada y en español. Todo empieza con una primera entrevista.</p>
-            </div>
+        {/* En tu lengua: el español como lugar, también para quien vive fuera. */}
+        <section className="seccion lengua margen" id="en-tu-lengua" aria-labelledby="t-lengua">
+          <div className="pagina folio">
+            <p className="nota">También si vives fuera de tu país.</p>
+            <h2 id="t-lengua">En tu lengua</h2>
+            <p className="lede">Hay cosas que solo se pueden decir con las palabras de casa.</p>
+            <p className="texto">
+              Atendemos en español, estés donde estés. Bautista es argentino y Nacho, chileno; los dos viven en{' '}
+              {sitio.ciudad} y saben lo que es contar la propia vida lejos de donde empezó. En sesión puedes hablar como
+              hablas: con tus expresiones, tus silencios y las palabras que se te escapen.
+            </p>
             <figure className="foto foto--ancha">
               <Image
-                src="/imagenes/mesa-ventana.jpg"
-                alt="Una mesa junto a una ventana con contraventanas de madera: un portátil abierto, unos auriculares y un vaso de agua, con la luz de la tarde."
+                src="/imagenes/cuaderno.jpg"
+                alt="Un cuaderno abierto con renglones y margen rojo. En la página de la derecha, líneas escritas a mano en azul y una palabra rodeada con un círculo rojo; encima, un bolígrafo azul."
                 width={2400}
-                height={1350}
-                sizes="(max-width: 1340px) 100vw, 78rem"
+                height={1600}
+                sizes="(max-width: 900px) 100vw, 60rem"
               />
-              <figcaption>Lo único que hace falta: un lugar donde hablar sin que te interrumpan.</figcaption>
             </figure>
+          </div>
+        </section>
+
+        {/* Cómo trabajamos: los pasos y las dudas de antes de empezar. */}
+        <section className="seccion margen" id="como-trabajamos" aria-labelledby="t-como">
+          <div className="pagina folio folio--lado">
+            <p className="nota">Online, por videollamada.</p>
+            <h2 id="t-como">Cómo trabajamos</h2>
+            <p className="lede">Todo empieza con una primera entrevista. Es una conversación, no un examen.</p>
             <ol className="pasos">
               {pasos(hayCal).map((p, n) => (
                 <li key={p.titulo}>
@@ -170,6 +187,16 @@ export default function Inicio() {
                 </li>
               ))}
             </ol>
+            <figure className="foto lado como-foto">
+              <Image
+                src="/imagenes/ventana.jpg"
+                alt="La fachada de un edificio de noche, con todas las ventanas a oscuras menos una: abierta, con luz cálida y un balcón."
+                width={1440}
+                height={1800}
+                sizes="(max-width: 1040px) 26rem, 23rem"
+              />
+              <figcaption>Lo único que hace falta: un sitio donde hablar sin que te interrumpan.</figcaption>
+            </figure>
             <dl className="preguntas">
               {preguntas.map((p) => (
                 <div key={p.q}>
@@ -182,15 +209,14 @@ export default function Inicio() {
         </section>
 
         {/* Quiénes somos. */}
-        <section className="seccion seccion--linea" id="quienes-somos" aria-labelledby="t-quienes">
-          <div className="pagina">
-            <div className="encabezado">
-              <h2 id="t-quienes">Quiénes somos</h2>
-              <p className="lede">
-                Somos dos psicólogos de orientación psicoanalítica. Nos conocimos en Barcelona, en el Máster en
-                Actuación Clínica en Psicoanálisis y Psicopatología de la Universitat de Barcelona.
-              </p>
-            </div>
+        <section className="seccion margen" id="quienes-somos" aria-labelledby="t-quienes">
+          <div className="pagina folio">
+            <p className="nota">Puedes elegir con quién hablar.</p>
+            <h2 id="t-quienes">Quiénes somos</h2>
+            <p className="lede">
+              Somos dos psicólogos de orientación psicoanalítica. Nos conocimos en {sitio.ciudad}, en el Máster en
+              Actuación Clínica en Psicoanálisis y Psicopatología de la Universitat de Barcelona.
+            </p>
             <ul className="equipo">
               {equipo.map((e) => (
                 <li key={e.nombre}>
@@ -200,7 +226,7 @@ export default function Inicio() {
                       alt={`Retrato de ${e.completo}`}
                       width={480}
                       height={600}
-                      sizes="(max-width: 600px) 7rem, 10rem"
+                      sizes="(max-width: 600px) 7.5rem, 19rem"
                     />
                   </div>
                   <h3>{e.nombre}</h3>
@@ -215,37 +241,36 @@ export default function Inicio() {
         </section>
 
         {/* Reservar. */}
-        <section className="seccion reservar" id="reservar" aria-labelledby="t-reservar">
-          <div className="pagina dos-columnas dos-columnas--reserva">
-            <div className="dos-columnas__lado">
-              <h2 id="t-reservar">Reserva una primera entrevista</h2>
-              <p className="lede">
-                {hayCal
-                  ? 'Elige día y hora en la agenda de quien prefieras.'
-                  : 'Elige un horario y déjanos cómo escribirte. Después te contactamos nosotros.'}
-              </p>
-              <ul className="garantias">
-                <li>Por videollamada y en español.</li>
-                <li>No es un diagnóstico y no te compromete a seguir.</li>
-                {!hayCal && <li>Tus datos se guardan cifrados y solo los vemos nosotros.</li>}
-              </ul>
-              <figure className="foto foto--lado foto--puerta">
-                <Image
-                  src="/imagenes/puerta-azul.jpg"
-                  alt="Una puerta azul entreabierta en una calle de Barcelona, con un hilo de luz que sale por la rendija."
-                  width={1440}
-                  height={1800}
-                  sizes="(max-width: 900px) 100vw, 22rem"
-                />
-              </figure>
-            </div>
-            <div>
+        <section className="seccion margen" id="reservar" aria-labelledby="t-reservar">
+          <div className="pagina folio folio--lado">
+            <p className="nota">Sin escribir mensajes.</p>
+            <h2 id="t-reservar">Reserva una primera entrevista</h2>
+            <p className="lede">
+              {hayCal
+                ? 'Elige día y hora en la agenda de quien prefieras.'
+                : 'Elige un horario y déjanos cómo escribirte. Después te contactamos nosotros.'}
+            </p>
+            <ul className="garantias">
+              <li>Por videollamada y en español.</li>
+              <li>No es un diagnóstico y no te compromete a seguir.</li>
+              {!hayCal && <li>Tus datos se guardan cifrados y solo los vemos nosotros.</li>}
+            </ul>
+            <div className="reserva">
               {hayCal ? <AgendaCal enlaces={sitio.cal} /> : <Formulario />}
               <p className="urgencia">
                 <strong>Esto no es un servicio de urgencias.</strong> Si estás en riesgo ahora, llama al 112 o al 024
                 en España, o al número de emergencias de tu país, o acude a las urgencias más cercanas.
               </p>
             </div>
+            <figure className="foto lado reservar-foto">
+              <Image
+                src="/imagenes/puerta-azul.jpg"
+                alt="Una puerta azul entreabierta en una calle de Barcelona, con un hilo de luz que sale por la rendija."
+                width={1440}
+                height={1800}
+                sizes="23rem"
+              />
+            </figure>
           </div>
         </section>
       </main>

@@ -8,7 +8,7 @@ Este es el encargo completo con el que se construyó el sitio. Sirve para retoma
 
 Identidad, según el brief de marca:
 
-- Papel crudo `#F2EDE4`, tinta `#1C1B19` y un único acento rojo óxido `#A3472A`, usado como detalle mínimo (un punto).
+- Papel crudo `#F2EDE4`, tinta `#1C1B19` y un único acento rojo óxido `#A3472A`, usado como detalle mínimo (un punto). (En la cuarta vuelta, abajo, la paleta pasa a tinta azul y rojo de bolígrafo.)
 - Serif para títulos y frases, sans para el cuerpo. Mucho espacio vacío. Sin degradados, sin iconos, sin emojis.
 - Voz: español de España, de tú. Frases cortas, sin promesas de bienestar ni tips. El juego del nombre es el «in» de «insignificante» en óxido (ver la segunda vuelta, abajo).
 - Cinco series: Lo insignificante de la semana, Glosario insignificante, Escenas, Subrayados, Cómo trabajamos. La primera publicación es un manifiesto de cinco o seis imágenes.
@@ -130,3 +130,41 @@ Fuera de la página todo lo que habla a Bautista y a Nacho en lugar de a quien b
 - La web sigue sin desbordes en móvil, las imágenes salen optimizadas (AVIF o WebP) y con texto alternativo.
 - La prueba completa pasa.
 - Créditos de Higgsfield: se generan solo las imágenes que se usan. Si una sale mal (texto deformado, manos, caras), se repite una vez y, si no, se descarta.
+
+
+---
+
+# Cuarta vuelta: una marca propia (5 de diciembre de 2026)
+
+## Lo que se pide
+
+Seguir mejorando y darle a la marca un valor auténtico: una tipografía mejor para psicólogos y psicoanalistas, mejores colores, imágenes y textos. Una versión nueva de todo.
+
+## La idea: el margen
+
+- Lo insignificante es lo que queda al margen. La web es una página de cuaderno: una línea roja de margen recorre la página de arriba abajo y, en la columna del margen, van las notas: el tipo de cada ejemplo (un lapsus, un olvido), el número de cada paso, una frase que acompaña al título.
+- Tinta azul para escribir y un bolígrafo rojo para marcar. El gesto de la marca es el de quien subraya o rodea una palabra al leer: en la portada, un círculo rojo se dibuja alrededor del «in» de «insignificante». Es el único movimiento de la página y no se mueve con «reducir movimiento».
+- Lo que se tacha también cuenta: el lapsus se escribe con la palabra tachada en rojo.
+
+## Colores
+
+- Papel `#FAFAF7`, tinta azul `#1E2A5A`, noche `#141B3B` (la sección «Lo que pensamos» y el pie), rojo de bolígrafo `#C63A2C` (sobre la noche, `#F0715F`), gris azulado de lectura `#5B6280`.
+- Se deja atrás el papel crudo con rojo óxido: era la combinación de cualquier marca «cálida» y no decía nada de este trabajo.
+
+## Letras
+
+- Piazzolla, de Huerta Tipográfica (Argentina): una letra de libro, pensada para leer mucho rato, con tamaño óptico. Títulos, frases y texto.
+- Archivo, de Omnibus-Type (Argentina): botones, formulario, datos y pies de foto.
+- Dos fundiciones latinoamericanas para dos psicólogos latinoamericanos. Las dos con licencia libre (SIL OFL) y servidas desde el propio sitio.
+
+## Textos
+
+- Una sección nueva, «En tu lengua»: atienden en español, también a quien vive fuera de su país; Bautista es argentino y Nacho, chileno, y los dos viven en Barcelona. En sesión se puede hablar como se habla.
+- Notas al margen en cada sección, con información y no con etiquetas.
+- Una pregunta más: «¿Y si no sé por dónde empezar?».
+
+## Imágenes
+
+- Tres fotos nuevas en la paleta azul: el bodegón de objetos sobre blanco (con una nota tachada en rojo y un bolígrafo azul), un cuaderno abierto con una palabra rodeada en rojo y una ventana encendida de noche.
+- Los retratos de Bautista y Nacho, en tinta azul y con el mismo brillo, para que dos fotos de origen muy distinto se vean como un par. Se generan con `contenido/equipo/tinta.py` a partir de los originales.
+- La imagen para compartir el enlace, los iconos, la herramienta de imágenes del panel, el manifiesto y todo Instagram (perfil, ocho publicaciones y cuatro reels) pasan a la identidad nueva.

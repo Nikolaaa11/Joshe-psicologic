@@ -1,6 +1,7 @@
 /**
- * Dibuja una imagen de Instagram (1080 × 1350) con la identidad del brief:
- * papel crudo, tinta, serif para la frase, sans para el texto y un punto óxido.
+ * Dibuja una imagen de Instagram (1080 × 1350) con la identidad de la marca:
+ * una página de cuaderno, con tinta azul, la línea roja del margen y el bolígrafo rojo
+ * para marcar el «in» o el punto final. Piazzolla para leer y Archivo para los datos.
  * Todo ocurre en el navegador; el texto no se envía a ningún lado.
  */
 
@@ -12,13 +13,28 @@ export type Placa = { titulo: string; cuerpo: string; pie: string; fondo: Fondo 
 export type Fuentes = { serif: string; sans: string };
 export type Encabezado = { serie: string; numero: string; cuenta: string };
 
-const PAPEL = '#F2EDE4';
-const TINTA = '#1C1B19';
-
-/** Sobre tinta, el óxido y el gris del brief se aclaran un paso para que se lean. */
+/**
+ * «papel» es la página clara; «tinta», la de noche. Sobre la noche, el rojo y el gris
+ * se aclaran un paso para que se lean. (La clave «oxido» es el rojo del bolígrafo:
+ * se llama así desde la primera versión de la marca.)
+ */
 const TONOS = {
-  papel: { fondo: PAPEL, texto: TINTA, suave: 'rgba(28,27,25,0.84)', oxido: '#A3472A', gris: '#645F56' },
-  tinta: { fondo: TINTA, texto: PAPEL, suave: 'rgba(242,237,228,0.86)', oxido: '#C8623F', gris: '#A8A297' },
+  papel: {
+    fondo: '#FAFAF7',
+    texto: '#1E2A5A',
+    suave: 'rgba(30,42,90,0.86)',
+    oxido: '#C63A2C',
+    gris: '#5B6280',
+    margen: 'rgba(205,74,60,0.72)',
+  },
+  tinta: {
+    fondo: '#141B3B',
+    texto: '#EEF0F7',
+    suave: 'rgba(238,240,247,0.86)',
+    oxido: '#F0715F',
+    gris: '#B9BFD6',
+    margen: 'rgba(240,113,95,0.45)',
+  },
 } as const;
 
 type Tono = (typeof TONOS)[Fondo];
@@ -27,6 +43,8 @@ type Palabra = { segmentos: Segmento[]; punto?: boolean };
 type Estilo = { familia: string; peso: number; px: number; espaciado: number };
 
 const MARGEN = 96;
+/** La línea roja del margen, como en el sitio. */
+const LINEA = 62;
 const ANCHO_TEXTO = ANCHO - MARGEN * 2;
 const ARRIBA = 232;
 const ABAJO = ALTO - MARGEN - 118;
@@ -45,9 +63,11 @@ export function leerFuentes(): Fuentes {
 export async function cargarFuentes(f: Fuentes): Promise<void> {
   const muestra = 'Añ';
   await Promise.all([
-    document.fonts.load(`380 100px ${f.serif}`, muestra),
-    document.fonts.load(`italic 380 100px ${f.serif}`, muestra),
-    document.fonts.load(`400 40px ${f.sans}`, muestra),
+    document.fonts.load(`360 100px ${f.serif}`, muestra),
+    document.fonts.load(`italic 360 100px ${f.serif}`, muestra),
+    document.fonts.load(`400 40px ${f.serif}`, muestra),
+    document.fonts.load(`italic 430 30px ${f.serif}`, muestra),
+    document.fonts.load(`400 27px ${f.sans}`, muestra),
     document.fonts.load(`500 25px ${f.sans}`, muestra),
   ]).catch(() => {});
 }
@@ -59,7 +79,7 @@ function usar(ctx: CanvasRenderingContext2D, e: Estilo, cursiva = false) {
 }
 
 /**
- * «insignificante» se compone como en el logotipo: una sola palabra, con el «in» en óxido.
+ * «insignificante» se compone como en el logotipo: una sola palabra, con el «in» en rojo.
  * También acepta la forma antigua con barra, «in/significante», y la escribe sin ella.
  */
 function juego(segmentos: Segmento[]): Segmento[] {
@@ -75,7 +95,7 @@ function juego(segmentos: Segmento[]): Segmento[] {
 
 /**
  * Separa una línea en palabras. Lo que va *entre asteriscos* queda en cursiva.
- * Con `marcar`, la palabra «insignificante» lleva el «in» en óxido.
+ * Con `marcar`, la palabra «insignificante» lleva el «in» en rojo.
  */
 function palabrasDe(linea: string, estado: { cursiva: boolean }, marcar = false): Palabra[] {
   const palabras: Palabra[] = [];
@@ -109,8 +129,8 @@ function anchoPalabra(ctx: CanvasRenderingContext2D, p: Palabra, e: Estilo): num
 
 /**
  * Parte el texto en renglones que entran en el ancho. Una línea vacía separa párrafos.
- * En la frase principal (`titulo`), «insignificante» lleva el «in» en óxido y el punto final
- * se vuelve el punto óxido; si ya hay un «in» marcado, el punto queda en tinta: un solo acento.
+ * En la frase principal (`titulo`), «insignificante» lleva el «in» en rojo y rodeado, y el punto final
+ * se vuelve un punto rojo; si ya hay un «in» marcado, el punto queda en tinta: un solo acento.
  */
 function renglones(ctx: CanvasRenderingContext2D, texto: string, e: Estilo, titulo: boolean): Palabra[][] {
   const lineas = texto.replace(/\r/g, '').split('\n');
@@ -159,6 +179,32 @@ function alto(lineas: Palabra[][], interlinea: number): number {
   return lineas.reduce((h, l) => h + (l.length ? interlinea : interlinea * 0.55), 0);
 }
 
+/** El círculo de bolígrafo alrededor del «in», el mismo trazo que en el sitio (dibujado en una caja de 200 × 190). */
+function circulo(ctx: CanvasRenderingContext2D, x: number, base: number, ancho: number, px: number, color: string) {
+  const izq = x - px * 0.2;
+  const arriba = base - px * 0.74;
+  const w = ancho + px * 0.42;
+  const h = px * 0.96;
+  const P = (a: number, b: number): [number, number] => [izq + (a / 200) * w, arriba + (b / 190) * h];
+  const tramos: number[][] = [
+    [116, 3, 54, 10, 24, 48],
+    [2, 76, 6, 133, 42, 158],
+    [86, 188, 160, 177, 186, 133],
+    [204, 101, 192, 48, 158, 27],
+    [132, 11, 96, 11, 70, 21],
+  ];
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = Math.max(2, px * 0.03);
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.beginPath();
+  ctx.moveTo(...P(150, 22));
+  for (const t of tramos) ctx.bezierCurveTo(...P(t[0], t[1]), ...P(t[2], t[3]), ...P(t[4], t[5]));
+  ctx.stroke();
+  ctx.restore();
+}
+
 function pintar(
   ctx: CanvasRenderingContext2D,
   lineas: Palabra[][],
@@ -167,6 +213,7 @@ function pintar(
   y: number,
   tono: Tono,
   color: string,
+  rodear = false,
 ): number {
   usar(ctx, e);
   const espacio = ctx.measureText(' ').width;
@@ -182,10 +229,12 @@ function pintar(
         usar(ctx, e, s.cursiva);
         ctx.fillStyle = s.color ? tono[s.color] : color;
         ctx.fillText(s.texto, x, base);
-        x += ctx.measureText(s.texto).width;
+        const w = ctx.measureText(s.texto).width;
+        if (rodear && s.color) circulo(ctx, x, base, w, e.px, tono[s.color]);
+        x += w;
       }
       if (p.punto) {
-        // El detalle mínimo del brief: el punto final, en óxido.
+        // El detalle mínimo de la marca: el punto final, en rojo.
         const r = e.px * 0.075;
         ctx.fillStyle = tono.oxido;
         ctx.beginPath();
@@ -211,12 +260,19 @@ export function dibujar(canvas: HTMLCanvasElement, placa: Placa, cabeza: Encabez
   ctx.fillRect(0, 0, ANCHO, ALTO);
   ctx.textBaseline = 'alphabetic';
 
-  // Arriba: la serie y el número de placa.
-  const chico: Estilo = { familia: f.sans, peso: 500, px: 25, espaciado: 3.2 };
-  usar(ctx, chico);
-  ctx.fillStyle = tono.gris;
-  if (cabeza.serie) ctx.fillText(cabeza.serie.toUpperCase(), MARGEN, MARGEN + 22);
+  // La línea del margen, de arriba abajo.
+  ctx.fillStyle = tono.margen;
+  ctx.fillRect(LINEA, 0, 2, ALTO);
+
+  // Arriba: la serie, como una nota al margen, en cursiva y en rojo; y el número de placa.
+  const nota: Estilo = { familia: f.serif, peso: 430, px: 30, espaciado: 0 };
+  usar(ctx, nota, true);
+  ctx.fillStyle = tono.oxido;
+  if (cabeza.serie) ctx.fillText(cabeza.serie, MARGEN, MARGEN + 24);
   if (cabeza.numero) {
+    const chico: Estilo = { familia: f.sans, peso: 500, px: 25, espaciado: 1 };
+    usar(ctx, chico);
+    ctx.fillStyle = tono.gris;
     const w = ctx.measureText(cabeza.numero).width;
     ctx.fillText(cabeza.numero, ANCHO - MARGEN - w + chico.espaciado, MARGEN + 22);
   }
@@ -226,8 +282,8 @@ export function dibujar(canvas: HTMLCanvasElement, placa: Placa, cabeza: Encabez
   let elegido: { tl: Palabra[][]; cl: Palabra[][]; pl: Palabra[][]; t: Estilo; c: Estilo; n: Estilo; h: number } | null = null;
   for (const pxCuerpo of TAMANOS_CUERPO) {
     for (const pxTitulo of TAMANOS_TITULO) {
-      const t: Estilo = { familia: f.serif, peso: 380, px: pxTitulo, espaciado: -pxTitulo * 0.024 };
-      const c: Estilo = { familia: f.sans, peso: 400, px: pxCuerpo, espaciado: 0 };
+      const t: Estilo = { familia: f.serif, peso: 360, px: pxTitulo, espaciado: -pxTitulo * 0.026 };
+      const c: Estilo = { familia: f.serif, peso: 400, px: pxCuerpo, espaciado: -pxCuerpo * 0.004 };
       const n: Estilo = { familia: f.sans, peso: 400, px: 27, espaciado: 0 };
       const tl = renglones(ctx, placa.titulo, t, true);
       const cl = renglones(ctx, placa.cuerpo, c, false);
@@ -249,7 +305,7 @@ export function dibujar(canvas: HTMLCanvasElement, placa: Placa, cabeza: Encabez
     // El bloque de texto se apoya abajo; el vacío queda arriba.
     let y = Math.max(ARRIBA, ABAJO - elegido.h);
     if (elegido.tl.length) {
-      y = pintar(ctx, elegido.tl, elegido.t, elegido.t.px * 1.03, y, tono, tono.texto);
+      y = pintar(ctx, elegido.tl, elegido.t, elegido.t.px * 1.03, y, tono, tono.texto, true);
       if (elegido.cl.length) y += Math.max(40, elegido.t.px * 0.5);
     }
     if (elegido.cl.length) y = pintar(ctx, elegido.cl, elegido.c, elegido.c.px * 1.42, y, tono, tono.suave);
@@ -258,7 +314,7 @@ export function dibujar(canvas: HTMLCanvasElement, placa: Placa, cabeza: Encabez
   }
 
   // Abajo: la firma y la cuenta.
-  const firma: Estilo = { familia: f.serif, peso: 400, px: 36, espaciado: -0.4 };
+  const firma: Estilo = { familia: f.serif, peso: 420, px: 36, espaciado: -0.7 };
   const marca = palabrasDe('los insignificantes', { cursiva: false }, true);
   pintar(ctx, [marca], firma, 36, ALTO - MARGEN - 36 * 0.8, tono, tono.texto);
   if (cabeza.cuenta) {

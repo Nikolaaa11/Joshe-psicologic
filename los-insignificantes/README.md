@@ -13,7 +13,9 @@ Vive en la carpeta `los-insignificantes/` de este repositorio y se publica como 
 | Registro | `/panel` | Reservas, embudo Instagram → reservas → asistencias, exportar |
 | Imágenes | `/panel/imagenes` | Convierte texto en imágenes de Instagram (1080 × 1350) con la identidad de la marca |
 
-Los textos están en español de España, de tú. El nombre se escribe siempre «los insignificantes», en una sola palabra, con el «in» en rojo óxido (componente `Marca` en la web; en las imágenes, la palabra «insignificante» de la frase se marca sola). Nunca con barra.
+Los textos están en español de España, de tú. El nombre se escribe siempre «los insignificantes», en una sola palabra, con el «in» en rojo (componente `Marca` en la web; en las imágenes, la palabra «insignificante» de la frase se marca sola y lleva el círculo de bolígrafo). Nunca con barra.
+
+La identidad es una página de cuaderno: tinta azul `#1E2A5A` sobre papel `#FAFAF7`, el rojo de bolígrafo `#C63A2C` para marcar y una línea roja de margen que recorre la página, con notas al margen en cursiva. Letras: Piazzolla (Huerta Tipográfica) para leer y Archivo (Omnibus-Type) para la interfaz, las dos con licencia libre y servidas desde `app/fonts/`. Los retratos del equipo se pasan a tinta azul con `contenido/equipo/tinta.py`.
 
 El enlace de la bio de Instagram debe ser `https://DOMINIO/?utm_source=instagram`. Con eso el registro distingue quién llega desde Instagram.
 

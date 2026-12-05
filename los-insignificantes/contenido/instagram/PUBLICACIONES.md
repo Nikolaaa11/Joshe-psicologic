@@ -1,13 +1,15 @@
 # Instagram: las primeras cuatro semanas
 
+Todo está hecho con la identidad de la web: página de cuaderno, tinta azul, la línea roja del margen y el bolígrafo rojo. Letras: Piazzolla y Archivo.
+
 Todo lo que hace falta para publicar del 7 al 30 de diciembre: ocho publicaciones, cuatro reels y la foto de perfil. Cada publicación está en su carpeta, con las imágenes numeradas en el orden en que se suben.
 
 | Carpeta o archivo | Qué es |
 | --- | --- |
-| `perfil.png` | Foto de perfil: el «in» en óxido sobre papel. Instagram la recorta en círculo y el «in» queda dentro. |
+| `perfil.png` | Foto de perfil: el «in» en tinta azul, rodeado con el círculo rojo de bolígrafo. Instagram la recorta en círculo y el dibujo queda dentro. |
 | `publicaciones/` | Las ocho publicaciones, 1080 × 1350. Una carpeta por publicación. |
 | `reels/` | Los cuatro reels, 1080 × 1920, de 13,5 segundos, y la portada de cada uno. |
-| `fotos/` | Las fotos de objetos en grande, por si queréis usarlas en otra cosa. |
+| `fotos/` | Las fotos en grande, por si queréis usarlas en otra cosa. `bodegon.jpg`, `cuaderno.jpg` y `ventana.jpg` son las de la web nueva. |
 | `fuente/` | Las plantillas y los programas que hacen todo lo anterior. |
 
 ## Antes de publicar
@@ -102,13 +104,13 @@ Texto alternativo de la foto: *Un libro viejo abierto, con una línea subrayada 
 
 ### 7. Cómo trabajamos: lo online (lunes 28)
 
-Cuatro imágenes: la foto de la silla y tres de texto.
+Cuatro imágenes: la foto de la ventana y tres de texto.
 
 > Atendemos por videollamada y en español. Solo hace falta un lugar donde puedas hablar sin que te interrumpan.
 >
 > La primera entrevista se reserva desde el enlace de la bio.
 
-Texto alternativo de la foto: *Una silla de madera con unos auriculares encima, junto a una ventana con cortina.*
+Texto alternativo de la foto: *La fachada de un edificio de noche, con todas las ventanas a oscuras menos una, abierta y con luz cálida.*
 
 ### 8. Lo insignificante de la semana: la nota (martes 29)
 
@@ -124,7 +126,7 @@ Texto alternativo de la foto: *Una nota de papel que dice «Hasta mañana, Jorge
 
 ## Los reels
 
-Cada reel dura 13,5 segundos: la foto con un acercamiento lento, las frases que entran una a una, una frase grande sobre papel con el «in» que pasa a óxido y el cierre con la marca y «Primera entrevista: enlace en la bio». El texto queda lejos de los bordes para que no lo tapen los botones de Instagram.
+Cada reel dura 13,5 segundos: la foto con un acercamiento lento, las frases que entran una a una, una frase grande sobre papel (si lleva «insignificante», un bolígrafo rojo rodea el «in»; si no, el punto final va en rojo) y el cierre con la marca y «Primera entrevista: enlace en la bio». El texto queda lejos de los bordes para que no lo tapen los botones de Instagram.
 
 Llevan una pista de audio en silencio. Se les puede poner música desde Instagram, baja y sin letra, o dejarlos así.
 

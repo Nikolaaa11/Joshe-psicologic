@@ -7,87 +7,114 @@
   Plantillas de los reels (1080 × 1920) y de las publicaciones con foto (1080 × 1350).
   Se abren con ?reel=lapsus o ?post=semana y las graba render.js.
   Los textos están aquí abajo, en REELS y POSTS: para cambiar una frase, se cambia aquí y se vuelve a grabar.
+  La identidad es la del sitio: página de cuaderno, tinta azul, línea roja de margen y el bolígrafo rojo
+  que rodea el «in». Piazzolla para las frases y Archivo para los datos.
 -->
 <style>
-@font-face { font-family: 'Fraunces'; src: url(fraunces-latin-opsz-normal.woff2) format('woff2'); font-weight: 100 900; }
-@font-face { font-family: 'Plex'; src: url(ibm-plex-sans-latin-wght-normal.woff2) format('woff2'); font-weight: 100 700; }
-:root { --papel: #F2EDE4; --tinta: #1C1B19; --oxido: #A3472A; --oxido-claro: #C8623F; --gris: #645F56; }
+@font-face { font-family: 'Piazzolla'; src: url(piazzolla-latin-opsz-normal.woff2) format('woff2'); font-weight: 100 900; font-style: normal; }
+@font-face { font-family: 'Piazzolla'; src: url(piazzolla-latin-opsz-italic.woff2) format('woff2'); font-weight: 100 900; font-style: italic; }
+@font-face { font-family: 'Archivo'; src: url(archivo-latin-wdth-wght-normal.woff2) format('woff2'); font-weight: 100 900; }
+:root {
+  --papel: #FAFAF7; --tinta: #1E2A5A; --noche: #141B3B; --en-noche: #EEF0F7; --en-noche-suave: #B9BFD6;
+  --rojo: #C63A2C; --rojo-claro: #F0715F; --gris: #5B6280;
+  --margen-linea: rgba(205, 74, 60, 0.72); --margen-linea-noche: rgba(240, 113, 95, 0.45);
+}
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { overflow: hidden; background: var(--tinta); -webkit-font-smoothing: antialiased; }
+html, body { overflow: hidden; background: var(--noche); -webkit-font-smoothing: antialiased; }
 body.reel { width: 1080px; height: 1920px; }
 body.post { width: 1080px; height: 1350px; }
-.serif { font-family: 'Fraunces', Georgia, serif; font-optical-sizing: auto; }
-.sans { font-family: 'Plex', system-ui, sans-serif; }
-.in { color: var(--oxido); }
-.oscuro .in, .cierre .in { color: var(--oxido-claro); }
-.punto { color: var(--oxido); }
+.serif { font-family: 'Piazzolla', Georgia, serif; font-optical-sizing: auto; }
+.sans { font-family: 'Archivo', system-ui, sans-serif; }
+.in { color: var(--rojo); }
+.oscuro .in, .cierre .in { color: var(--rojo-claro); }
+.punto { color: var(--rojo); }
+.oscuro .punto { color: var(--rojo-claro); }
+
+/* La línea del margen, de arriba abajo. */
+.margen::before { content: ''; position: absolute; top: 0; bottom: 0; left: 62px; width: 2px; background: var(--margen-linea); }
+.oscuro .margen::before, .cierre.margen::before { background: var(--margen-linea-noche); }
+
+/* El círculo de bolígrafo alrededor del «in». */
+.palabra { white-space: nowrap; }
+.marcado { position: relative; display: inline-block; margin-left: 0.08em; }
+.circulo { position: absolute; left: -0.2em; top: 0.08em; width: calc(100% + 0.42em); height: calc(100% - 0.02em); overflow: visible; }
+.circulo path { fill: none; stroke: var(--rojo); stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+.trazar path { animation: trazar 1.2s cubic-bezier(.55,.1,.25,1) both; }
+@keyframes trazar { from { stroke-dashoffset: 1; } }
 
 /* ───── Reel ───── */
 .escena { position: absolute; inset: 0; }
 .foto { position: absolute; inset: 0; overflow: hidden; }
 .foto img { width: 100%; height: 100%; object-fit: cover; transform-origin: var(--origen, 50% 58%); animation: acercar 7s linear both; }
 @keyframes acercar { from { transform: scale(var(--desde, 1.02)); } to { transform: scale(var(--hasta, 1.16)); } }
-.velo { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(28,27,25,.8) 0%, rgba(28,27,25,.56) 34%, rgba(28,27,25,0) 62%); }
-.arriba { position: absolute; left: 90px; right: 110px; top: 330px; color: var(--papel); }
-.etiqueta { display: block; font-size: 28px; font-weight: 500; letter-spacing: 3.6px; text-transform: uppercase; opacity: .85; margin-bottom: 36px; }
-.lineas { font-size: 100px; line-height: 1.06; letter-spacing: -0.022em; font-weight: 380; }
+.velo { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,27,59,.84) 0%, rgba(20,27,59,.6) 34%, rgba(20,27,59,0) 62%); }
+.arriba { position: absolute; left: 96px; right: 110px; top: 330px; color: var(--en-noche); }
+.etiqueta { display: block; font-size: 40px; font-style: italic; font-weight: 430; color: var(--rojo-claro); margin-bottom: 30px; }
+.lineas { font-size: 100px; line-height: 1.06; letter-spacing: -0.025em; font-weight: 360; }
 .linea { display: block; }
 .entra { animation: entrar 1s cubic-bezier(.2,.7,.2,1) both; }
 @keyframes entrar { from { opacity: 0; transform: translateY(28px); } }
 .aparece { animation: aparecer .7s ease both; }
 @keyframes aparecer { from { opacity: 0; } }
-.tarjeta { background: var(--papel); color: var(--tinta); display: flex; flex-direction: column; justify-content: center; padding: 0 90px 260px; }
-.tarjeta .frase { font-size: 138px; line-height: .97; letter-spacing: -0.038em; font-weight: 360; }
-.tarjeta .marcar { animation: marcar 1.3s cubic-bezier(.3,.6,.2,1) both; }
-@keyframes marcar { from { color: var(--tinta); } }
-.cierre { background: var(--tinta); color: var(--papel); display: flex; flex-direction: column; justify-content: center; padding: 0 90px 260px; }
-.cierre .marca { font-size: 132px; line-height: .9; letter-spacing: -0.045em; font-weight: 340; font-variation-settings: 'opsz' 144; }
-.cierre .bajada { margin-top: 64px; padding-top: 38px; border-top: 1px solid rgba(242,237,228,.25); font-size: 52px; line-height: 1.2; }
-.cierre .llamada { margin-top: 44px; font-size: 34px; font-weight: 500; }
-.cierre .cuenta { position: absolute; left: 90px; top: 330px; font-size: 30px; opacity: .7; }
+.tarjeta { background: var(--papel); color: var(--tinta); display: flex; flex-direction: column; justify-content: center; padding: 0 90px 260px 104px; }
+.tarjeta .frase { font-size: 134px; line-height: 1; letter-spacing: -0.034em; font-weight: 330; }
+.cierre { background: var(--noche); color: var(--en-noche); display: flex; flex-direction: column; justify-content: center; padding: 0 90px 260px 104px; }
+.cierre .marca { font-size: 128px; line-height: .92; letter-spacing: -0.035em; font-weight: 320; }
+.cierre .bajada { margin-top: 64px; padding-top: 38px; border-top: 1px solid rgba(238,240,247,.2); font-size: 52px; line-height: 1.18; font-style: italic; font-weight: 380; }
+.cierre .llamada { margin-top: 44px; font-size: 34px; font-weight: 500; color: var(--en-noche-suave); }
+.cierre .cuenta { position: absolute; left: 104px; top: 330px; font-size: 32px; color: var(--en-noche-suave); }
 
-/* ───── Foto de perfil ───── */
+/* ───── Foto de perfil: el «in» rodeado ───── */
 body.perfil { width: 1080px; height: 1080px; background: var(--papel); display: grid; place-items: center; }
-.perfil .in { font-size: 700px; line-height: 1; letter-spacing: -0.02em; font-weight: 430; font-variation-settings: 'opsz' 36; transform: translateY(-5%); }
+.perfil .sello { position: relative; font-size: 560px; line-height: 1; letter-spacing: -0.03em; font-weight: 460; color: var(--tinta); transform: translate(8px, -16px); }
+.perfil .circulo { left: -0.24em; top: -0.04em; width: calc(100% + 0.46em); height: calc(100% + 0.14em); }
+.perfil .circulo path { stroke-width: 8; }
 
 /* ───── Publicación con foto ───── */
 .post .foto-post { position: absolute; left: 0; top: 0; width: 1080px; height: 760px; overflow: hidden; }
 .post .foto-post img { width: 100%; height: 100%; object-fit: cover; }
-.post .panel { position: absolute; left: 0; right: 0; top: 760px; bottom: 0; background: var(--papel); color: var(--tinta); padding: 62px 96px 0; }
-.post.oscuro .panel { background: var(--tinta); color: var(--papel); }
-.post .serie { display: flex; justify-content: space-between; font-size: 25px; font-weight: 500; letter-spacing: 3.2px; text-transform: uppercase; color: var(--gris); }
-.post.oscuro .serie { color: #A8A297; }
-.post .frase { margin-top: 34px; font-size: 76px; line-height: 1.04; letter-spacing: -0.028em; font-weight: 380; }
+.post .panel { position: absolute; left: 0; right: 0; top: 760px; bottom: 0; background: var(--papel); color: var(--tinta); padding: 60px 96px 0; }
+.post.oscuro .panel { background: var(--noche); color: var(--en-noche); }
+.post .serie { display: flex; justify-content: space-between; align-items: baseline; }
+.post .serie .nombre { font-size: 30px; font-style: italic; font-weight: 430; color: var(--rojo); }
+.post.oscuro .serie .nombre { color: var(--rojo-claro); }
+.post .serie .numero { font-size: 25px; font-weight: 500; letter-spacing: 1px; color: var(--gris); }
+.post.oscuro .serie .numero { color: var(--en-noche-suave); }
+.post .frase { margin-top: 30px; font-size: 76px; line-height: 1.04; letter-spacing: -0.03em; font-weight: 350; }
 .post .frase.larga { font-size: 64px; }
 .post .fuente { margin-top: 26px; font-size: 26px; color: var(--gris); }
-.post.oscuro .fuente { color: #A8A297; }
+.post.oscuro .fuente { color: var(--en-noche-suave); }
 .post .pie { position: absolute; left: 96px; right: 96px; bottom: 90px; display: flex; justify-content: space-between; align-items: baseline; }
-.post .pie .marca { font-size: 36px; letter-spacing: -0.02em; }
+.post .pie .marca { font-size: 36px; font-weight: 420; letter-spacing: -0.02em; }
 .post .pie .cuenta { font-size: 24px; color: var(--gris); }
-.post.oscuro .pie .cuenta { color: #A8A297; }
+.post.oscuro .pie .cuenta { color: var(--en-noche-suave); }
 </style>
 </head>
 <body>
 <script>
-// «in» marcado en óxido y punto final en óxido cuando la frase no lleva «in».
+const CIRCULO = '<svg class="circulo" viewBox="0 0 200 190" preserveAspectRatio="none"><path pathLength="1" d="M150 22C116 3 54 10 24 48C2 76 6 133 42 158C86 188 160 177 186 133C204 101 192 48 158 27C132 11 96 11 70 21"/></svg>';
 const MARCA = 'los <span class="in">in</span>significantes';
-function frase(t) {
-  if (/insignificante/i.test(t)) return t.replace(/in(significantes?)/i, '<span class="in marcar">in</span>$1');
-  return t.replace(/\.$/, '<span class="punto">.</span>');
+// En la frase grande, el «in» de «insignificante» se rodea con el bolígrafo; si no lo hay, el punto final va en rojo.
+function frase(t, retraso) {
+  if (/insignificante/i.test(t)) {
+    const estilo = retraso == null ? '' : ` style="animation-delay:${retraso}s"`;
+    return t.replace(/in(significantes?)/i, `<span class="palabra"><span class="in marcado${retraso == null ? '' : ' trazar'}">in${CIRCULO.replace('<path', `<path${estilo}`)}</span>$1</span>`);
+  }
+  return t.replace(/\.(»?)$/, '<span class="punto">.</span>$1');
 }
 
 const REELS = {
   lapsus: { foto: '../fotos/nota-lapsus.jpg', etiqueta: 'Un lapsus', lineas: ['Quería decir «Jorge».', 'Le salió «papá».'], tarjeta: 'Nada de lo que dices es insignificante.' },
   olvido: { foto: '../fotos/llaves.jpg', etiqueta: 'Un olvido', lineas: ['Buscó las llaves\ntoda la mañana.', 'Estaban puestas\nen la puerta.'], tarjeta: 'Lo que se olvida también dice algo.', zoom: '--desde:1.3;--hasta:1.42;--origen:58% 0%' },
   sueno: { foto: '../fotos/puerta-azul.jpg', etiqueta: 'Un sueño', lineas: ['Solo me acuerdo', 'de una puerta azul.'], tarjeta: 'En un sueño, el detalle es la puerta.' },
-  online: { foto: '../fotos/silla-auriculares.jpg', etiqueta: 'Cómo trabajamos', lineas: ['¿Por videollamada?', 'Desde donde estés,\nen español.'], tarjeta: 'La primera entrevista no es un examen.' },
+  online: { foto: '../fotos/ventana.jpg', etiqueta: 'Cómo trabajamos', lineas: ['¿Por videollamada?', 'Desde donde estés,\nen español.'], tarjeta: 'La primera entrevista no es un examen.', zoom: '--origen:50% 62%' },
 };
 // Tiempos en segundos.
 const T = { linea0: 0.7, entreLineas: 1.3, tarjeta: 6.2, cierre: 10.0, total: 13.5 };
 
 const POSTS = {
   semana: { foto: '../fotos/nota-lapsus.jpg', serie: 'Lo insignificante de la semana', frase: '«Hasta mañana, papá Jorge.»', pos: '50% 62%', n: 3 },
-  online: { foto: '../fotos/silla-auriculares.jpg', serie: 'Cómo trabajamos', frase: '¿Y si es por videollamada?', pos: '50% 55%', n: 4 },
+  online: { foto: '../fotos/ventana.jpg', serie: 'Cómo trabajamos', frase: '¿Y si es por videollamada?', pos: '50% 58%', oscuro: true, n: 4 },
   subrayados: { foto: '../fotos/libro-subrayado.jpg', serie: 'Subrayados', frase: '«El yo no es amo en su propia casa.»', fuente: 'Sigmund Freud, «Una dificultad del psicoanálisis», 1917', pos: '50% 45%', oscuro: true, n: 2 },
   repite: { foto: '../fotos/cercos-taza.jpg', serie: 'Lo insignificante de la semana', frase: '«Otra vez me ha pasado lo mismo.»', pos: '50% 50%', n: 3 },
   olvido: { foto: '../fotos/llaves.jpg', serie: 'Escenas', frase: 'Las llaves, otra vez, puestas en la puerta.', pos: '50% 40%', oscuro: true, n: 3 },
@@ -103,14 +130,14 @@ if (q.get('reel')) {
       <div class="foto" style="${r.zoom || ''}"><img src="${r.foto}" alt=""></div>
       <div class="velo"></div>
       <div class="arriba">
-        <span class="etiqueta sans entra" style="${s(T.linea0 - 0.4)}">${r.etiqueta}</span>
+        <span class="etiqueta serif entra" style="${s(T.linea0 - 0.4)}">${r.etiqueta}</span>
         <div class="lineas serif">${r.lineas.map((l, i) => `<span class="linea entra" style="${s(T.linea0 + i * T.entreLineas)}">${l.replace('\n', '<br>')}</span>`).join('')}</div>
       </div>
     </div>
-    <div class="escena tarjeta aparece" style="${s(T.tarjeta)}">
-      <p class="frase serif">${frase(r.tarjeta).replace('marcar"', `marcar" style="${s(T.tarjeta + 1)}"`)}</p>
+    <div class="escena tarjeta margen aparece" style="${s(T.tarjeta)}">
+      <p class="frase serif">${frase(r.tarjeta, T.tarjeta + 0.9)}</p>
     </div>
-    <div class="escena cierre aparece" style="${s(T.cierre)}">
+    <div class="escena cierre margen aparece" style="${s(T.cierre)}">
       <span class="cuenta sans">@in.significantes</span>
       <p class="marca serif">${MARCA}</p>
       <p class="bajada serif">Psicoanálisis de lo que parece no importar.</p>
@@ -118,14 +145,14 @@ if (q.get('reel')) {
     </div>`);
 } else if (q.has('perfil')) {
   document.body.className = 'perfil';
-  document.body.insertAdjacentHTML('beforeend', '<span class="in serif">in</span>');
+  document.body.insertAdjacentHTML('beforeend', `<span class="sello serif">in${CIRCULO}</span>`);
 } else if (q.get('post')) {
   const p = POSTS[q.get('post')];
   document.body.className = 'post' + (p.oscuro ? ' oscuro' : '');
   document.body.insertAdjacentHTML('beforeend', `
     <div class="foto-post"><img src="${p.foto}" alt="" style="object-position:${p.pos}"></div>
-    <div class="panel">
-      <p class="serie sans"><span>${p.serie}</span>${p.n ? `<span>1/${p.n}</span>` : ''}</p>
+    <div class="panel margen">
+      <p class="serie"><span class="nombre serif">${p.serie}</span>${p.n ? `<span class="numero sans">1/${p.n}</span>` : ''}</p>
       <p class="frase serif${p.frase.length > 40 ? ' larga' : ''}">${frase(p.frase)}</p>
       ${p.fuente ? `<p class="fuente sans">${p.fuente}</p>` : ''}
       <div class="pie"><span class="marca serif">${MARCA}</span><span class="cuenta sans">@in.significantes</span></div>

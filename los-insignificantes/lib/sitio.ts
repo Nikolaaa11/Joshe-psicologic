@@ -23,7 +23,7 @@ export const sitio = {
   lema: 'Nada de lo que dices es insignificante.',
   bajada: 'Psicoanálisis de lo que parece no importar.',
   descripcion:
-    'Bautista y Nacho, psicólogos de orientación psicoanalítica. Desde Barcelona, atención online en español. Reserva una primera entrevista.',
+    'Bautista y Nacho, psicólogos de orientación psicoanalítica. Atención online y en español, desde Barcelona. Reserva una primera entrevista.',
   ciudad: 'Barcelona',
   zonaHoraria: 'Europe/Madrid',
   /** Correo de contacto. Vacío hasta que exista el del dominio propio. */
@@ -51,12 +51,15 @@ export const ideas = [
     tesis: 'Decimos más de lo que queremos decir.',
     texto: 'Lo que se escapa al hablar también cuenta. Por eso escuchamos los detalles.',
   },
-  { tesis: 'El síntoma es un mensaje, no un error.', texto: 'No buscamos hacerlo callar rápido, sino entender qué dice.' },
   {
-    tesis: 'El deseo no es un objetivo a cumplir.',
-    texto: 'Insiste, se contradice y no se agota. No prometemos felicidad ni optimización.',
+    tesis: 'El síntoma es un mensaje, no un error.',
+    texto: 'No buscamos hacerlo callar cuanto antes, sino entender qué dice.',
   },
-  { tesis: 'No hay recetas.', texto: 'Ni consejos ni pasos a seguir. Cada análisis encuentra su propio camino.' },
+  {
+    tesis: 'El deseo no es un objetivo que cumplir.',
+    texto: 'Insiste, se contradice y no se agota. No prometemos felicidad ni una versión mejorada de ti.',
+  },
+  { tesis: 'No hay recetas.', texto: 'Ni consejos ni pasos que seguir. Cada análisis encuentra su propio camino.' },
   { tesis: 'Las contradicciones son lo humano.', texto: 'No las corregimos: las escuchamos.' },
   { tesis: 'Las respuestas no las tenemos nosotros.', texto: 'Se construyen entre dos, sesión a sesión.' },
 ] as const;
@@ -88,8 +91,9 @@ export function pasos(conCal: boolean) {
 /**
  * Quiénes somos, uno por uno. Sale del currículum de cada uno: solo formación y trabajo,
  * nunca datos de contacto personales ni documentos de identidad.
- * Las fotos están en public/equipo (480 × 600, vertical). Para cambiar una, se reemplaza
- * el archivo por otro con el mismo nombre y la misma proporción.
+ * Las fotos están en public/equipo (480 × 600, vertical), pasadas a tinta azul.
+ * Para cambiar una: se reemplaza contenido/equipo/<nombre>-original.jpg y se ejecuta
+ * contenido/equipo/tinta.py, que escribe la versión de la web.
  */
 export const equipo = [
   {
@@ -113,7 +117,7 @@ export const equipo = [
 export const preguntas = [
   {
     q: '¿Cómo funciona lo online?',
-    a: 'Por videollamada, desde donde estés. Necesitas un lugar donde puedas hablar sin que te interrumpan y, si puedes, auriculares.',
+    a: 'Por videollamada, desde donde estés. Necesitas un sitio donde puedas hablar sin que te interrumpan y, si puedes, auriculares.',
   },
   {
     q: '¿Cuánto cuesta?',
@@ -126,5 +130,9 @@ export const preguntas = [
   {
     q: '¿Es confidencial?',
     a: 'Sí. Lo que hablamos queda entre tú y quien te atiende, protegido por el secreto profesional.',
+  },
+  {
+    q: '¿Y si no sé por dónde empezar?',
+    a: 'No hace falta saberlo. Muchas veces se empieza por algo que parece pequeño, y con eso basta.',
   },
 ] as const;

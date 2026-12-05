@@ -1,42 +1,62 @@
 /*
   Los insignificantes.
-  Papel crudo, tinta y un único acento: el «in» del nombre, en rojo óxido.
-  La tipografía hace el trabajo: Fraunces para títulos y frases, IBM Plex Sans para leer.
-  Sin degradados, sin sombras, sin iconos.
+
+  La idea: una página de cuaderno. Tinta azul para escribir, un bolígrafo rojo para marcar
+  y la línea roja del margen, que recorre toda la página. En el margen va lo que acompaña
+  al texto: el tipo de cada ejemplo, el número de cada paso, una nota. Lo insignificante
+  es lo que queda al margen.
+
+  Letras: Piazzolla para leer (títulos, frases y texto) y Archivo para la interfaz.
+  Las dos son de fundiciones argentinas.
+
+  Sin degradados, sin sombras, sin iconos. El único movimiento: el círculo rojo que se dibuja
+  alrededor del «in» de la portada.
 */
 
 :root {
-  --papel: #f2ede4;
-  --hoja: #faf7f1;
-  --tinta: #1c1b19;
-  --tinta-suave: #3a3732;
-  --oxido: #a3472a;
-  /* Sobre tinta, el óxido se aclara un paso para que se lea. */
-  --oxido-claro: #c8623f;
-  --gris: #8a847a;
-  /* El gris del brief no alcanza contraste en texto pequeño: para leer se usa uno más oscuro. */
-  --gris-texto: #625d54;
-  --crudo-texto: #cfc8bb;
-  --linea: rgba(28, 27, 25, 0.14);
-  --linea-fuerte: rgba(28, 27, 25, 0.32);
-  --linea-clara: rgba(242, 237, 228, 0.18);
-  --error: #8f2f1c;
+  --papel: #fafaf7;
+  --hoja: #ffffff;
+  --tinta: #1e2a5a;
+  --tinta-suave: #2f3f7f;
+  --noche: #141b3b;
+  --en-noche: #eef0f7;
+  --en-noche-suave: #b9bfd6;
+  --rojo: #c63a2c;
+  /* Sobre la noche, el rojo se aclara para leerse. */
+  --rojo-claro: #f0715f;
+  --margen-linea: rgba(205, 74, 60, 0.72);
+  --margen-linea-noche: rgba(240, 113, 95, 0.4);
+  --gris: #8c91a7;
+  /* Para texto pequeño hace falta un gris más oscuro: este pasa el contraste AA sobre el papel. */
+  --gris-texto: #5b6280;
+  --linea: rgba(30, 42, 90, 0.13);
+  --linea-fuerte: rgba(30, 42, 90, 0.32);
+  --linea-clara: rgba(238, 240, 247, 0.16);
+  --error: #b3261e;
 
-  /* Grano de papel: un ruido apenas visible, sin imágenes externas. */
-  --grano: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .11 0 0 0 0 .1 0 0 0 0 .09 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  /* Nombres anteriores, que sigue usando el panel. */
+  --oxido: var(--rojo);
+  --oxido-claro: var(--rojo-claro);
 
-  --ancho: 78rem;
+  --ancho: 80rem;
   --margen: clamp(1.25rem, 5vw, 4.5rem);
+  /* La columna del margen, el hueco que la separa del texto y la columna de las fotos. */
+  --col-margen: clamp(8.5rem, 12vw, 11.5rem);
+  --hueco: clamp(1.75rem, 2.8vw, 3rem);
+  --col-lado: clamp(17rem, 25vw, 23rem);
+  /* Dónde cae la línea roja: el borde de la página, el margen y la mitad del hueco. */
+  --x-linea: calc(max(var(--margen), (100% - var(--ancho)) / 2) + var(--col-margen) + var(--hueco) / 2);
   --cabecera: 4.25rem;
-  --aire: clamp(5rem, 11vw, 9.5rem);
+  --aire: clamp(5rem, 10vw, 9rem);
 
-  --t-lema: clamp(3rem, 1.1rem + 9.9vw, 10rem);
-  --t-h2: clamp(2.1rem, 1.45rem + 2.7vw, 3.75rem);
-  --t-muestra: clamp(1.5rem, 1.12rem + 1.55vw, 2.45rem);
-  --t-lede: clamp(1.2rem, 1.06rem + 0.6vw, 1.5rem);
-  --t-h3: clamp(1.3rem, 1.16rem + 0.55vw, 1.65rem);
-  --t-cuerpo: 1.0625rem;
+  --t-lema: clamp(3.1rem, 0.9rem + 8.4vw, 9rem);
+  --t-h2: clamp(2.3rem, 1.55rem + 2.9vw, 4.25rem);
+  --t-muestra: clamp(1.55rem, 1.1rem + 1.6vw, 2.5rem);
+  --t-lede: clamp(1.3rem, 1.12rem + 0.65vw, 1.65rem);
+  --t-h3: clamp(1.4rem, 1.24rem + 0.55vw, 1.75rem);
+  --t-cuerpo: 1.1875rem;
   --t-menor: 0.9375rem;
+  --t-nota: 1rem;
 }
 
 *,
@@ -53,14 +73,15 @@ html {
 
 body {
   margin: 0;
-  font-family: var(--font-sans), system-ui, sans-serif;
+  font-family: var(--font-serif), Georgia, serif;
+  font-optical-sizing: auto;
   font-size: var(--t-cuerpo);
-  line-height: 1.6;
+  line-height: 1.55;
   color: var(--tinta);
-  background-color: var(--papel);
-  background-image: var(--grano);
+  background: var(--papel);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  font-kerning: normal;
 }
 
 h1,
@@ -71,7 +92,8 @@ ul,
 ol,
 dl,
 dd,
-fieldset {
+fieldset,
+figure {
   margin: 0;
   padding: 0;
 }
@@ -86,7 +108,10 @@ fieldset {
   min-width: 0;
 }
 
-button {
+button,
+input,
+select,
+textarea {
   font: inherit;
   color: inherit;
 }
@@ -96,47 +121,50 @@ h2,
 h3 {
   font-family: var(--font-serif), Georgia, serif;
   font-weight: 400;
-  font-optical-sizing: auto;
   letter-spacing: -0.012em;
   text-wrap: balance;
 }
 
 h2 {
   font-size: var(--t-h2);
-  font-weight: 380;
-  line-height: 1.04;
-  letter-spacing: -0.024em;
+  font-weight: 360;
+  line-height: 1.02;
+  letter-spacing: -0.028em;
 }
 
 h3 {
   font-size: var(--t-h3);
+  font-weight: 450;
   line-height: 1.16;
+  letter-spacing: -0.01em;
 }
 
 p {
   text-wrap: pretty;
 }
 
+/* Los enlaces se subrayan con el bolígrafo rojo. */
 a {
   color: inherit;
-  text-decoration-color: var(--linea-fuerte);
+  text-decoration-line: underline;
+  text-decoration-color: var(--margen-linea);
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.24em;
+  text-underline-offset: 0.22em;
   transition: text-decoration-color 0.2s ease;
 }
 
 a:hover {
-  text-decoration-color: currentColor;
+  text-decoration-color: var(--rojo);
 }
 
 :focus-visible {
-  outline: 2px solid var(--oxido);
+  outline: 2px solid var(--rojo);
   outline-offset: 3px;
 }
 
 ::selection {
-  background: var(--tinta);
-  color: var(--papel);
+  background: rgba(198, 58, 44, 0.18);
+  color: var(--tinta);
 }
 
 .sr {
@@ -159,6 +187,7 @@ a:hover {
   padding: 0.6rem 1rem;
   background: var(--tinta);
   color: var(--papel);
+  font-family: var(--font-sans), system-ui, sans-serif;
 }
 
 .saltar:focus {
@@ -171,6 +200,7 @@ a:hover {
 }
 
 .menor {
+  font-family: var(--font-sans), system-ui, sans-serif;
   font-size: var(--t-menor);
   color: var(--gris-texto);
 }
@@ -179,33 +209,143 @@ a:hover {
   text-align: center;
 }
 
-/* La voz que acompaña a cada título: serif, más suave que el texto. */
+/* La voz que acompaña a cada título. */
 .lede {
-  max-width: 34em;
-  margin-top: 1.25rem;
-  font-family: var(--font-serif), Georgia, serif;
+  max-width: 30em;
+  margin-top: 1.4rem;
   font-size: var(--t-lede);
-  line-height: 1.38;
+  font-weight: 370;
+  line-height: 1.36;
+  letter-spacing: -0.008em;
   color: var(--gris-texto);
 }
 
-/* ───────── La marca: una sola palabra, el «in» en óxido ───────── */
+.texto {
+  max-width: 34em;
+  margin-top: 1.4rem;
+}
+
+/* ───────── El margen ───────── */
+
+/*
+  Cada sección es una página con margen: una columna estrecha para las notas
+  y otra para el texto. Las secciones con .margen dibujan la línea roja de arriba abajo,
+  siempre en el mismo sitio, así que se lee como una sola línea a lo largo de la página.
+*/
+.margen {
+  position: relative;
+}
+
+.margen::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--x-linea);
+  width: 1px;
+  background: var(--margen-linea);
+  pointer-events: none;
+}
+
+.folio {
+  display: grid;
+  grid-template-columns: var(--col-margen) minmax(0, 1fr);
+  column-gap: var(--hueco);
+  align-items: start;
+}
+
+.folio > * {
+  grid-column: 2 / -1;
+}
+
+/* Con columna de fotos a la derecha: el texto no entra en ella. */
+.folio--lado {
+  grid-template-columns: var(--col-margen) minmax(0, 1fr) var(--col-lado);
+}
+
+.folio--lado > * {
+  grid-column: 2;
+}
+
+.folio > .nota {
+  grid-column: 1;
+}
+
+.folio > .lado {
+  grid-column: 3;
+}
+
+/* Las notas al margen: en cursiva y en rojo, como escritas a mano. */
+.nota {
+  font-style: italic;
+  font-size: var(--t-nota);
+  font-weight: 420;
+  line-height: 1.35;
+  color: var(--rojo);
+  text-align: right;
+  text-wrap: balance;
+}
+
+/* La nota se alinea, más o menos, con la primera línea del título que anota. */
+.folio > .nota:has(+ h2) {
+  padding-top: 0.9em;
+}
+
+/* ───────── La marca: «los insignificantes», con el «in» en rojo ───────── */
 
 .marca {
   font-family: var(--font-serif), Georgia, serif;
   font-size: 1.4rem;
-  font-weight: 400;
-  letter-spacing: -0.018em;
+  font-weight: 420;
+  letter-spacing: -0.02em;
   white-space: nowrap;
 }
 
 .marca__in,
 .juego__in {
-  color: var(--oxido);
+  color: var(--rojo);
 }
 
 .juego {
   white-space: nowrap;
+}
+
+/* El círculo del bolígrafo alrededor del «in». */
+.juego__in--marcado {
+  position: relative;
+  display: inline-block;
+  margin-left: 0.08em;
+}
+
+.circulo {
+  position: absolute;
+  left: -0.2em;
+  top: 0.08em;
+  width: calc(100% + 0.42em);
+  height: calc(100% - 0.02em);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.circulo path {
+  fill: none;
+  stroke: var(--rojo);
+  /* En unidades del dibujo: el trazo crece con la letra, como un bolígrafo sobre una letra más grande. */
+  stroke-width: 5.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 0;
+}
+
+.lema .circulo path {
+  animation: trazar 1.15s cubic-bezier(0.55, 0.1, 0.25, 1) 0.55s both;
+}
+
+@keyframes trazar {
+  from {
+    stroke-dashoffset: 1;
+  }
 }
 
 /* ───────── Botones ───────── */
@@ -220,9 +360,11 @@ a:hover {
   border-radius: 999px;
   background: var(--tinta);
   color: var(--papel);
-  font-size: var(--t-cuerpo);
-  font-weight: 500;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 560;
   line-height: 1.2;
+  letter-spacing: 0.005em;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
@@ -256,15 +398,16 @@ a:hover {
   padding: 0;
   border: 0;
   background: none;
+  font-family: var(--font-sans), system-ui, sans-serif;
   font-weight: 500;
   text-decoration: underline;
-  text-decoration-color: var(--linea-fuerte);
+  text-decoration-color: var(--margen-linea);
   text-underline-offset: 0.24em;
   cursor: pointer;
 }
 
 .enlace:hover {
-  text-decoration-color: currentColor;
+  text-decoration-color: var(--rojo);
 }
 
 /* ───────── Cabecera ───────── */
@@ -273,8 +416,7 @@ a:hover {
   position: sticky;
   top: 0;
   z-index: 20;
-  background-color: var(--papel);
-  background-image: var(--grano);
+  background: var(--papel);
   box-shadow: 0 1px 0 var(--linea);
 }
 
@@ -313,6 +455,7 @@ a:hover {
   display: flex;
   align-items: center;
   gap: clamp(1.25rem, 2.6vw, 2.5rem);
+  font-family: var(--font-sans), system-ui, sans-serif;
 }
 
 .cabecera__enlace {
@@ -323,56 +466,48 @@ a:hover {
 
 .cabecera__enlace:hover {
   text-decoration: underline;
-  text-decoration-color: currentColor;
+  text-decoration-color: var(--rojo);
 }
 
 /* ───────── Portada ───────── */
 
-.portada__marco {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: clamp(3rem, 9vh, 7rem);
+.portada .folio {
   min-height: calc(100svh - var(--cabecera));
-  padding-block: clamp(3.5rem, 14vh, 10rem) clamp(2rem, 5vh, 3.5rem);
+  grid-template-rows: 1fr auto;
+  row-gap: clamp(3rem, 8vh, 6rem);
+  padding-block: clamp(3.5rem, 12vh, 9rem) clamp(2.5rem, 6vh, 4rem);
 }
 
 .lema {
+  grid-row: 1;
+  align-self: center;
   font-size: var(--t-lema);
-  font-weight: 360;
-  line-height: 0.94;
-  letter-spacing: -0.038em;
+  font-weight: 330;
+  line-height: 0.98;
+  letter-spacing: -0.032em;
 }
 
-/*
-  El único gesto animado del sitio: al llegar, el «in» pasa de tinta a óxido.
-  Lo que parecía insignificante queda marcado.
-*/
-.lema .juego__in {
-  animation: marcar 1.4s cubic-bezier(0.3, 0.6, 0.2, 1) 0.7s both;
-}
-
-@keyframes marcar {
-  from {
-    color: var(--tinta);
-  }
+.portada__nota {
+  grid-row: 1;
+  align-self: center;
+  margin-top: 0.6em;
 }
 
 .portada__pie {
+  grid-row: 2;
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
   align-items: end;
-  gap: 2rem clamp(2.5rem, 6vw, 7rem);
-  padding-top: 1.75rem;
-  border-top: 1px solid var(--linea-fuerte);
+  gap: 2rem clamp(2rem, 5vw, 5rem);
 }
 
 .bajada {
-  max-width: 16em;
-  font-family: var(--font-serif), Georgia, serif;
-  font-size: clamp(1.4rem, 1.15rem + 1vw, 2.1rem);
-  line-height: 1.18;
-  letter-spacing: -0.015em;
+  max-width: 15em;
+  font-size: clamp(1.45rem, 1.15rem + 1vw, 2.15rem);
+  font-weight: 380;
+  font-style: italic;
+  line-height: 1.16;
+  letter-spacing: -0.012em;
 }
 
 .portada__accion {
@@ -380,10 +515,11 @@ a:hover {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem 2.5rem;
+  gap: 1.25rem 2.5rem;
 }
 
 .portada__quienes {
+  font-family: var(--font-sans), system-ui, sans-serif;
   font-size: var(--t-menor);
   line-height: 1.55;
   color: var(--gris-texto);
@@ -392,71 +528,52 @@ a:hover {
 /* ───────── Fotografía ───────── */
 
 /*
-  Bodegones de lo insignificante: objetos cotidianos con luz natural.
+  Bodegones de lo insignificante: objetos de todos los días, con luz natural.
   Nunca personas: las únicas caras del sitio son las fotos reales de «Quiénes somos».
 */
 .franja {
-  position: relative;
   margin: 0;
-  background: var(--tinta);
+  background: var(--papel);
 }
 
 .franja img {
   display: block;
   width: 100%;
   height: auto;
-  min-height: 16rem;
-  max-height: 78svh;
+  min-height: 15rem;
+  max-height: 76svh;
   object-fit: cover;
-}
-
-.franja figcaption {
-  position: absolute;
-  inset: auto 0 0;
-  padding-bottom: 1.25rem;
-  font-family: var(--font-serif), Georgia, serif;
-  font-size: 1rem;
-  font-style: italic;
-  color: rgba(28, 27, 25, 0.72);
-}
-
-.foto {
-  margin: 0;
 }
 
 .foto img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 4px;
+  border-radius: 2px;
   background: var(--hoja);
 }
 
-.foto figcaption {
+.foto figcaption,
+.franja figcaption {
   margin-top: 0.85rem;
-  font-family: var(--font-serif), Georgia, serif;
-  font-size: 1rem;
-  font-style: italic;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.45;
   color: var(--gris-texto);
 }
 
-.foto--lado {
-  max-width: 26rem;
-  margin-top: 2.5rem;
-}
-
-.foto--puerta {
-  max-width: 22rem;
-}
-
 .foto--ancha {
-  margin-block: clamp(2.5rem, 5vw, 4rem) clamp(3rem, 6vw, 5rem);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
 }
 
 .foto--ancha img {
-  aspect-ratio: 21 / 9;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
-  object-position: 60% 60%;
+}
+
+.folio > .lado {
+  position: sticky;
+  top: calc(var(--cabecera) + 2rem);
 }
 
 /* ───────── Secciones ───────── */
@@ -465,63 +582,48 @@ a:hover {
   padding-block: var(--aire);
 }
 
-.seccion--linea {
+.seccion + .seccion {
   border-top: 1px solid var(--linea);
-}
-
-.encabezado {
-  max-width: 48rem;
-  margin-bottom: clamp(3rem, 6vw, 5rem);
-}
-
-/* Título a un lado, contenido al otro, sobre la misma rejilla de 5 y 7. */
-.dos-columnas {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  align-items: start;
-  gap: 3rem clamp(2.5rem, 6vw, 7rem);
-}
-
-.dos-columnas__lado {
-  position: sticky;
-  top: calc(var(--cabecera) + 2.5rem);
 }
 
 /* ───────── Lo que parece no importar ───────── */
 
 .muestras {
+  grid-column: 1 / 3;
+  display: grid;
+  grid-template-columns: subgrid;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
   border-top: 1px solid var(--linea-fuerte);
 }
 
 .muestras li {
+  grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: 9rem minmax(0, 1fr);
+  grid-template-columns: subgrid;
   align-items: baseline;
-  gap: 0.4rem 2rem;
-  padding-block: clamp(1.4rem, 2.6vw, 2.1rem);
+  padding-block: clamp(1.3rem, 2.4vw, 2rem);
   border-bottom: 1px solid var(--linea);
 }
 
 .muestra__tipo {
-  font-size: var(--t-menor);
-  color: var(--gris-texto);
+  grid-column: 1;
 }
 
 .muestra {
-  font-family: var(--font-serif), Georgia, serif;
+  grid-column: 2;
   font-size: var(--t-muestra);
-  font-weight: 370;
+  font-weight: 350;
   line-height: 1.16;
-  letter-spacing: -0.018em;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
-/* El lapsus: la palabra que salió, tachada. */
+/* El lapsus: la palabra que salió, tachada con el bolígrafo. */
 .tachado {
   color: var(--gris);
   text-decoration: line-through;
-  text-decoration-color: var(--tinta);
-  text-decoration-thickness: 0.055em;
+  text-decoration-color: var(--rojo);
+  text-decoration-thickness: 0.07em;
 }
 
 /* El olvido: el hueco donde iba el nombre. */
@@ -532,93 +634,159 @@ a:hover {
 }
 
 .muestras__cierre {
-  max-width: 34rem;
+  max-width: 32em;
   margin-top: 2.25rem;
-  font-size: 1.125rem;
 }
 
-/* ───────── Lo que pensamos: sobre tinta ───────── */
-
-.tinta {
-  background-color: var(--tinta);
-  color: var(--papel);
+.muestras-foto {
+  grid-row: 1 / span 4;
 }
 
-.tinta :focus-visible {
-  outline-color: var(--papel);
+/* ───────── Lo que pensamos: de noche ───────── */
+
+.noche {
+  background: var(--noche);
+  color: var(--en-noche);
 }
 
-.tinta h2 {
-  margin-bottom: clamp(3rem, 6vw, 5rem);
+.noche.margen::before {
+  background: var(--margen-linea-noche);
+}
+
+.noche .nota,
+.noche .marca__in,
+.noche .juego__in {
+  color: var(--rojo-claro);
+}
+
+.noche :focus-visible {
+  outline-color: var(--en-noche);
+}
+
+.noche ::selection {
+  background: rgba(240, 113, 95, 0.3);
+  color: var(--en-noche);
+}
+
+.noche .lede {
+  color: var(--en-noche-suave);
+}
+
+.seccion.noche + .seccion,
+.seccion + .seccion.noche {
+  border-top: 0;
 }
 
 .ideas {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0 clamp(2rem, 4vw, 4rem);
+  gap: 0 clamp(1.75rem, 3.5vw, 3.5rem);
+  margin-top: clamp(3rem, 6vw, 4.5rem);
 }
 
 .ideas li {
-  padding-block: 1.6rem 2.75rem;
+  padding-block: 1.5rem 2.5rem;
   border-top: 1px solid var(--linea-clara);
 }
 
+.ideas h3 {
+  font-weight: 420;
+}
+
 .ideas p {
-  max-width: 24rem;
-  margin-top: 0.8rem;
-  color: var(--crudo-texto);
+  max-width: 22em;
+  margin-top: 0.75rem;
+  color: var(--en-noche-suave);
+}
+
+/* ───────── En tu lengua ───────── */
+
+.lengua .lede {
+  max-width: 21em;
+  text-wrap: balance;
+  font-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.6rem);
+  font-weight: 340;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  color: var(--tinta);
 }
 
 /* ───────── Cómo trabajamos ───────── */
 
+/* Los pasos van en orden: el número, en el margen. */
 .pasos {
+  grid-column: 1 / 3;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 2.5rem clamp(1.5rem, 3vw, 3rem);
+  grid-template-columns: subgrid;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
 }
 
 .pasos li {
-  padding-top: 1.4rem;
-  border-top: 1px solid var(--tinta);
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: baseline;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--linea);
+}
+
+.pasos li:last-child {
+  border-bottom: 1px solid var(--linea);
 }
 
 .pasos__numero {
-  display: block;
-  margin-bottom: 1.75rem;
-  font-family: var(--font-serif), Georgia, serif;
-  font-size: clamp(2.6rem, 2rem + 2vw, 3.75rem);
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  font-size: clamp(2rem, 1.6rem + 1.4vw, 2.9rem);
   font-weight: 300;
-  line-height: 1;
-  color: var(--gris);
+  font-style: italic;
+  line-height: 0.8;
+  color: var(--rojo);
+  text-align: right;
   font-variant-numeric: lining-nums;
 }
 
+.pasos h3,
 .pasos p {
-  margin-top: 0.6rem;
+  grid-column: 2;
+}
+
+.pasos p {
+  max-width: 34em;
+  margin-top: 0.4rem;
   color: var(--gris-texto);
 }
 
+.como-foto {
+  grid-row: 1 / span 3;
+}
+
+/* Las preguntas, debajo de la foto, vuelven a ocupar todo el ancho. */
+.folio--lado > .preguntas {
+  grid-column: 2 / -1;
+}
+
 .preguntas {
-  margin-top: clamp(4.5rem, 9vw, 7.5rem);
+  margin-top: clamp(4rem, 8vw, 6.5rem);
   border-top: 1px solid var(--linea-fuerte);
 }
 
 .preguntas > div {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 0.5rem clamp(2.5rem, 6vw, 7rem);
-  padding-block: 1.75rem;
+  gap: 0.4rem clamp(2rem, 5vw, 5rem);
+  padding-block: 1.6rem;
   border-bottom: 1px solid var(--linea);
 }
 
 .preguntas dt {
-  font-family: var(--font-serif), Georgia, serif;
   font-size: var(--t-h3);
+  font-weight: 420;
   line-height: 1.2;
 }
 
 .preguntas dd {
-  max-width: 36rem;
+  max-width: 34em;
   padding-top: 0.2rem;
   color: var(--gris-texto);
 }
@@ -629,32 +797,17 @@ a:hover {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
-  gap: 3.5rem clamp(2.5rem, 6vw, 7rem);
+  gap: 3.5rem clamp(2.5rem, 5vw, 5rem);
+  margin-top: clamp(3rem, 6vw, 4.5rem);
 }
 
-.equipo li {
-  display: grid;
-  grid-template-columns: 10rem minmax(0, 1fr);
-  grid-template-rows: 1fr auto auto;
-  grid-template-areas:
-    'foto nombre'
-    'foto origen'
-    'texto texto';
-  column-gap: clamp(1.25rem, 2.5vw, 2rem);
-  padding-top: 1.75rem;
-  border-top: 1px solid var(--tinta);
-}
-
-/*
-  Las dos fotos vienen de sitios distintos: en blanco y negro y multiplicadas sobre el papel
-  quedan como un par. El fondo blanco de una foto se vuelve papel.
-*/
+/* Los retratos ya vienen pasados a tinta azul: ver contenido/equipo/tinta.py. */
 .equipo__foto {
-  grid-area: foto;
   aspect-ratio: 4 / 5;
+  max-width: 19rem;
   overflow: hidden;
-  border-radius: 3px;
-  background: var(--papel);
+  border-radius: 2px;
+  background: var(--linea);
 }
 
 .equipo__foto img {
@@ -662,69 +815,75 @@ a:hover {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(1) contrast(1.06);
-  mix-blend-mode: multiply;
 }
 
 .equipo h3 {
-  grid-area: nombre;
-  align-self: end;
-  font-size: clamp(2.6rem, 1.9rem + 2.8vw, 4.25rem);
+  margin-top: 1.5rem;
+  font-size: clamp(2.4rem, 1.8rem + 2.4vw, 3.75rem);
   font-weight: 340;
   line-height: 1;
   letter-spacing: -0.03em;
 }
 
 .equipo__origen {
-  grid-area: origen;
-  margin-top: 0.9rem;
-  font-size: var(--t-menor);
-  color: var(--gris-texto);
+  margin-top: 0.6rem;
+  font-style: italic;
+  color: var(--rojo);
 }
 
 .equipo__texto {
-  grid-area: texto;
-  max-width: 34rem;
-  margin-top: 1.75rem;
+  max-width: 30em;
+  margin-top: 1.1rem;
 }
 
 /* ───────── Reservar ───────── */
 
-.reservar {
-  border-top: 1px solid var(--linea);
-}
-
 .garantias {
-  max-width: 26rem;
-  margin-top: 2.25rem;
+  max-width: 34rem;
+  margin-top: 2rem;
   border-top: 1px solid var(--linea);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 1rem;
 }
 
 .garantias li {
-  padding-block: 0.85rem;
+  padding-block: 0.8rem;
   border-bottom: 1px solid var(--linea);
+}
+
+.reserva {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
 }
 
 .urgencia {
   max-width: 40rem;
   margin-top: 1.75rem;
+  font-family: var(--font-sans), system-ui, sans-serif;
   font-size: var(--t-menor);
   color: var(--gris-texto);
 }
 
 .urgencia strong {
-  font-weight: 500;
+  font-weight: 600;
   color: var(--tinta);
 }
 
-/* La reserva es una hoja: un poco más clara que el papel, sin sombras. */
+.reservar-foto {
+  grid-row: 1 / span 6;
+}
+
+/* ───────── El formulario: una hoja blanca, con renglones ───────── */
+
 .hoja {
   display: grid;
   gap: 2.5rem;
   padding: clamp(1.4rem, 4vw, 3rem);
   border: 1px solid var(--linea);
-  border-radius: 6px;
+  border-radius: 4px;
   background: var(--hoja);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
 }
 
 .hoja > .bloque + .bloque {
@@ -735,8 +894,10 @@ a:hover {
 .hoja h3,
 .hoja legend {
   font-family: var(--font-serif), Georgia, serif;
-  font-size: 1.5rem;
+  font-size: 1.55rem;
+  font-weight: 420;
   line-height: 1.15;
+  letter-spacing: -0.012em;
 }
 
 .hoja > .bloque > legend {
@@ -745,7 +906,7 @@ a:hover {
   width: 100%;
 }
 
-/* Los tres pasos del formulario, numerados porque van en orden. */
+/* Los pasos del formulario, numerados porque van en orden. */
 .paso {
   display: flex;
   align-items: center;
@@ -758,11 +919,12 @@ a:hover {
   place-items: center;
   width: 1.9rem;
   height: 1.9rem;
-  border: 1px solid var(--linea-fuerte);
+  border: 1px solid var(--rojo);
   border-radius: 50%;
+  color: var(--rojo);
   font-family: var(--font-sans), system-ui, sans-serif;
   font-size: 0.8125rem;
-  font-weight: 500;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
@@ -772,8 +934,8 @@ a:hover {
 
 .hoja--hecho h3 {
   font-size: var(--t-h2);
-  font-weight: 380;
-  letter-spacing: -0.024em;
+  font-weight: 360;
+  letter-spacing: -0.028em;
 }
 
 .hoja--hecho h3:focus {
@@ -814,7 +976,8 @@ a:hover {
 
 .calendario__mes p {
   font-family: var(--font-serif), Georgia, serif;
-  font-size: 1.2rem;
+  font-size: 1.25rem;
+  font-weight: 420;
 }
 
 .calendario__mes p::first-letter {
@@ -874,7 +1037,7 @@ a:hover {
 
 /* El día elegido no cambia al pasar el cursor (ni al tocarlo en el móvil, donde el hover se queda pegado). */
 .calendario__dia:hover:not(:disabled):not([aria-pressed='true']) {
-  background: rgba(28, 27, 25, 0.08);
+  background: rgba(30, 42, 90, 0.08);
 }
 
 .calendario__dia:disabled {
@@ -895,8 +1058,8 @@ a:hover {
 
 .calendario__horas legend {
   font-family: var(--font-sans), system-ui, sans-serif;
-  font-size: var(--t-cuerpo);
-  font-weight: 500;
+  font-size: 1.0625rem;
+  font-weight: 560;
 }
 
 .calendario__horas legend .menor {
@@ -915,7 +1078,7 @@ a:hover {
 }
 
 .calendario__resumen strong {
-  font-weight: 500;
+  font-weight: 600;
 }
 
 /* Fichas: opciones para elegir */
@@ -966,11 +1129,11 @@ a:hover {
 }
 
 .ficha input:focus-visible + span {
-  outline: 2px solid var(--oxido);
+  outline: 2px solid var(--rojo);
   outline-offset: 3px;
 }
 
-/* Campos: una línea para escribir encima, como en un cuaderno */
+/* Campos: un renglón para escribir encima, como en un cuaderno */
 
 .campo {
   display: grid;
@@ -978,7 +1141,7 @@ a:hover {
 }
 
 .campo label {
-  font-weight: 500;
+  font-weight: 560;
 }
 
 .campo label .menor {
@@ -986,7 +1149,8 @@ a:hover {
   font-weight: 400;
 }
 
-.campo input {
+.campo input,
+.campo textarea {
   width: 100%;
   padding: 0.6rem 0;
   border: 0;
@@ -994,7 +1158,6 @@ a:hover {
   border-radius: 0;
   background: transparent;
   color: var(--tinta);
-  font: inherit;
   font-size: 1.125rem;
   transition: border-color 0.15s ease;
 }
@@ -1016,7 +1179,7 @@ a:hover {
 .campo__error,
 .aviso-error {
   font-size: var(--t-menor);
-  font-weight: 500;
+  font-weight: 560;
   color: var(--error);
 }
 
@@ -1049,16 +1212,16 @@ a:hover {
   overflow: hidden;
 }
 
-/* ───────── Pie: la firma, sobre tinta ───────── */
+/* ───────── Pie: la firma, de noche ───────── */
 
 .pie {
   padding-block: clamp(4rem, 9vw, 7rem) 2.75rem;
-  background-color: var(--tinta);
-  color: var(--papel);
+  background: var(--noche);
+  color: var(--en-noche);
 }
 
 .pie :focus-visible {
-  outline-color: var(--papel);
+  outline-color: var(--en-noche);
 }
 
 .pie__marca {
@@ -1067,16 +1230,15 @@ a:hover {
 
 .marca--firma {
   display: block;
-  /* Con el tamaño óptico fijo, el logotipo ocupa siempre el mismo ancho del contenedor: de lado a lado. */
-  font-size: 17.2cqi;
-  font-variation-settings: 'opsz' 144;
-  font-weight: 340;
-  line-height: 0.9;
-  letter-spacing: -0.04em;
+  /* El logotipo ocupa siempre el mismo ancho del contenedor: de lado a lado. */
+  font-size: 14.35cqi;
+  font-weight: 320;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
 }
 
 .pie .marca__in {
-  color: var(--oxido-claro);
+  color: var(--rojo-claro);
 }
 
 .pie__fila {
@@ -1088,32 +1250,33 @@ a:hover {
   margin-top: clamp(2.5rem, 5vw, 4rem);
   padding-top: 1.5rem;
   border-top: 1px solid var(--linea-clara);
-  font-size: var(--t-menor);
 }
 
 .pie__bajada {
-  font-family: var(--font-serif), Georgia, serif;
-  font-size: 1.2rem;
+  font-size: 1.25rem;
+  font-style: italic;
 }
 
 .pie__enlaces {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 2rem;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: var(--t-menor);
 }
 
 .pie a {
-  text-decoration-color: var(--linea-clara);
+  text-decoration-color: var(--margen-linea-noche);
 }
 
 .pie a:hover {
-  text-decoration-color: currentColor;
+  text-decoration-color: var(--rojo-claro);
 }
 
 /* ───────── Aviso de privacidad y página de error ───────── */
 
 .legal {
-  max-width: 46rem;
+  max-width: 44rem;
   margin-left: max(var(--margen), calc((100% - var(--ancho)) / 2));
   padding-block: clamp(3.5rem, 9vw, 7rem);
 }
@@ -1121,20 +1284,21 @@ a:hover {
 .legal h1 {
   margin-bottom: 0.75rem;
   font-size: clamp(2.6rem, 1.6rem + 4vw, 4.75rem);
-  font-weight: 360;
+  font-weight: 340;
   line-height: 1;
   letter-spacing: -0.03em;
 }
 
 .legal h2 {
   margin: 3rem 0 0.75rem;
-  font-size: 1.65rem;
+  font-size: 1.7rem;
+  font-weight: 420;
   letter-spacing: -0.015em;
 }
 
 .legal .ensayo {
-  font-family: var(--font-serif), Georgia, serif;
   font-size: var(--t-lede);
+  font-style: italic;
   line-height: 1.38;
 }
 
@@ -1150,7 +1314,7 @@ a:hover {
 }
 
 .legal li::marker {
-  color: var(--gris);
+  color: var(--rojo);
 }
 
 .legal--error {
@@ -1163,29 +1327,102 @@ a:hover {
 
 /* ───────── Pantallas medianas ───────── */
 
-@media (max-width: 1040px) {
+@media (max-width: 1100px) {
   .ideas {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .pasos {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
+@media (max-width: 1040px) {
+  /* La columna de fotos baja debajo del texto. */
+  .folio--lado {
+    grid-template-columns: var(--col-margen) minmax(0, 1fr);
+  }
+
+  .folio--lado > .lado {
+    grid-column: 2;
+    grid-row: auto;
+    position: static;
+    max-width: 26rem;
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  }
+}
+
 @media (max-width: 900px) {
-  .dos-columnas,
+  /* Sin sitio para el margen: la línea pasa al borde y las notas van encima de lo que anotan. */
+  :root {
+    --x-linea: calc(var(--margen) / 2);
+  }
+
+  .folio,
+  .folio--lado {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .folio > *,
+  .folio--lado > *,
+  .folio > .nota,
+  .folio--lado > .lado,
+  .folio--lado > .preguntas {
+    grid-column: 1;
+  }
+
+  .folio > .nota {
+    margin-bottom: 0.6rem;
+    text-align: left;
+  }
+
+  .folio > .nota:has(+ h2) {
+    padding-top: 0;
+  }
+
+  .muestras,
+  .pasos {
+    grid-column: 1;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .muestras li,
+  .pasos li {
+    grid-column: 1;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.35rem;
+  }
+
+  .muestra__tipo,
+  .muestra,
+  .pasos__numero,
+  .pasos h3,
+  .pasos p {
+    grid-column: 1;
+    grid-row: auto;
+    text-align: left;
+  }
+
+  .pasos__numero {
+    font-size: 1.9rem;
+  }
+
+  .portada .folio {
+    grid-template-rows: auto;
+  }
+
+  .lema,
+  .portada__pie {
+    grid-row: auto;
+  }
+
+  .portada__nota {
+    display: none;
+  }
+
   .portada__pie,
   .preguntas > div {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .dos-columnas__lado {
-    position: static;
-  }
-
   /* En pantallas estrechas la reserva va primero: la foto de la puerta sobra. */
-  .foto--puerta {
+  .reservar-foto {
     display: none;
   }
 
@@ -1207,35 +1444,47 @@ a:hover {
 /* ───────── Móvil ───────── */
 
 @media (max-width: 600px) {
-  .ideas,
-  .pasos {
-    grid-template-columns: minmax(0, 1fr);
+  :root {
+    --t-cuerpo: 1.125rem;
   }
 
-  .muestras li {
+  .ideas {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .equipo li {
-    grid-template-columns: 7rem minmax(0, 1fr);
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    column-gap: 1.25rem;
+    align-items: end;
+  }
+
+  .equipo__foto {
+    grid-row: 1 / span 2;
+  }
+
+  .equipo h3 {
+    margin-top: 0;
+  }
+
+  .equipo__texto {
+    grid-column: 1 / -1;
+    margin-top: 1.25rem;
   }
 
   .foto--ancha img {
     aspect-ratio: 4 / 3;
   }
 
-  .foto--lado {
-    max-width: none;
-  }
-
-  .pasos__numero {
-    margin-bottom: 1rem;
-  }
-
-  .portada__marco {
+  /* En el móvil la franja se ve entera: los objetos van de un borde al otro. */
+  .franja img {
     min-height: 0;
-    padding-block: clamp(3.5rem, 11vh, 6rem) 2.5rem;
-    gap: clamp(3.5rem, 12vh, 6rem);
+  }
+
+  .portada .folio {
+    min-height: 0;
+    padding-block: clamp(3rem, 10vh, 5rem) 2.5rem;
+    row-gap: clamp(3rem, 10vh, 5rem);
   }
 
   .portada__accion {
@@ -1253,7 +1502,7 @@ a:hover {
     scroll-behavior: auto;
   }
 
-  .lema .juego__in,
+  .lema .circulo path,
   .cabecera {
     animation: none;
   }
