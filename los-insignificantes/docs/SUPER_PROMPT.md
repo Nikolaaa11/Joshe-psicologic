@@ -91,3 +91,42 @@ Fuera de la página todo lo que habla a Bautista y a Nacho en lugar de a quien b
 - La palabra «in/» no aparece en ninguna página ni imagen; «insignificante» se lee como una sola palabra en lectores de pantalla.
 - La reserva completa, el registro y el embudo siguen pasando las pruebas de extremo a extremo.
 - Capturas en escritorio (1440 px) y móvil (390 px) revisadas antes de publicar.
+
+---
+
+# Tercera vuelta: fotos, imágenes realistas e Instagram (5 de diciembre de 2026)
+
+## Lo que se pide
+
+1. Fotos de Bautista y Nacho en «Quiénes somos».
+2. Seguir mejorando el diseño para que sea moderno, llamativo para los pacientes y con imágenes realistas, hechas con Ideogram y Higgsfield.
+3. Los reels y las fotos de Instagram de las primeras cuatro semanas.
+
+## Dirección de arte: «bodegones de lo insignificante»
+
+- Fotografía realista de objetos cotidianos que parecen no importar: una nota con una palabra tachada, unas llaves olvidadas en la cerradura, los cercos de una taza, una puerta azul entreabierta, un libro subrayado, una silla con auriculares junto a la ventana.
+- Luz natural de Barcelona, película de 35 mm, grano fino, mucho aire. Paleta papel, tinta y un toque de óxido, la misma de la marca.
+- Sin personas, sin manos, sin logotipos. Nunca caras generadas: las únicas caras del sitio son las fotos reales de Bautista y Nacho.
+- Ninguna imagen finge ser una consulta real ni un paciente. Atienden online: las imágenes muestran el lugar desde donde habla quien consulta, no un despacho.
+- Las imágenes acompañan; la tipografía sigue siendo la protagonista. Una imagen por sección como mucho.
+
+## Dónde va cada cosa en la web
+
+- Después de la portada, una franja ancha a sangre con el bodegón de objetos.
+- «Lo que parece no importar»: la nota con el lapsus, junto al texto.
+- «Cómo trabajamos»: la mesa con el portátil y los auriculares junto a la ventana.
+- «Reserva»: la puerta azul entreabierta.
+- «Quiénes somos»: las fotos reales, en blanco y negro y multiplicadas sobre el papel para que dos fotos de origen distinto se vean como un par.
+
+## Instagram
+
+- Ocho publicaciones según el calendario del documento del equipo: el manifiesto, «Cómo trabajamos» (dos), «Lo insignificante de la semana» (dos), el glosario, «Escenas» y «Subrayados». Unas solo tipográficas, hechas con la herramienta del panel, y otras con foto arriba y frase abajo.
+- Cuatro reels verticales de 1080 × 1920: lapsus, olvido, sueño y «cómo funciona lo online». Foto con movimiento lento, frases que entran una a una, el «in» en óxido y cierre con la marca y «Primera entrevista: enlace en la bio». El texto importante queda lejos de los bordes, para que no lo tapen los botones de Instagram.
+- Cada pieza lleva su pie de foto en `contenido/instagram/PUBLICACIONES.md`, en español de España y sin consejos ni promesas.
+- La cita de Freud se comprueba con la edición que usen antes de publicarla.
+
+## Comprobaciones
+
+- La web sigue sin desbordes en móvil, las imágenes salen optimizadas (AVIF o WebP) y con texto alternativo.
+- La prueba completa pasa.
+- Créditos de Higgsfield: se generan solo las imágenes que se usan. Si una sale mal (texto deformado, manos, caras), se repite una vez y, si no, se descarta.

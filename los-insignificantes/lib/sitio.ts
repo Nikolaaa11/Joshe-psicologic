@@ -88,11 +88,14 @@ export function pasos(conCal: boolean) {
 /**
  * Quiénes somos, uno por uno. Sale del currículum de cada uno: solo formación y trabajo,
  * nunca datos de contacto personales ni documentos de identidad.
+ * Las fotos están en public/equipo (480 × 600, vertical). Para cambiar una, se reemplaza
+ * el archivo por otro con el mismo nombre y la misma proporción.
  */
 export const equipo = [
   {
     nombre: 'Bautista',
     completo: 'Bautista Squire',
+    foto: '/equipo/bautista.jpg',
     origen: 'Psicólogo, de Argentina',
     texto:
       'Licenciado en Psicología por la Universidad Nacional de Córdoba. Hizo su tesis dentro de un proyecto de investigación sobre neurocognición y coordinó talleres con adolescentes en un voluntariado comunitario. En Barcelona acompaña a niños y adolescentes con necesidades específicas. Tiene, además, título de profesor de música.',
@@ -100,6 +103,7 @@ export const equipo = [
   {
     nombre: 'Nacho',
     completo: 'José Ignacio Abarca',
+    foto: '/equipo/nacho.jpg',
     origen: 'Psicólogo, de Chile',
     texto:
       'Psicólogo por la Universidad Autónoma de Chile. Trabajó en convivencia escolar y estuvo a cargo del programa de salud mental de un centro de salud familiar. Atiende consulta online desde 2022 y, en Barcelona, trabaja con adolescentes en un hospital de día.',

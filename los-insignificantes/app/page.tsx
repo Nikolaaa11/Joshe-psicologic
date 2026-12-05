@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { AgendaCal } from '@/components/AgendaCal';
 import { Cabecera } from '@/components/Cabecera';
@@ -57,6 +58,18 @@ export default function Inicio() {
           </div>
         </section>
 
+        {/* Una franja de fotografía: los objetos que parecen no importar. */}
+        <figure className="franja">
+          <Image
+            src="/imagenes/objetos.jpg"
+            alt="Sobre un mantel claro, separados: una llave, un billete arrugado, un botón, una taza de café, un lápiz y una nota con una palabra tachada."
+            width={2800}
+            height={1200}
+            sizes="100vw"
+          />
+          <figcaption className="pagina">Una llave, un botón, una nota tachada.</figcaption>
+        </figure>
+
         {/* Lo que el psicoanálisis toma en serio, dicho con ejemplos y no con teoría. */}
         <section className="seccion" aria-labelledby="t-muestras">
           <div className="pagina dos-columnas">
@@ -65,6 +78,15 @@ export default function Inicio() {
               <p className="lede">
                 No hace falta un gran motivo para empezar. Lo que más pesa suele asomar en lo que parecía no importar.
               </p>
+              <figure className="foto foto--lado">
+                <Image
+                  src="/imagenes/nota-lapsus.jpg"
+                  alt="Una nota escrita a mano: «Hasta mañana, Jorge», con la palabra «papá» tachada antes de «Jorge»."
+                  width={1440}
+                  height={1800}
+                  sizes="(max-width: 900px) 100vw, 26rem"
+                />
+              </figure>
             </div>
             <div>
               <ul className="muestras">
@@ -127,6 +149,16 @@ export default function Inicio() {
               <h2 id="t-como">Cómo trabajamos</h2>
               <p className="lede">Atendemos online, por videollamada y en español. Todo empieza con una primera entrevista.</p>
             </div>
+            <figure className="foto foto--ancha">
+              <Image
+                src="/imagenes/mesa-ventana.jpg"
+                alt="Una mesa junto a una ventana con contraventanas de madera: un portátil abierto, unos auriculares y un vaso de agua, con la luz de la tarde."
+                width={2400}
+                height={1350}
+                sizes="(max-width: 1340px) 100vw, 78rem"
+              />
+              <figcaption>Lo único que hace falta: un lugar donde hablar sin que te interrumpan.</figcaption>
+            </figure>
             <ol className="pasos">
               {pasos(hayCal).map((p, n) => (
                 <li key={p.titulo}>
@@ -162,11 +194,20 @@ export default function Inicio() {
             <ul className="equipo">
               {equipo.map((e) => (
                 <li key={e.nombre}>
+                  <div className="equipo__foto">
+                    <Image
+                      src={e.foto}
+                      alt={`Retrato de ${e.completo}`}
+                      width={480}
+                      height={600}
+                      sizes="(max-width: 600px) 7rem, 10rem"
+                    />
+                  </div>
                   <h3>{e.nombre}</h3>
                   <p className="equipo__origen">
                     {e.completo}. {e.origen}.
                   </p>
-                  <p>{e.texto}</p>
+                  <p className="equipo__texto">{e.texto}</p>
                 </li>
               ))}
             </ul>
@@ -188,6 +229,15 @@ export default function Inicio() {
                 <li>No es un diagnóstico y no te compromete a seguir.</li>
                 {!hayCal && <li>Tus datos se guardan cifrados y solo los vemos nosotros.</li>}
               </ul>
+              <figure className="foto foto--lado foto--puerta">
+                <Image
+                  src="/imagenes/puerta-azul.jpg"
+                  alt="Una puerta azul entreabierta en una calle de Barcelona, con un hilo de luz que sale por la rendija."
+                  width={1440}
+                  height={1800}
+                  sizes="(max-width: 900px) 100vw, 22rem"
+                />
+              </figure>
             </div>
             <div>
               {hayCal ? <AgendaCal enlaces={sitio.cal} /> : <Formulario />}

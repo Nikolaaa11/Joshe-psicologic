@@ -89,6 +89,8 @@ Sin `BLOB_READ_WRITE_TOKEN`, las reservas se guardan en `.data/` (solo en local)
 - `lib/almacen.ts`: guardado cifrado y conteo de visitas.
 - `app/api/`: reservas, disponibilidad, visitas, webhook de Cal.com, recordatorios y registro.
 - `contenido/manifiesto/`: las seis imágenes de la primera publicación, exportadas desde `/panel/imagenes`.
+- `contenido/instagram/`: las cuatro primeras semanas de Instagram (ocho publicaciones, cuatro reels, foto de perfil), con los pies de foto y el calendario en `PUBLICACIONES.md` y los programas que las generan en `fuente/`.
+- `public/imagenes/` y `contenido/instagram/fotos/`: fotos de objetos hechas con IA (Ideogram). Sin personas ni consultas. Las únicas caras son las fotos reales de `public/equipo/`.
 - `docs/SUPER_PROMPT.md`: el encargo completo con el que se construyó.
 
 Cada push a la rama de producción vuelve a publicar los dos sitios del repositorio.
