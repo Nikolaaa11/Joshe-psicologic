@@ -35,17 +35,43 @@ const muestras = [
   { tipo: 'Algo que se repite', frase: '«Otra vez me ha pasado lo mismo.»' },
 ];
 
+/** Tres piezas de Instagram, para quien todavía no quiere reservar. */
+const piezasInstagram = [
+  {
+    src: '/instagram/otra-vez.jpg',
+    alt: 'Una hoja con una taza de café y varios cercos de otras tazas. Debajo, la frase «Otra vez me ha pasado lo mismo.»',
+  },
+  { src: '/instagram/lapsus.jpg', alt: 'Glosario insignificante: «Lapsus. Del latín lapsus: resbalón. Lo que se dice sin querer decirlo.»' },
+  {
+    src: '/instagram/la-nota.jpg',
+    alt: 'Una nota escrita a mano: «Hasta mañana, Jorge», con «papá» tachado. Debajo, la frase «Hasta mañana, papá Jorge.»',
+  },
+];
+
 function datosEstructurados() {
+  const perfil = `https://www.instagram.com/${sitio.instagram}/`;
   return {
     '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
-    name: sitio.nombre,
-    url: sitio.url,
-    description: sitio.descripcion,
-    slogan: sitio.bajada,
-    availableLanguage: 'es',
-    areaServed: 'Online',
-    sameAs: [`https://www.instagram.com/${sitio.instagram}/`],
+    '@graph': [
+      {
+        '@type': 'ProfessionalService',
+        name: sitio.nombre,
+        url: sitio.url,
+        description: sitio.descripcion,
+        slogan: sitio.bajada,
+        availableLanguage: 'es',
+        areaServed: 'Online',
+        sameAs: [perfil],
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: preguntas.map((p) => ({
+          '@type': 'Question',
+          name: p.q,
+          acceptedAnswer: { '@type': 'Answer', text: p.a },
+        })),
+      },
+    ],
   };
 }
 
@@ -271,6 +297,29 @@ export default function Inicio() {
                 sizes="23rem"
               />
             </figure>
+          </div>
+        </section>
+
+        {/* Para quien todavía no quiere reservar: lo que escribimos cada semana. */}
+        <section className="seccion margen instagram" aria-labelledby="t-instagram">
+          <div className="pagina folio">
+            <p className="nota">Si todavía no es el momento.</p>
+            <h2 id="t-instagram">Cada semana, algo insignificante</h2>
+            <p className="lede">
+              En Instagram escribimos sobre lapsus, olvidos, sueños y frases que se repiten. Sin consejos ni recetas.
+            </p>
+            <ul className="instagram__piezas">
+              {piezasInstagram.map((p) => (
+                <li key={p.src}>
+                  <Image src={p.src} alt={p.alt} width={1080} height={1350} sizes="(max-width: 900px) 31vw, 14rem" />
+                </li>
+              ))}
+            </ul>
+            <p className="instagram__enlace">
+              <a href={`https://www.instagram.com/${sitio.instagram}/`} target="_blank" rel="noopener noreferrer">
+                Seguir a @{sitio.instagram} en Instagram
+              </a>
+            </p>
           </div>
         </section>
       </main>
